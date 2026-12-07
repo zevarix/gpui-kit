@@ -1,6 +1,8 @@
 # Controlled sortable lists
 
-Status: design proposal; the component and the API below are not implemented.
+Status: controlled flat-list prototype candidate. Grouped behavior and edge
+auto-scroll remain planned work. Native platform and visual qualification are
+outstanding.
 
 Baseline: GPUI Kit `c9fbc41e6511c38f98579d2b9f778d3b6896142f`
 (v0.13.0). This proposal follows the [Design Guides](../website/docs/design-guides.md)
@@ -74,12 +76,14 @@ The container supplies a vertical composition and an explicit handle lane. Row
 content stays application-supplied. Source names, catalog providers, network
 operations, and saving preferences remain outside the component.
 
-## Candidate public contract
+## Prototype public contract
 
-The following names describe the proposed API, not existing methods. Verify the
-consumer shape in a compiled example before settling the public signatures.
+The flat-list candidate implements the following API. The
+[Sortable guide](../website/component/sortable.md) documents its current behavior
+and includes a complete controlled consumer. These signatures are a contribution
+candidate; upstream acceptance is not assumed.
 
-| Proposed item | Contract |
+| Prototype item | Contract |
 | --- | --- |
 | `Sortable::new(id)` | Creates a vertical container with a stable element identity |
 | `Sortable::item(item)` / `items(items)` | Supplies the currently ordered `SortableItem` values |
@@ -98,9 +102,10 @@ callback must not advertise an active reorder affordance.
 
 The move callback receives `&SortableMove`, `&mut Window`, and `&mut App`.
 It is a semantic request, not an invented click event. The callback runs once
-after the component has cleared the pending gesture and stopped its scrolling,
-so it may synchronously replace or remove the container. The owner updates its
-model and notifies its view; ignored requests leave the supplied order unchanged.
+after the component has cleared the pending gesture, so it may synchronously
+replace or remove the container. The owner updates its model and notifies its
+view; ignored requests leave the supplied order unchanged. A future scrolling
+integration must also stop its scrolling before invoking the callback.
 
 ### Identity and reconciliation
 
@@ -113,11 +118,12 @@ containers have separate interaction scopes.
 placement. It does not expose a captured array index as the authority for the
 operation. The owner resolves those IDs against its current collection.
 
-Revalidate a pending move against the latest supplied IDs and allowed-move
-policy before commit. If its source, target, or scope disappeared, cancel it.
-An external order change may require recomputing the candidate or cancelling
-the interaction; it must never redirect the gesture to the new occupant of
-an old index. Invalid duplicate IDs must not silently select an arbitrary item.
+The prototype cancels a pending gesture when the supplied ID order, item
+availability, container availability, or callback availability changes. It never
+redirects a stale index to a new occupant. Duplicate IDs make reordering inert
+and produce a diagnostic; the rows still render. The owner must resolve the
+request's IDs against its current model before applying it. A future generic
+allowed-move policy must govern both preview and commit.
 
 A disabled source may shift position when another item moves past it. An
 application requiring fixed anchors or additional group rules needs an explicit
@@ -150,9 +156,11 @@ The handle is a named semantic Button, including native accessibility Press.
 Do not replace it with a clickable div merely to attach dragging.
 
 - Tab and Shift-Tab follow normal control order.
-- Space or Enter on a handle begins keyboard reordering.
+- Clicking or activating a handle with Space, Enter, or native accessibility
+  Press begins reordering without dragging.
 - Up and Down move the candidate insertion position within the current scope.
-- Space or Enter commits a valid candidate; Escape cancels.
+- Clicking or activating the handle again commits a valid candidate; Escape
+  cancels.
 - Tab or Shift-Tab cancels the pending reorder and continues normal navigation,
   without trapping focus.
 - A commit retains focus on the same item's handle after the owner reorders.
@@ -190,8 +198,11 @@ At Zed revision `278361180c07efbbe137a99321888c3c5a014aa4`, the MouseUp
 drop handler in [GPUI div.rs](https://github.com/zed-industries/zed/blob/278361180c07efbbe137a99321888c3c5a014aa4/crates/gpui/src/elements/div.rs)
 takes the active drag before evaluating a matching target's `can_drop`
 predicate. A rejected drop does not restore that drag for a parent target.
-This is a source observation; this proposal does not claim a completed
-regression test, accepted upstream contract, or released fix.
+A [separate GPUI candidate](https://github.com/zevarix/zed/commit/40d2d7a866f103532af080851331d114fdce2b7d)
+restores rejected drags and adds dispatch-level regression tests. That candidate
+is not an accepted upstream contract or a released dependency. This Component
+prototype keeps GPUI Kit's locked dependencies and does not rely on the separate
+fix.
 
 Separate runtime scope IDs with one shared payload type are therefore not, by
 themselves, a sufficient nested-drop solution. Before claiming grouped support,
@@ -232,10 +243,12 @@ or imply that this settings-list component replaces List or DataTable.
 
 ### 1. Controlled interaction prototype
 
-Add the Component module and an owner-controlled Story example. Implement flat
-vertical ordering, stable IDs, handles, midpoint targeting, one insertion line,
-keyboard commit/cancel, disabled state and focus retention. Include a row with a
-working switch and button so a good drag demo cannot hide broken row controls.
+The candidate adds the Component module and an owner-controlled Story example.
+It implements flat vertical ordering, stable IDs, handles, midpoint targeting,
+one insertion line, keyboard commit/cancel, disabled state and focus retention.
+The example includes working switches and buttons and can deliberately ignore
+move requests. External interaction tests exercise the actual component and
+owner-visible outcomes.
 
 At this boundary, expose its actual limits: no nested sortable containers,
 cross-list transfers, virtualization or unqualified ancestor auto-scroll.
@@ -261,19 +274,24 @@ through the actual application on Windows and macOS.
 Do not remove existing application workarounds solely because a prototype
 compiles or an upstream PR merges.
 
-## Proposed implementation files
+## Prototype implementation files
 
-- `crates/component/src/sortable/mod.rs`: public seam and focused internal
-  implementation; split geometry or tests only when their ownership warrants it.
-- `crates/component/src/lib.rs`: module export and contextual action setup.
+- `crates/component/src/sortable/mod.rs`: public API, semantic handle composition,
+  pointer dispatch, geometry observation and preview.
+- `crates/component/src/sortable/interaction.rs`: private keyed gesture, focus
+  and lifecycle state.
+- `crates/component/src/sortable/model.rs`: placement and geometry logic with
+  focused behavior tests.
+- `crates/component/src/lib.rs`: module export. Existing Button activation and
+  contextual event handling require no new global action registration.
 - `crates/story/src/stories/sortable_story.rs`,
   `crates/story/src/stories/mod.rs`, and `crates/story/src/gallery.rs`: gallery
   example and registration.
 - `crates/kit/tests/integration/sortable.rs` and its `main.rs` registration:
   external-style interaction coverage.
 - `website/component/sortable.md` and
-  `website/zh-CN/component/sortable.md`: paired public documentation once the
-  API is implemented.
+  `website/zh-CN/component/sortable.md`: paired public documentation of the
+  implemented candidate and its limits.
 
 This internal proposal is single-language by the repository's documentation
 convention. It does not change canonical guides, Base, Shell or the consuming
@@ -303,8 +321,10 @@ For an implementation candidate, run formatting, affected Component/Kit tests,
 Clippy and the relevant Story. Qualify both default GPUI and GPUI Fast builds
 using the repository's existing commands and feature combinations. Identify
 baseline failures separately; do not claim a failure was resolved by an unrelated
-component change. No Rust or native test result is claimed by this document-only
-proposal.
+component change. The checked-in tests cover the bounded prototype; grouped
+behavior and auto-scroll need their own subsequent coverage. Native Windows and
+macOS visual, accessibility-action and screen-reader qualification remain
+outstanding. Headless interaction tests do not establish those native outcomes.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope
@@ -312,8 +332,8 @@ and remaining limits. Maintainer acceptance is not assumed.
 
 ## Decisions to settle in the prototype
 
-1. Confirm the controlled API shape with a compiled consumer and current
-   maintainer feedback, using the prior review as precedent.
+1. Qualify the controlled API through the Story consumer and current maintainer
+   feedback, using the prior review as precedent.
 2. Choose the smallest generic move-validation and scope contract that supports
    grouped settings without turning Sortable into a tree model.
 3. Choose the explicit scroll owner/viewport API; prove stationary-pointer

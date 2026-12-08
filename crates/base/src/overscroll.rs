@@ -77,6 +77,11 @@ impl Overscroll {
         self.physics.offset()
     }
 
+    /// Whether an acquired finger gesture still holds the edge or content.
+    pub(crate) fn is_dragging(&self) -> bool {
+        self.physics.is_dragging()
+    }
+
     /// A new gesture starts: it may stretch the edge again.
     fn start_gesture(&mut self) {
         self.spent = false;

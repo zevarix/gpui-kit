@@ -3183,6 +3183,9 @@ impl<M: InputModeKind> InputBaseState<M> {
         if captured.is_none() {
             start |= crate::scroll_bounce::take_scroll_start(event, window, cx);
         }
+        // Clear after fallback observation: this handler now applies the
+        // original phase and delta, including a terminal on input padding.
+        let _ = self.wheel_hold.take_end();
         let old_offset = self.scroll_handle.offset();
         let old_y_f64 = self.effective_scroll_y_f64();
         let precise = matches!(event.delta, gpui::ScrollDelta::Pixels(_));
@@ -3356,21 +3359,49 @@ impl<M: InputModeKind> InputBaseState<M> {
     /// Observe new starts even outside the text, so a former owner lets go
     /// when a different area acquires the new gesture.
     pub(super) fn begin_scroll(&mut self, event: &ScrollEvent, cx: &mut Context<Self>) {
-        self.release_interrupted_scroll();
+        let interrupted = self.wheel_hold.take_interruption();
+        let terminal = matches!(
+            event.touch_phase,
+            gpui::TouchPhase::Ended | gpui::TouchPhase::Cancelled
+        );
+        let mut changed = false;
+        if !terminal || interrupted.is_some() {
+            changed |= self.finish_wheel_end();
+        }
         self.wheel_hold.begin(event);
-        if event.touch_phase == gpui::TouchPhase::Started
-            && self
-                .overscroll
-                .interrupt_drag(cx.background_executor().now())
-        {
+        if let Some(at) = interrupted.or_else(|| {
+            (event.touch_phase == gpui::TouchPhase::Started).then(|| cx.background_executor().now())
+        }) {
+            changed |= self.overscroll.interrupt_drag(at);
+        }
+        if changed {
             cx.notify();
         }
     }
 
-    /// A sibling may finish capture before this input sees its new gesture.
-    /// Its weak ownership token also retires the old drag when this view paints.
+    /// A skipped owner finishes only the physical phase; the terminal delta
+    /// belongs to whichever viewport or interactive child consumed it.
+    fn finish_wheel_end(&mut self) -> bool {
+        if let Some((phase, at)) = self.wheel_hold.take_end()
+            && self.overscroll.is_dragging()
+        {
+            let extent = self.input_bounds().size.height.as_f32();
+            let changed = self.overscroll.packet(0., phase, extent, at, |_| 0.);
+            if !self.overscroll.is_dragging() {
+                self.wheel_hold.note_release(at);
+            }
+            changed
+        } else {
+            false
+        }
+    }
+
+    /// Preserve an earlier release before retiring a subsequently interrupted
+    /// gesture. Prepaint also runs when no later wheel event reaches the Input.
     pub(super) fn release_interrupted_scroll(&mut self) {
-        if let Some(at) = self.wheel_hold.take_interruption() {
+        let interrupted = self.wheel_hold.take_interruption();
+        self.finish_wheel_end();
+        if let Some(at) = interrupted {
             self.overscroll.interrupt_drag(at);
         }
     }

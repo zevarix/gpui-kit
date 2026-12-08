@@ -11129,5 +11129,203 @@ mod tests {
             assert_eq!(offset(&input, &cx), Point::default());
             assert_eq!(stretch(&input, &cx), px(0.));
         }
+
+        #[gpui::test]
+        fn a_token_can_stop_a_terminal_delta_without_holding_the_input_drag(
+            cx: &mut TestAppContext,
+        ) {
+            for terminal in [TouchPhase::Ended, TouchPhase::Cancelled] {
+                for terminal_dy in [0., 5.] {
+                    eprintln!("terminal={terminal:?}, terminal_dy={terminal_dy}");
+                    let mut app = cx.new_app();
+                    let outer = ScrollHandle::new();
+                    let stopped = Rc::new(Cell::new(0));
+                    let (input, mut cx) =
+                        fixture_in_page(&mut app, true, Some(stopped.clone()), Some(outer.clone()));
+                    assert!(outer.max_offset().y > px(40.));
+                    outer.set_offset(point(px(0.), px(-40.)));
+                    paint(&mut cx);
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    let outer_origin = outer.bounds().origin.y;
+                    let pointer = input.read_with(&cx, |state, _| {
+                        let token = state.range_to_bounds(&(0..2)).unwrap();
+                        let pointer = token.center();
+                        assert!(state.input_bounds().contains(&pointer));
+                        assert!(outer.bounds().contains(&pointer));
+                        pointer
+                    });
+
+                    input.update(&mut cx, |state, cx| {
+                        state.set_scroll_offset(point(px(0.), px(-20.)), cx);
+                    });
+                    paint(&mut cx);
+                    assert_eq!(offset(&input, &cx), point(px(0.), px(-20.)));
+                    assert_eq!(stretch(&input, &cx), px(0.));
+                    input.read_with(&cx, |state, _| {
+                        assert!(state.input_bounds().contains(&pointer));
+                        assert!(
+                            !state.range_to_bounds(&(0..2)).unwrap().contains(&pointer),
+                            "the acquisition packet must miss the scrolled token"
+                        );
+                    });
+                    packets(
+                        &mut cx,
+                        &[(pointer, point(px(0.), px(20.)), TouchPhase::Started)],
+                    );
+                    paint(&mut cx);
+                    assert_eq!(stopped.get(), 0, "ordinary text acquired the movement");
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(
+                        stretch(&input, &cx),
+                        px(0.),
+                        "the drag reached the exact edge"
+                    );
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    let (text, input_origin) = input.read_with(&cx, |state, _| {
+                        let viewport = state.input_bounds();
+                        let token = state.range_to_bounds(&(0..2)).unwrap();
+                        assert!(
+                            token.contains(&pointer),
+                            "the token moved beneath the fixed pointer"
+                        );
+                        assert!(viewport.contains(&pointer));
+                        let text = viewport.center();
+                        assert!(
+                            !token.contains(&text),
+                            "the later wheel must miss the token"
+                        );
+                        (text, viewport.origin.y)
+                    });
+
+                    packets(
+                        &mut cx,
+                        &[(pointer, point(px(0.), px(terminal_dy)), terminal)],
+                    );
+                    assert_eq!(stopped.get(), 1, "the token consumed the terminal packet");
+                    paint(&mut cx);
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    assert_eq!(
+                        stretch(&input, &cx),
+                        px(0.),
+                        "a child-consumed terminal delta must not also stretch the Input"
+                    );
+                    cx.executor().advance_clock(Duration::from_millis(300));
+                    paint(&mut cx);
+                    assert_eq!(outer.bounds().origin.y, outer_origin);
+                    assert_eq!(
+                        input.read_with(&cx, |state, _| state.input_bounds().origin.y),
+                        input_origin
+                    );
+
+                    packets(
+                        &mut cx,
+                        &[(text, point(px(0.), px(10.)), TouchPhase::Moved)],
+                    );
+                    paint(&mut cx);
+                    assert_eq!(stopped.get(), 1, "the fresh wheel did not hit the token");
+                    assert_eq!(
+                        outer.offset(),
+                        point(px(0.), px(-30.)),
+                        "the released Input must yield a fresh outward wheel to its parent"
+                    );
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(stretch(&input, &cx), px(0.));
+                    assert_eq!(outer.bounds().origin.y, outer_origin);
+                    assert_eq!(
+                        input.read_with(&cx, |state, _| state.input_bounds().origin.y),
+                        input_origin + px(10.),
+                        "the Input follows only its parent's logical scrolling"
+                    );
+                }
+            }
+        }
+
+        #[gpui::test]
+        fn a_token_consuming_a_terminal_releases_the_visible_input_edge_without_more_input(
+            cx: &mut TestAppContext,
+        ) {
+            for terminal in [TouchPhase::Ended, TouchPhase::Cancelled] {
+                for terminal_dy in [0., 5.] {
+                    eprintln!("terminal={terminal:?}, terminal_dy={terminal_dy}");
+                    let mut app = cx.new_app();
+                    let outer = ScrollHandle::new();
+                    let stopped = Rc::new(Cell::new(0));
+                    let (input, mut cx) =
+                        fixture_in_page(&mut app, true, Some(stopped.clone()), Some(outer.clone()));
+                    assert!(outer.max_offset().y > px(40.));
+                    outer.set_offset(point(px(0.), px(-40.)));
+                    paint(&mut cx);
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    let outer_origin = outer.bounds().origin.y;
+                    let (pointer, input_origin) = input.read_with(&cx, |state, _| {
+                        let pointer = state.range_to_bounds(&(0..2)).unwrap().center();
+                        assert!(state.input_bounds().contains(&pointer));
+                        assert!(outer.bounds().contains(&pointer));
+                        (pointer, state.input_bounds().origin.y)
+                    });
+                    input.update(&mut cx, |state, cx| {
+                        state.set_scroll_offset(point(px(0.), px(-20.)), cx);
+                    });
+                    paint(&mut cx);
+                    assert_eq!(offset(&input, &cx), point(px(0.), px(-20.)));
+                    input.read_with(&cx, |state, _| {
+                        assert!(state.input_bounds().contains(&pointer));
+                        assert!(
+                            !state.range_to_bounds(&(0..2)).unwrap().contains(&pointer),
+                            "the acquisition packet must miss the scrolled token"
+                        );
+                    });
+                    packets(
+                        &mut cx,
+                        &[(pointer, point(px(0.), px(30.)), TouchPhase::Started)],
+                    );
+                    paint(&mut cx);
+                    assert_eq!(stopped.get(), 0, "ordinary text acquired the movement");
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    let held = stretch(&input, &cx);
+                    assert!(
+                        held > px(0.),
+                        "the remaining 10 px visibly stretched the Input"
+                    );
+                    input.read_with(&cx, |state, _| {
+                        assert!(state.input_bounds().contains(&pointer));
+                        assert!(
+                            state.range_to_bounds(&(0..2)).unwrap().contains(&pointer),
+                            "the token moved beneath the fixed pointer"
+                        );
+                    });
+                    packets(
+                        &mut cx,
+                        &[(pointer, point(px(0.), px(terminal_dy)), terminal)],
+                    );
+                    assert_eq!(stopped.get(), 1, "the token consumed the terminal packet");
+                    paint(&mut cx);
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    assert!(
+                        (stretch(&input, &cx) - held).abs() < px(0.01),
+                        "the child-consumed terminal delta must not also pull the Input edge"
+                    );
+
+                    // No further input events: only the spring's prepaint path can finish.
+                    settle(&mut cx);
+                    assert_eq!(stopped.get(), 1);
+                    assert_eq!(offset(&input, &cx), Point::default());
+                    assert_eq!(outer.offset(), point(px(0.), px(-40.)));
+                    assert_eq!(outer.bounds().origin.y, outer_origin);
+                    assert_eq!(
+                        input.read_with(&cx, |state, _| state.input_bounds().origin.y),
+                        input_origin
+                    );
+                    assert_eq!(
+                        stretch(&input, &cx),
+                        px(0.),
+                        "the intercepted terminal must release the visible edge without another event"
+                    );
+                }
+            }
+        }
     }
 }

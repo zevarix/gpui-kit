@@ -237,6 +237,21 @@ struct State {
 }
 
 impl State {
+    /// A terminal consumed elsewhere still releases this area's acquired drag.
+    fn finish_wheel_end(&mut self, extent: f32) -> bool {
+        if let Some((phase, at)) = self.wheel_hold.take_end()
+            && self.overscroll.is_dragging()
+        {
+            let changed = self.overscroll.packet(0., phase, extent, at, |_| 0.);
+            if !self.overscroll.is_dragging() {
+                self.wheel_hold.note_release(at);
+            }
+            changed
+        } else {
+            false
+        }
+    }
+
     /// Release the edge. A stretch made outside a gesture is momentum (or a
     /// phaseless wheel) hitting the edge; that stream only pushes outward,
     /// so an inward packet is a new scroll and ends the suppression. After a
@@ -260,12 +275,18 @@ const CATCH_DRAG_SLOP: f32 = 8.;
 const MOMENTUM_GAP: Duration = Duration::from_millis(250);
 
 /// A bouncing area's acquired gesture and its bounded momentum hold.
-/// The shared interruption token lets a new owner retire this one even if
-/// its listener is later in capture order and never receives the new start.
+/// The weak shared signal preserves starts and releases even when another
+/// area or an interactive child finishes dispatch before this owner.
 #[derive(Default)]
 pub(crate) struct WheelHold {
     at: Option<Instant>,
-    interrupted: Rc<Cell<Option<Instant>>>,
+    signal: Rc<WheelSignal>,
+}
+
+#[derive(Default)]
+struct WheelSignal {
+    interrupted: Cell<Option<Instant>>,
+    end: Cell<Option<(TouchPhase, Instant)>>,
 }
 
 impl WheelHold {
@@ -275,18 +296,30 @@ impl WheelHold {
         }
     }
 
-    /// Consume retirement before claiming or painting. A delayed paint uses
-    /// the actual interruption time, not a new spring clock.
+    /// Consume retirement before claiming or painting, using its actual time.
     pub(crate) fn take_interruption(&mut self) -> Option<Instant> {
-        let at = self.interrupted.take();
+        let at = self.signal.interrupted.take();
         if at.is_some() {
             self.at = None;
         }
         at
     }
 
+    /// A real consumer clears this before applying its original packet.
+    /// Otherwise prepaint or the next nonterminal packet finishes the release.
+    pub(crate) fn take_end(&mut self) -> Option<(TouchPhase, Instant)> {
+        self.signal.end.take()
+    }
+
     pub(crate) fn is_current(&self) -> bool {
-        self.at.is_some() && self.interrupted.get().is_none()
+        self.at.is_some() && self.signal.interrupted.get().is_none()
+    }
+
+    /// A release starts the bounded momentum hold without acquiring again.
+    pub(crate) fn note_release(&mut self, now: Instant) {
+        if self.is_current() {
+            self.at = Some(now);
+        }
     }
 
     /// Movement acquires the gesture; a lift preserves its momentum hold.
@@ -300,7 +333,7 @@ impl WheelHold {
         cx: &mut App,
     ) {
         self.at = (bounces && (moved || self.at.is_some())).then_some(now);
-        let token = Rc::downgrade(&self.interrupted);
+        let token = Rc::downgrade(&self.signal);
         if self.at.is_none() {
             let owner = cx.default_global::<ScrollOwner>();
             if owner
@@ -312,7 +345,7 @@ impl WheelHold {
             }
             return;
         }
-        self.interrupted.set(None);
+        self.signal.interrupted.set(None);
         let previous = cx.default_global::<ScrollOwner>().held.replace(HeldScroll {
             token: token.clone(),
             window: window.window_handle().window_id(),
@@ -334,19 +367,35 @@ impl WheelHold {
     }
 }
 
+#[derive(Clone)]
 struct HeldScroll {
-    token: Weak<Cell<Option<Instant>>>,
+    token: Weak<WheelSignal>,
     window: WindowId,
     view: EntityId,
 }
 
 impl HeldScroll {
     fn interrupt(self, now: Instant, cx: &mut App) {
-        if let Some(token) = self.token.upgrade() {
-            if token.get().is_none() {
-                token.set(Some(now));
+        if let Some(signal) = self.token.upgrade() {
+            if signal.interrupted.get().is_none() {
+                signal.interrupted.set(Some(now));
             }
             cx.notify(self.view);
+        }
+    }
+
+    fn note_end(&self, phase: TouchPhase, now: Instant, cx: &mut App) {
+        if let Some(signal) = self.token.upgrade() {
+            let pending = signal.end.get();
+            // A real lift supersedes a queued zero rest packet; a later rest
+            // packet must never hide a physical release.
+            if pending.is_none()
+                || (phase != TouchPhase::Moved
+                    && pending.is_some_and(|(phase, _)| phase == TouchPhase::Moved))
+            {
+                signal.end.set(Some((phase, now)));
+                cx.notify(self.view);
+            }
         }
     }
 }
@@ -401,6 +450,19 @@ pub(crate) fn observe_scroll(
     };
     if let Some(previous) = previous {
         previous.interrupt(cx.background_executor().now(), cx);
+    }
+    if phase.capture()
+        && (matches!(event.touch_phase, TouchPhase::Ended | TouchPhase::Cancelled)
+            || (event.touch_phase == TouchPhase::Moved
+                && event.delta.pixel_delta(px(1.)) == Point::default()))
+    {
+        // Keep the acquired owner's phase even when the pointer left its
+        // viewport or a child consumes the packet. The real consumer still
+        // applies its delta once; a skipped owner applies only the zero phase.
+        let held = cx.default_global::<ScrollOwner>().held.clone();
+        if let Some(held) = held {
+            held.note_end(event.touch_phase, cx.background_executor().now(), cx);
+        }
     }
     let owner = cx.default_global::<ScrollOwner>();
     if owner.claim.is_some_and(|claim| claim.window != id) {
@@ -613,7 +675,9 @@ impl Element for ScrollBounce {
                 *state = State::default();
             }
             if self.scroll_wheel {
-                if let Some(at) = state.wheel_hold.take_interruption() {
+                let interrupted = state.wheel_hold.take_interruption();
+                state.finish_wheel_end(bounds.size.height.as_f32());
+                if let Some(at) = interrupted {
                     state.overscroll.interrupt_drag(at);
                 }
                 state.overscroll.set_motion(self.motion);
@@ -680,12 +744,21 @@ impl Element for ScrollBounce {
                 }
                 let released = {
                     let mut state = state.borrow_mut();
-                    let interrupted = state.wheel_hold.take_interruption().or_else(|| {
+                    let interrupted = state.wheel_hold.take_interruption();
+                    let terminal =
+                        matches!(event.touch_phase, TouchPhase::Ended | TouchPhase::Cancelled);
+                    let mut changed = false;
+                    if !terminal || interrupted.is_some() {
+                        changed |= state.finish_wheel_end(bounds.size.height.as_f32());
+                    }
+                    state.wheel_hold.begin(event);
+                    if let Some(at) = interrupted.or_else(|| {
                         (event.touch_phase == TouchPhase::Started)
                             .then(|| cx.background_executor().now())
-                    });
-                    state.wheel_hold.begin(event);
-                    interrupted.is_some_and(|at| state.overscroll.interrupt_drag(at))
+                    }) {
+                        changed |= state.overscroll.interrupt_drag(at);
+                    }
+                    changed
                 };
                 if released {
                     cx.notify(view);
@@ -884,6 +957,8 @@ impl Element for ScrollBounce {
                 };
                 let mut delta = event.delta.pixel_delta(window.line_height());
                 let mut state = state.borrow_mut();
+                // This selected consumer applies the original phase and delta.
+                let _ = state.wheel_hold.take_end();
                 if start {
                     state
                         .ongoing_scroll
@@ -2556,6 +2631,127 @@ mod tests {
                 assert_eq!(outer.offset().y, px(0.));
             }
         }
+
+        fn exercise_terminal_over_the_page(
+            cx: &mut TestAppContext,
+            terminal: TouchPhase,
+            visible_edge: bool,
+            unclaimed_terminal: bool,
+        ) {
+            let (areas, cx) = nested(cx, true);
+            paint(cx);
+            let bottom = -areas.inner.max_offset().y;
+            assert!(bottom < px(-20.));
+            assert!(areas.outer.max_offset().y > px(10.));
+            areas.inner.set_offset(point(px(0.), bottom + px(20.)));
+            paint(cx);
+            let outer_origin = areas.outer.bounds().origin.y;
+            let inner_origin = areas.inner.bounds().origin.y;
+            let inner = point(px(50.), areas.inner.bounds().center().y);
+            let release = point(
+                px(50.),
+                if unclaimed_terminal {
+                    areas.outer.bounds().bottom() + px(20.)
+                } else {
+                    outer_origin + px(20.)
+                },
+            );
+            let viewport_size = cx.update(|window, _| window.viewport_size());
+            let window_bounds = gpui::Bounds::new(point(px(0.), px(0.)), viewport_size);
+            assert!(
+                window_bounds.contains(&release),
+                "the terminal is inside the test window"
+            );
+            assert!(areas.inner.bounds().contains(&inner));
+            assert!(areas.outer.bounds().contains(&inner));
+            assert_eq!(
+                areas.outer.bounds().contains(&release),
+                !unclaimed_terminal,
+                "the terminal either hits page body or misses every scroll viewport"
+            );
+            assert!(
+                !areas.inner.bounds().contains(&release),
+                "the terminal must miss the acquired inner viewport"
+            );
+            assert_eq!(areas.outer.offset().y, px(0.));
+            assert_eq!(areas.inner.offset().y, bottom + px(20.));
+
+            let start_delta = if visible_edge { -30. } else { -20. };
+            packets(cx, inner.y.as_f32(), &[(start_delta, TouchPhase::Started)]);
+            paint(cx);
+            assert_eq!(areas.outer.offset().y, px(0.));
+            assert_eq!(areas.inner.offset().y, bottom);
+            assert_eq!(areas.outer.bounds().origin.y, outer_origin);
+            if visible_edge {
+                assert!(areas.inner.bounds().origin.y < inner_origin);
+            } else {
+                assert_eq!(areas.inner.bounds().origin.y, inner_origin);
+            }
+
+            packets(cx, release.y.as_f32(), &[(0., terminal)]);
+            paint(cx);
+            assert_eq!(
+                areas.outer.offset().y,
+                px(0.),
+                "a zero terminal moves no content"
+            );
+            assert_eq!(areas.inner.offset().y, bottom);
+            if visible_edge {
+                // No later input: the old owner's notified prepaint must release it.
+                settle(cx);
+                assert_eq!(areas.outer.offset().y, px(0.));
+                assert_eq!(areas.inner.offset().y, bottom);
+                assert_eq!(areas.outer.bounds().origin.y, outer_origin);
+                assert_eq!(
+                    areas.inner.bounds().origin.y,
+                    inner_origin,
+                    "a terminal outside its viewport must release the old visible edge"
+                );
+            } else {
+                cx.executor().advance_clock(Duration::from_millis(300));
+                paint(cx);
+                packets(cx, inner.y.as_f32(), &[(-10., TouchPhase::Moved)]);
+                paint(cx);
+                assert_eq!(
+                    areas.outer.offset().y,
+                    px(-10.),
+                    "a released inner drag must yield a fresh outward wheel to its parent"
+                );
+                assert_eq!(areas.inner.offset().y, bottom);
+                assert_eq!(areas.outer.bounds().origin.y, outer_origin);
+                assert_eq!(
+                    areas.inner.bounds().origin.y,
+                    inner_origin - px(10.),
+                    "the inner viewport follows only its parent's logical scrolling"
+                );
+            }
+        }
+
+        #[gpui::test]
+        fn a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary(
+            cx: &mut TestAppContext,
+        ) {
+            for terminal in [TouchPhase::Ended, TouchPhase::Cancelled] {
+                for unclaimed_terminal in [false, true] {
+                    eprintln!("terminal={terminal:?}, unclaimed_terminal={unclaimed_terminal}");
+                    let mut app = cx.new_app();
+                    exercise_terminal_over_the_page(&mut app, terminal, false, unclaimed_terminal);
+                }
+            }
+        }
+
+        #[gpui::test]
+        fn a_terminal_over_the_page_releases_the_inner_edge_without_more_input(
+            cx: &mut TestAppContext,
+        ) {
+            for terminal in [TouchPhase::Ended, TouchPhase::Cancelled] {
+                for unclaimed_terminal in [false, true] {
+                    eprintln!("terminal={terminal:?}, unclaimed_terminal={unclaimed_terminal}");
+                    let mut app = cx.new_app();
+                    exercise_terminal_over_the_page(&mut app, terminal, true, unclaimed_terminal);
+                }
+            }
+        }
     }
 
     mod wheel_sibling_interruption {
@@ -2777,6 +2973,86 @@ mod tests {
         #[gpui::test]
         fn earlier_sibling_releases_later_visible_stretch(cx: &mut TestAppContext) {
             exercise_interruption(-60., true, cx);
+        }
+        #[gpui::test]
+        fn a_sibling_terminal_outweighs_a_queued_zero_rest_packet(cx: &mut TestAppContext) {
+            for terminal in [TouchPhase::Ended, TouchPhase::Cancelled] {
+                for visible_stretch in [false, true] {
+                    eprintln!("terminal={terminal:?}, visible_stretch={visible_stretch}");
+                    let mut app = cx.new_app();
+                    let (areas, cx) = siblings(&mut app);
+                    let outer_origin = areas.outer.bounds().origin.y;
+                    let earlier_relative = areas.earlier.bounds().origin.y - outer_origin;
+                    let later_relative = areas.later.bounds().origin.y - outer_origin;
+                    let initial_delta = if visible_stretch { -60. } else { -50. };
+                    packets(&[(150., initial_delta, TouchPhase::Started)], cx);
+                    draw(cx);
+                    assert_eq!(areas.outer.offset().y, px(0.));
+                    assert_eq!(areas.earlier.offset().y, px(0.));
+                    assert_eq!(areas.later.offset().y, px(-300.));
+                    let displacement =
+                        areas.later.bounds().origin.y - outer_origin - later_relative;
+                    if visible_stretch {
+                        assert!(displacement < px(0.), "the later owner visibly stretched");
+                    } else {
+                        assert_eq!(
+                            displacement,
+                            px(0.),
+                            "the later owner reached its exact edge"
+                        );
+                    }
+
+                    // No new Started and no paint between these packets. The earlier
+                    // sibling consumes Capture before the later owner's listeners.
+                    // A rest packet from an acquired drag must not hide its release.
+                    packets(&[(50., 0., TouchPhase::Moved), (50., 0., terminal)], cx);
+                    assert_eq!(areas.outer.offset().y, px(0.));
+                    assert_eq!(areas.earlier.offset().y, px(0.));
+                    assert_eq!(areas.later.offset().y, px(-300.));
+                    draw(cx);
+                    for _ in 0..120 {
+                        cx.executor().advance_clock(Duration::from_millis(16));
+                        draw(cx);
+                    }
+                    trace(
+                        "after rest and terminal consumed by the earlier sibling",
+                        &areas,
+                    );
+                    assert_eq!(areas.outer.offset().y, px(0.));
+                    assert_eq!(areas.earlier.offset().y, px(0.));
+                    assert_eq!(areas.later.offset().y, px(-300.));
+                    assert_eq!(areas.outer.bounds().origin.y, outer_origin);
+                    assert_eq!(
+                        areas.earlier.bounds().origin.y - outer_origin,
+                        earlier_relative
+                    );
+                    assert_eq!(
+                        areas.later.bounds().origin.y - outer_origin,
+                        later_relative,
+                        "the real terminal must release the edge without another input event"
+                    );
+
+                    packets(&[(150., -10., TouchPhase::Moved)], cx);
+                    draw(cx);
+                    assert_eq!(
+                        areas.outer.offset().y,
+                        px(-10.),
+                        "the released later owner must yield a fresh outward wheel"
+                    );
+                    assert_eq!(areas.earlier.offset().y, px(0.));
+                    assert_eq!(areas.later.offset().y, px(-300.));
+                    assert_eq!(areas.outer.bounds().origin.y, outer_origin);
+                    assert_eq!(
+                        areas.earlier.bounds().origin.y - outer_origin,
+                        earlier_relative - px(10.)
+                    );
+                    assert_eq!(
+                        areas.later.bounds().origin.y - outer_origin,
+                        later_relative - px(10.),
+                        "both viewports follow only the parent's logical scrolling"
+                    );
+                }
+            }
         }
     }
 }

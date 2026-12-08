@@ -1,15 +1,18 @@
 use std::time::Duration;
 
+use gpui_kit::base::ScrollBounce;
 use gpui_kit::component::{
+    button::Button,
     h_flex,
+    scroll::ScrollableElement as _,
     sortable::{Sortable, SortableItem, SortableMove, SortablePlacement},
     v_flex,
 };
 use gpui_kit::test::{TestEventExt, TestQueryExt, TestSupportExt, TestWindowExt};
 use gpui_kit::{
     AnyWindowHandle, App, AppContext, Bounds, Context, ElementId, Entity, InputEvent as _,
-    MouseButton, MouseUpEvent, Pixels, Point, ScrollHandle, TestAppContext, Window, WindowBounds,
-    WindowOptions, div, point, prelude::*, px, size,
+    MouseButton, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollHandle, TestAppContext, Window,
+    WindowBounds, WindowOptions, div, point, prelude::*, px, size,
 };
 
 struct ScrollFixture {
@@ -23,6 +26,7 @@ struct ScrollFixture {
     has_handler: bool,
     accept_requests: bool,
     clip_height: Option<Pixels>,
+    interactive_content: bool,
 }
 
 impl Default for ScrollFixture {
@@ -38,6 +42,7 @@ impl Default for ScrollFixture {
             has_handler: true,
             accept_requests: true,
             clip_height: None,
+            interactive_content: false,
         }
     }
 }
@@ -89,7 +94,19 @@ impl Render for ScrollFixture {
                                     SortableItem::new(row_id(*id))
                                         .accessibility_label(format!("Row {id}"))
                                         .disabled(self.disabled_source && *id == 0)
-                                        .child(div().h(px(40.)).child(format!("Row {id}")))
+                                        .child(
+                                            div()
+                                                .h(px(40.))
+                                                .when(self.interactive_content, |row| {
+                                                    row.child(
+                                                        Button::new("edit")
+                                                            .label(format!("Edit row {id}")),
+                                                    )
+                                                })
+                                                .when(!self.interactive_content, |row| {
+                                                    row.child(format!("Row {id}"))
+                                                }),
+                                        )
                                 }))
                                 .when(self.has_handler, |sortable| {
                                     sortable.on_reorder(cx.listener(
@@ -122,7 +139,12 @@ impl Render for ScrollFixture {
                     .test_support()
                     .w(px(320.))
                     .h(px(40.))
-                    .child("Outside the list"),
+                    .when(self.interactive_content, |outside| {
+                        outside.child(Button::new("outside-control").label("Outside control"))
+                    })
+                    .when(!self.interactive_content, |outside| {
+                        outside.child("Outside the list")
+                    }),
             )
     }
 }
@@ -410,10 +432,14 @@ async fn keyboard_destinations_are_revealed_without_continuous_scrolling(cx: &mu
             let source = window.find_by_label("Reorder Row 0");
             if ending == "tab" {
                 assert_ne!(source.focused(), Some(true));
-                assert_eq!(
-                    state.scroll.offset(),
-                    stopped,
-                    "focus departure must not reveal the old source"
+                let target = window.find_by_label("Reorder Row 1");
+                let viewport = window.find("viewport").bounds();
+                assert_eq!(target.focused(), Some(true));
+                assert!(target.bounds().top() >= viewport.top());
+                assert!(target.bounds().bottom() <= viewport.bottom());
+                assert!(
+                    source.bounds().bottom() <= viewport.top(),
+                    "focus departure reveals the new row, not the old source"
                 );
             } else {
                 assert_eq!(source.focused(), Some(true));
@@ -423,6 +449,77 @@ async fn keyboard_destinations_are_revealed_without_continuous_scrolling(cx: &mu
                 );
             }
             no_indicator(window);
+        })
+        .unwrap();
+    }
+}
+
+#[gpui_kit::test]
+async fn focus_departure_reveals_the_new_row_and_leaves_outside_targets_alone(
+    cx: &mut TestAppContext,
+) {
+    cx.update(gpui_kit::init);
+    for case in ["next child", "previous child", "outside control"] {
+        let (handle, content) = open_fixture(cx, |fixture| {
+            fixture.interactive_content = true;
+        })
+        .await;
+        let source = usize::from(case == "previous child");
+        cx.update_window(handle, |_, window, cx| {
+            window.within(row_id(source)).click("handle", cx);
+            for _ in 0..9 {
+                window.press("down", cx);
+            }
+        })
+        .unwrap();
+        settle(handle, cx);
+        let stopped = cx
+            .update_window(handle, |_, window, cx| {
+                let viewport = window.find("viewport").bounds();
+                assert!(
+                    window.find_by_label("Edit row 0").bounds().bottom() < viewport.top(),
+                    "{case}: the next focus target starts clipped"
+                );
+                assert!(content.read(cx).requests.is_empty());
+                assert!(window.find("insertion-indicator").visible());
+                let stopped = content.read(cx).scroll.offset();
+                window.press(
+                    if case == "next child" {
+                        "tab"
+                    } else {
+                        "shift-tab"
+                    },
+                    cx,
+                );
+                stopped
+            })
+            .unwrap();
+        settle(handle, cx);
+        cx.update_window(handle, |_, window, cx| {
+            let state = content.read(cx);
+            assert!(state.requests.is_empty(), "{case}");
+            assert_eq!(state.rows, (0..16).collect::<Vec<_>>(), "{case}");
+            no_indicator(window);
+            let source = window.find_by_label(&format!("Reorder Row {source}"));
+            assert_ne!(source.focused(), Some(true), "{case}");
+            if case == "outside control" {
+                assert_eq!(
+                    window.find_by_label("Outside control").focused(),
+                    Some(true)
+                );
+                assert_eq!(
+                    state.scroll.offset(),
+                    stopped,
+                    "leaving the container must not restore its source"
+                );
+            } else {
+                let target = window.find_by_label("Edit row 0");
+                let viewport = window.find("viewport").bounds();
+                assert_eq!(target.focused(), Some(true), "{case}");
+                assert!(target.bounds().top() >= viewport.top(), "{case}");
+                assert!(target.bounds().bottom() <= viewport.bottom(), "{case}");
+                assert!(target.visible(), "{case}");
+            }
         })
         .unwrap();
     }
@@ -621,6 +718,7 @@ struct GroupedScrollFixture {
     groups: Vec<Group>,
     scroll: ScrollHandle,
     separate_viewports: bool,
+    interactive_content: bool,
     group_requests: usize,
     row_requests: Vec<(&'static str, SortableMove)>,
 }
@@ -637,6 +735,7 @@ impl GroupedScrollFixture {
                 .into(),
             scroll: ScrollHandle::new(),
             separate_viewports,
+            interactive_content: false,
             group_requests: 0,
             row_requests: Vec::new(),
         }
@@ -684,9 +783,19 @@ impl Render for GroupedScrollFixture {
                                                             "{group_id} row {id}"
                                                         ))
                                                         .child(
-                                                            div()
-                                                                .h(px(40.))
-                                                                .child(format!("Row {id}")),
+                                                            div().h(px(40.)).when(
+                                                                self.interactive_content,
+                                                                |row| {
+                                                                    row.child(
+                                                                        Button::new("edit")
+                                                                            .label(format!(
+                                                                                "Edit {group_id} row {id}"
+                                                                            )),
+                                                                    )
+                                                                },
+                                                            ).when(!self.interactive_content, |row| {
+                                                                row.child(format!("Row {id}"))
+                                                            }),
                                                         )
                                                 }))
                                                 .on_reorder(cx.listener(
@@ -855,6 +964,237 @@ async fn nested_drag_scrolls_exactly_its_selected_ancestor(cx: &mut TestAppConte
             .unwrap();
         }
     }
+}
+
+#[gpui_kit::test]
+async fn nested_focus_reveal_uses_the_nearest_sortable_scroll_owner(cx: &mut TestAppContext) {
+    cx.update(gpui_kit::init);
+    for case in ["shared child", "separate child", "shared group"] {
+        let separate_viewports = case == "separate child";
+        let group_source = case == "shared group";
+        let (handle, content) = cx
+            .update(|cx| {
+                gpui_kit::open_window(
+                    WindowOptions {
+                        window_bounds: Some(WindowBounds::Windowed(Bounds::new(
+                            Default::default(),
+                            size(px(520.), px(420.)),
+                        ))),
+                        ..Default::default()
+                    },
+                    cx,
+                    move |_, cx| {
+                        cx.new(|_| GroupedScrollFixture {
+                            interactive_content: true,
+                            ..GroupedScrollFixture::new(separate_viewports)
+                        })
+                    },
+                )
+            })
+            .await
+            .expect("open nested focus window");
+        activate(handle, cx);
+        cx.update_window(handle, |_, window, cx| {
+            if group_source {
+                // Start with the oversized group's centered handle visible.
+                content.read(cx).scroll.set_offset(point(px(0.), px(-200.)));
+                window.render_frame(cx);
+                let source = window.find_by_label("Reorder North");
+                assert!(source.visible());
+                let position = source.bounds().center();
+                window.pointer_down(position, MouseButton::Left, cx);
+                window.pointer_up(position, MouseButton::Left, cx);
+                window.press("down", cx);
+            } else {
+                window.within("North").within(row_id(0)).click("handle", cx);
+                for _ in 0..9 {
+                    window.press("down", cx);
+                }
+            }
+        })
+        .unwrap();
+        settle(handle, cx);
+        let label = if group_source {
+            "Reorder North row 0"
+        } else {
+            "Edit North row 0"
+        };
+        let outer_offset = cx
+            .update_window(handle, |_, window, cx| {
+                let viewport = window
+                    .within("North")
+                    .find("row-viewport")
+                    .bounds()
+                    .intersect(&window.find("group-viewport").bounds());
+                assert!(
+                    window.find_by_label(label).bounds().bottom() < viewport.top(),
+                    "{case}: target starts clipped"
+                );
+                let outer_offset = content.read(cx).scroll.offset();
+                window.press("tab", cx);
+                outer_offset
+            })
+            .unwrap();
+        settle(handle, cx);
+        frames(handle, 3, cx);
+        cx.update_window(handle, |_, window, cx| {
+            let target = window.find_by_label(label);
+            let viewport = window
+                .within("North")
+                .find("row-viewport")
+                .bounds()
+                .intersect(&window.find("group-viewport").bounds());
+            assert_eq!(target.focused(), Some(true), "{case}");
+            assert!(target.bounds().top() >= viewport.top(), "{case}");
+            assert!(target.bounds().bottom() <= viewport.bottom(), "{case}");
+            assert!(target.visible(), "{case}");
+            let state = content.read(cx);
+            assert_eq!(state.group_requests, 0, "{case}");
+            assert!(state.row_requests.is_empty(), "{case}");
+            for group in &state.groups {
+                assert_eq!(group.rows, (0..16).collect::<Vec<_>>(), "{case}");
+            }
+            if separate_viewports {
+                assert_eq!(
+                    state.scroll.offset(),
+                    outer_offset,
+                    "a child focus reveal must not scroll the outer viewport"
+                );
+                assert_eq!(state.groups[0].scroll.offset().y, px(0.));
+            } else {
+                assert!(
+                    !window.find_by_label("Reorder North").visible(),
+                    "the outer group must not recenter after revealing its child"
+                );
+            }
+            assert_eq!(state.groups[1].scroll.offset().y, px(0.));
+            assert_eq!(state.groups[2].scroll.offset().y, px(0.));
+            no_indicator(window);
+        })
+        .unwrap();
+    }
+}
+
+#[derive(Default)]
+struct WheelScrollFixture {
+    outer: ScrollHandle,
+    inner: ScrollHandle,
+}
+
+impl Render for WheelScrollFixture {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let list = div()
+            .id("wheel-inner")
+            .test_support()
+            .relative()
+            .size_full()
+            .min_h_0()
+            .overflow_y_scroll()
+            .track_scroll(&self.inner)
+            .child(
+                Sortable::new("wheel-rows")
+                    .scroll_handle(&self.inner)
+                    .items((0..16).map(|id| {
+                        SortableItem::new(row_id(id))
+                            .accessibility_label(format!("wheel row {id}"))
+                            .child(div().h(px(40.)).child(format!("Row {id}")))
+                    }))
+                    .on_reorder(|_, _, _| {}),
+            )
+            .map(|viewport| {
+                v_flex()
+                    .relative()
+                    .h(px(160.))
+                    .w_full()
+                    .min_h_0()
+                    .overflow_hidden()
+                    .child(ScrollBounce::new("inner-bounce", &self.inner, viewport))
+                    .vertical_scrollbar(&self.inner)
+            });
+
+        v_flex().size_full().p_4().child(
+            div()
+                .id("wheel-outer")
+                .test_support()
+                .relative()
+                .size_full()
+                .min_h_0()
+                .overflow_y_scroll()
+                .track_scroll(&self.outer)
+                .child(
+                    v_flex()
+                        .child(div().id("wheel-outside").test_support().h(px(40.)))
+                        .child(list)
+                        .child(div().id("wheel-footer").test_support().h(px(400.))),
+                )
+                .map(|viewport| {
+                    v_flex()
+                        .relative()
+                        .w(px(320.))
+                        .h(px(240.))
+                        .min_h_0()
+                        .overflow_hidden()
+                        .child(ScrollBounce::new("outer-bounce", &self.outer, viewport))
+                        .vertical_scrollbar(&self.outer)
+                }),
+        )
+    }
+}
+
+#[gpui_kit::test]
+async fn nested_wheel_scrolling_keeps_the_sortable_viewport_owner(cx: &mut TestAppContext) {
+    cx.update(gpui_kit::init);
+    let (handle, content) = cx
+        .update(|cx| {
+            gpui_kit::open_window(
+                WindowOptions {
+                    window_bounds: Some(WindowBounds::Windowed(Bounds::new(
+                        Default::default(),
+                        size(px(520.), px(420.)),
+                    ))),
+                    ..Default::default()
+                },
+                cx,
+                |_, cx| cx.new(|_| WheelScrollFixture::default()),
+            )
+        })
+        .await
+        .expect("open nested wheel window");
+    activate(handle, cx);
+    let footer = cx
+        .update_window(handle, |_, window, cx| {
+            let footer = window.find("wheel-footer").bounds();
+            assert!(content.read(cx).outer.max_offset().y > px(0.));
+            assert!(content.read(cx).inner.max_offset().y > px(0.));
+            window.scroll(
+                "wheel-inner",
+                ScrollDelta::Pixels(point(px(0.), px(-80.))),
+                cx,
+            );
+            footer
+        })
+        .unwrap();
+    settle(handle, cx);
+    cx.update_window(handle, |_, window, cx| {
+        let state = content.read(cx);
+        assert!(state.inner.offset().y < px(0.));
+        assert_eq!(state.outer.offset(), point(px(0.), px(0.)));
+        assert_eq!(
+            window.find("wheel-footer").bounds(),
+            footer,
+            "wheel input inside the list must not move the surrounding page"
+        );
+        let inner_offset = state.inner.offset();
+        window.scroll(
+            "wheel-outside",
+            ScrollDelta::Pixels(point(px(0.), px(-80.))),
+            cx,
+        );
+        assert!(content.read(cx).outer.offset().y < px(0.));
+        assert_eq!(content.read(cx).inner.offset(), inner_offset);
+        no_indicator(window);
+    })
+    .unwrap();
 }
 
 #[gpui_kit::test]

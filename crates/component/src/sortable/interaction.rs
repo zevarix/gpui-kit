@@ -14,6 +14,7 @@ use super::{
 
 struct Handle {
     focus: FocusHandle,
+    content_focus: FocusHandle,
     _blur: Subscription,
 }
 
@@ -31,7 +32,7 @@ pub(super) struct Interaction {
     can_move: Option<MovePredicate>,
     geometry: Weak<Geometry>,
     auto_scroll: AutoScroll,
-    reveal_source: Option<ElementId>,
+    reveal_focus: bool,
 }
 
 impl Interaction {
@@ -50,7 +51,7 @@ impl Interaction {
             can_move: None,
             geometry: Weak::new(),
             auto_scroll: AutoScroll::default(),
-            reveal_source: None,
+            reveal_focus: false,
         }
     }
 
@@ -92,8 +93,8 @@ impl Interaction {
         // An order/identity/disabled transition invalidates the whole gesture,
         // rather than applying a stale visible index to a new occupant.
         self.auto_scroll.stop();
-        if let Some(gesture) = self.gesture.take() {
-            self.reveal_source = Some(gesture.source);
+        if self.gesture.take().is_some() {
+            self.reveal_focus = true;
             self.pointer_drag = Weak::new();
             self.serial = self.serial.wrapping_add(1);
             self.announcement = "Reordering cancelled.".into();
@@ -127,8 +128,14 @@ impl Interaction {
                         state.cancel(cx);
                     }
                 });
-                self.handles
-                    .insert(item.id.clone(), Handle { focus, _blur: blur });
+                self.handles.insert(
+                    item.id.clone(),
+                    Handle {
+                        focus,
+                        content_focus: cx.focus_handle().tab_stop(false),
+                        _blur: blur,
+                    },
+                );
             }
         }
 
@@ -157,6 +164,12 @@ impl Interaction {
         self.handles.get(item).map(|handle| handle.focus.clone())
     }
 
+    pub fn content_focus(&self, item: &ElementId) -> Option<FocusHandle> {
+        self.handles
+            .get(item)
+            .map(|handle| handle.content_focus.clone())
+    }
+
     pub fn set_geometry(&mut self, geometry: &Rc<Geometry>) {
         self.geometry = Rc::downgrade(geometry);
         if geometry.scroll_handle.is_none() {
@@ -164,24 +177,39 @@ impl Interaction {
         }
     }
 
-    pub fn take_focus_reveal(&mut self) -> Option<(ElementId, u64)> {
-        self.reveal_source
-            .take()
-            .map(|source| (source, self.serial))
+    pub fn take_focus_reveal(&mut self) -> Option<u64> {
+        std::mem::take(&mut self.reveal_focus).then_some(self.serial)
     }
 
-    pub fn reveal_focus(&self, source: &ElementId, serial: u64, window: &mut Window) {
-        // The owner may accept, ignore, or remove the source. Use its new
-        // layout, and do not scroll back after Tab moved focus elsewhere.
-        if self.serial != serial
-            || self.gesture.is_some()
-            || !self
-                .focus(source)
-                .is_some_and(|focus| focus.is_focused(window))
-        {
+    pub fn focus_reveal_target(
+        &self,
+        serial: u64,
+        window: &Window,
+        cx: &App,
+    ) -> Option<FocusHandle> {
+        if self.serial != serial || self.gesture.is_some() {
+            return None;
+        }
+        // Follow the actual focus target after Tab, instead of restoring the
+        // departed source. Focus outside this container belongs to its owner.
+        let focus = window.focused(cx)?;
+        self.container_focus
+            .contains(&focus, window)
+            .then_some(focus)
+    }
+
+    pub fn reveal_focused_row(&self, window: &mut Window, cx: &App) {
+        // A newer gesture owns its destination, even if an ancestor requested
+        // this reveal while focus was entering the nested container.
+        if self.gesture.is_some() {
             return;
         }
-        if let Some(index) = self.items.iter().position(|item| &item.id == source) {
+        let index = self.items.iter().position(|item| {
+            self.handles.get(&item.id).is_some_and(|handle| {
+                handle.focus.is_focused(window) || handle.content_focus.contains_focused(window, cx)
+            })
+        });
+        if let Some(index) = index {
             if self
                 .geometry
                 .upgrade()
@@ -304,7 +332,7 @@ impl Interaction {
 
         self.serial = self.serial.wrapping_add(1);
         self.auto_scroll.stop();
-        self.reveal_source = None;
+        self.reveal_focus = false;
         self.pointer_drag = Weak::new();
         self.source_label = label;
         self.gesture = Some(Gesture {
@@ -373,7 +401,7 @@ impl Interaction {
     pub fn finish(&mut self, cx: &mut Context<Self>) -> Option<SortableMove> {
         self.auto_scroll.stop();
         let gesture = self.gesture.take()?;
-        self.reveal_source = Some(gesture.source.clone());
+        self.reveal_focus = true;
         self.pointer_drag = Weak::new();
         self.serial = self.serial.wrapping_add(1);
         let request = (self.enabled && self.valid_ids)
@@ -391,8 +419,8 @@ impl Interaction {
 
     pub fn cancel(&mut self, cx: &mut Context<Self>) {
         self.auto_scroll.stop();
-        if let Some(gesture) = self.gesture.take() {
-            self.reveal_source = Some(gesture.source);
+        if self.gesture.take().is_some() {
+            self.reveal_focus = true;
             self.pointer_drag = Weak::new();
             self.serial = self.serial.wrapping_add(1);
             self.announcement = "Reordering cancelled.".into();

@@ -1,3 +1,4 @@
+use gpui_kit::base::ScrollBounce;
 use gpui_kit::component::{
     ActiveTheme, StyledExt,
     button::Button,
@@ -325,12 +326,10 @@ impl SortableStory {
                 div()
                     .id("group-viewport")
                     .relative()
-                    .h_80()
-                    .w_full()
+                    .size_full()
                     .min_h_0()
                     .overflow_y_scroll()
                     .track_scroll(&self.group_scroll)
-                    .vertical_scrollbar(&self.group_scroll)
                     .child(
                         Sortable::new("channel-groups")
                             .scroll_handle(&self.group_scroll)
@@ -405,7 +404,22 @@ impl SortableStory {
                                     )
                             }))
                             .on_reorder(cx.listener(Self::request_group_reorder)),
-                    ),
+                    )
+                    // Join the gallery's nested wheel routing with Sortable's own handle.
+                    .map(|viewport| {
+                        v_flex()
+                            .relative()
+                            .h_80()
+                            .w_full()
+                            .min_h_0()
+                            .overflow_hidden()
+                            .child(ScrollBounce::new(
+                                "group-scroll-bounce",
+                                &self.group_scroll,
+                                viewport,
+                            ))
+                            .vertical_scrollbar(&self.group_scroll)
+                    }),
             )
             .child(
                 v_flex()
@@ -471,12 +485,10 @@ impl Render for SortableStory {
                         div()
                             .id("channel-viewport")
                             .relative()
-                            .h_64()
-                            .w_full()
+                            .size_full()
                             .min_h_0()
                             .overflow_y_scroll()
                             .track_scroll(&self.channel_scroll)
-                            .vertical_scrollbar(&self.channel_scroll)
                             .child(
                                 Sortable::new("notification-channels")
                                     .scroll_handle(&self.channel_scroll)
@@ -514,7 +526,21 @@ impl Render for SortableStory {
                                             )
                                     }))
                                     .on_reorder(cx.listener(Self::request_reorder)),
-                            ),
+                            )
+                            .map(|viewport| {
+                                v_flex()
+                                    .relative()
+                                    .h_64()
+                                    .w_full()
+                                    .min_h_0()
+                                    .overflow_hidden()
+                                    .child(ScrollBounce::new(
+                                        "channel-scroll-bounce",
+                                        &self.channel_scroll,
+                                        viewport,
+                                    ))
+                                    .vertical_scrollbar(&self.channel_scroll)
+                            }),
                     )
                     .child(
                         v_flex()

@@ -176,28 +176,42 @@ Sortable::new("groups")
 
 ```rust
 use gpui_kit::{div, ScrollHandle};
-use gpui_kit::component::scroll::ScrollableElement as _;
+use gpui_kit::base::ScrollBounce;
+use gpui_kit::component::{scroll::ScrollableElement as _, v_flex};
 
-div()
-    .id("channel-viewport")
+v_flex()
     .relative()
     .h_64()
     .w_full()
     .min_h_0()
-    .overflow_y_scroll()
-    .track_scroll(&self.scroll_handle)
+    .overflow_hidden()
+    .child(ScrollBounce::new(
+        "channel-scroll-bounce",
+        &self.scroll_handle,
+        div()
+            .id("channel-viewport")
+            .relative()
+            .size_full()
+            .min_h_0()
+            .overflow_y_scroll()
+            .track_scroll(&self.scroll_handle)
+            .child(
+                Sortable::new("channel-order")
+                    .scroll_handle(&self.scroll_handle)
+                    .items(self.items.iter().map(|(id, label)| {
+                        SortableItem::new(id.clone())
+                            .accessibility_label(label.clone())
+                            .child(label.clone())
+                    }))
+                    .on_reorder(cx.listener(Self::request_reorder)),
+            ),
+    ))
     .vertical_scrollbar(&self.scroll_handle)
-    .child(
-        Sortable::new("channel-order")
-            .scroll_handle(&self.scroll_handle)
-            .items(self.items.iter().map(|(id, label)| {
-                SortableItem::new(id.clone())
-                    .accessibility_label(label.clone())
-                    .child(label.clone())
-            }))
-            .on_reorder(cx.listener(Self::request_reorder)),
-    )
 ```
+
+已有的 `ScrollBounce` 会与外层 Kit 滚动区域协调鼠标滚轮事件的归属。
+将滚动条放在它的包装层之外，让滚动条保持固定，不随内容移动。
+仅使用原始的 `overflow_y_scroll` div 不会参与这套嵌套滚轮分发机制。
 
 这段代码在前面的受控视图中增加了持久的 `scroll_handle` 字段。
 `scroll_handle` 连接已有的祖先容器，不会另建视口、添加 `track_scroll` 或决定滚动条样式。
@@ -222,7 +236,11 @@ div()
 
 交互结束时，如果源条目的手柄仍有焦点，配置的视口也会显示该手柄在应用当前传入顺序中的位置。
 请求被接受、被忽略或交互被取消时，都适用这一行为。Tab 和 Shift-Tab 继续正常转移焦点；
-焦点移到其他控件后，组件不会再将原手柄滚动到可见区域。
+如果焦点移到容器内的另一个手柄或行内控件，最近的 Sortable 会通过自己配置的视口显示新焦点所在行。
+组件保留实际的焦点目标；如果焦点移到容器外的控件，则不调整列表的滚动位置，也不会将焦点拉回。
+组件不会再将已经离开的手柄滚动到可见区域。
+
+这项显示操作依据测量到的行边界。如果一个叶子行自身就高于视口，则不能保证该行内任意控件都可见。
 
 此组件面向有界的设置列表，不提供虚拟化；集合规模较大时应使用 List 或 DataTable。
 

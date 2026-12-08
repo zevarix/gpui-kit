@@ -197,28 +197,43 @@ constrained height and vertical scrolling:
 
 ```rust
 use gpui_kit::{div, ScrollHandle};
-use gpui_kit::component::scroll::ScrollableElement as _;
+use gpui_kit::base::ScrollBounce;
+use gpui_kit::component::{scroll::ScrollableElement as _, v_flex};
 
-div()
-    .id("channel-viewport")
+v_flex()
     .relative()
     .h_64()
     .w_full()
     .min_h_0()
-    .overflow_y_scroll()
-    .track_scroll(&self.scroll_handle)
+    .overflow_hidden()
+    .child(ScrollBounce::new(
+        "channel-scroll-bounce",
+        &self.scroll_handle,
+        div()
+            .id("channel-viewport")
+            .relative()
+            .size_full()
+            .min_h_0()
+            .overflow_y_scroll()
+            .track_scroll(&self.scroll_handle)
+            .child(
+                Sortable::new("channel-order")
+                    .scroll_handle(&self.scroll_handle)
+                    .items(self.items.iter().map(|(id, label)| {
+                        SortableItem::new(id.clone())
+                            .accessibility_label(label.clone())
+                            .child(label.clone())
+                    }))
+                    .on_reorder(cx.listener(Self::request_reorder)),
+            ),
+    ))
     .vertical_scrollbar(&self.scroll_handle)
-    .child(
-        Sortable::new("channel-order")
-            .scroll_handle(&self.scroll_handle)
-            .items(self.items.iter().map(|(id, label)| {
-                SortableItem::new(id.clone())
-                    .accessibility_label(label.clone())
-                    .child(label.clone())
-            }))
-            .on_reorder(cx.listener(Self::request_reorder)),
-    )
 ```
+
+The existing `ScrollBounce` coordinates mouse-wheel ownership with enclosing
+Kit scroll areas. Keep the scrollbar outside its wrapper so it stays fixed
+while the content moves. A raw `overflow_y_scroll` div alone does not join that
+nested wheel routing.
 
 This extends the controlled view above with a retained `scroll_handle` field.
 `scroll_handle` connects to an existing ancestor; it does not create a second
@@ -253,8 +268,14 @@ begin, commit and cancel contract remains unchanged.
 When a move ends, the configured viewport also reveals the source handle at
 its current owner-supplied position if that handle still has focus. This applies
 after accepted or ignored requests and cancellation. Tab and Shift-Tab continue
-normal focus departure; the component does not reveal the previous handle after
-focus moves elsewhere.
+normal focus departure. If focus moves to a handle or row control within the
+container, the nearest Sortable reveals that newly focused row through its
+configured viewport. It preserves the actual focus target and leaves an
+outside control's focus and the list's scroll offset alone. The component does
+not scroll back to the departed handle.
+
+This reveal uses measured row bounds. It does not guarantee visibility of an
+arbitrary control inside a leaf row that is itself taller than the viewport.
 
 This is a bounded settings list, not a virtualized collection; use List or
 DataTable for collection-scale data.

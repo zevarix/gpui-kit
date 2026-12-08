@@ -284,6 +284,10 @@ impl Render for DragPreview {
     }
 }
 
+#[derive(Clone, PartialEq, gpui::Action)]
+#[action(no_json, no_register)]
+struct RevealFocusedRow;
+
 /// Capture every release, even over a child control or outside the container.
 /// Run cleanup after normal dispatch so a valid drop can commit first.
 fn lifecycle(owner: WeakEntity<Interaction>, geometry: Rc<Geometry>) -> impl IntoElement {
@@ -299,10 +303,20 @@ fn lifecycle(owner: WeakEntity<Interaction>, geometry: Rc<Geometry>) -> impl Int
                 })
                 .ok()
                 .flatten();
-            if let Some((source, serial)) = reveal {
+            if let Some(serial) = reveal {
                 let owner = owner.clone();
                 window.on_next_frame(move |window, cx| {
-                    _ = owner.update(cx, |state, _| state.reveal_focus(&source, serial, window));
+                    let focus = owner
+                        .update(cx, |state, cx| {
+                            state.focus_reveal_target(serial, window, cx)
+                        })
+                        .ok()
+                        .flatten();
+                    if let Some(focus) = focus {
+                        // Release the source owner's lease before dispatch.
+                        // The nearest nested Sortable owns the focused row.
+                        focus.dispatch_action(&RevealFocusedRow, window, cx);
+                    }
                 });
             }
             window.on_mouse_event(move |event: &MouseUpEvent, phase, window, cx| {
@@ -426,6 +440,7 @@ impl RenderOnce for Sortable {
             .enumerate()
             .map(|(index, item)| {
                 let identity = item.id.clone();
+                let content_focus = owner.read(cx).content_focus(&identity);
                 let label = item.label.clone();
                 // Duplicate domain IDs must not create duplicate native keyed
                 // controls. Content still renders, under inert diagnostic IDs.
@@ -519,6 +534,7 @@ impl RenderOnce for Sortable {
                     .child(
                         div()
                             .id("content")
+                            .when_some(content_focus, |content, focus| content.track_focus(&focus))
                             .flex_1()
                             .min_w_0()
                             .children(item.children),
@@ -559,6 +575,15 @@ impl RenderOnce for Sortable {
             .capture_key_down({
                 let owner = owner.downgrade();
                 move |event, window, cx| keyboard(event, &owner, window, cx)
+            })
+            .on_action({
+                let owner = owner.downgrade();
+                move |_: &RevealFocusedRow, window, cx| {
+                    // Always consume this private action, including when this
+                    // owner cannot scroll. An outer row may be an entire group.
+                    cx.stop_propagation();
+                    _ = owner.update(cx, |state, cx| state.reveal_focused_row(window, cx));
+                }
             })
             .when(enabled, |this| {
                 this.on_drag_move({

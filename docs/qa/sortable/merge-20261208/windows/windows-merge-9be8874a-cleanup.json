@@ -1,0 +1,14 @@
+{
+  "checkedUtc": "2026-12-08T18:04:22.379201+00:00",
+  "sourceHead": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+  "relaySessionClosed": true,
+  "relayProcessAbsent": true,
+  "relayListenerClosed": true,
+  "onlyDisposableRelayArchiveRemoved": true,
+  "removedBytes": 87380268,
+  "sourceAndNativeArchiveSha256": "68858e405de322d967c7db8cb6217e3459409d3a89d4b6e4561082e9e5a1df59",
+  "sourceAndNativeArchivesRetained": true,
+  "nativeCleanupReceiptSha256": "7845310d1aa425cc3ee033e8cb98fcbe541c14a2b0f52bc48477e2e8577daf16",
+  "selectedScreenshotsAndAllRawEvidenceRetained": true,
+  "manifestSha256": "f1838865ef68f9d87d44f3922f1ee865a345e04174f147dd2f8126466b18df7e"
+}

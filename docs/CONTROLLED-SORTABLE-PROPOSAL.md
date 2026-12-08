@@ -1,11 +1,34 @@
 # Controlled sortable lists
 
 Status: controlled flat and grouped lists with move policies and opt-in edge
-scrolling. Headless behavior and the scoped Windows Story native checks pass
-through both pinned GPUI backends. See the
-[native qualification report](CONTROLLED-SORTABLE-NATIVE-QUALIFICATION.md) for
-the exact tested code, evidence, and limits. Native macOS, audible screen-reader
-testing, and downstream application integration remain outstanding.
+scrolling. The scoped Sortable behavior passes through both pinned GPUI backends
+on Windows and Intel macOS. The
+[Windows report](CONTROLLED-SORTABLE-NATIVE-QUALIFICATION.md) and
+[frozen macOS report](CONTROLLED-SORTABLE-MACOS-QUALIFICATION.md) preserve the
+earlier qualification at their exact source and binary identities. The Mac report
+retains an initial unexplained posted-input anomaly and successful instrumented
+repeats.
+
+The later upstream merge at `9be8874a` has now received its own bounded
+[merge qualification](CONTROLLED-SORTABLE-MERGE-QUALIFICATION.md). Its focused
+Sortable tests, Clippy, builds, and scoped reorder/focus checks pass on both
+platforms and backends. Native macOS and explicit-frame public-API diagnostics
+also reproduce an open nested Base bounce lifecycle defect. That finding prevents
+an unqualified pass for the merged candidate. The separate
+[Base correction proposal](CONTROLLED-SORTABLE-BASE-CORRECTION.md) defines the
+private correction and regression scope; no Base production change has been made.
+
+Qualification snapshot: the previously tested `3e853367` implementation and
+its macOS evidence remain preserved on
+`qualification/sortable-macos-20261208`. The newer merge results do not rewrite
+those earlier observations. Select a downstream revision using its own report
+and the disposition of the reproduced Base defect.
+
+Audible screen-reader testing, other native/display configurations, and actual
+downstream integration remain outstanding. The updated
+[Fetcher migration plan](CONTROLLED-SORTABLE-FETCHER-INTEGRATION.md) reconciles
+its merged layout design and the planned native-layout workstream. It prepares
+dependency and Settings adoption without claiming that implementation has begun.
 
 Implementation baseline: GPUI Kit `baa7c52a22c7cf3ce31496bae27c13132e581c55`
 (v0.13.0 workspace), including the upstream canonical-test compatibility fix.
@@ -407,10 +430,23 @@ The Windows Story checks at code revision `10760e6` additionally cover real
 pointer/wheel/keyboard interaction, native Invoke/Toggle, focus and status
 inspection, grouped moves, compact Large-text layout, and light/dark feedback
 through both backends. The linked native report binds those observations to
-binary hashes and records 28 focused Sortable tests per backend. Native macOS
-and audible screen-reader qualification remain outstanding; UI Automation
-inspection does not establish spoken announcement timing or complete
-accessibility support.
+binary hashes and records 28 focused Sortable tests per backend.
+
+The Intel macOS Story checks at source revision `3e853367` use the same
+implementation. Both pinned backends passed 28 focused tests, integration-target
+Clippy, native builds, and the scoped real-window cases recorded in the Mac
+report. Those cases cover flat and grouped pointer moves, pixel wheel input,
+stationary edge scrolling, accepted/ignored requests, policy rejection,
+keyboard and native Press activation, focus reveal and cancellation, and
+compact Large-text light/dark presentation. The report distinguishes a
+non-reproduced posted-release anomaly from successful later observations and
+records normal exit for all three isolated Story runs.
+
+VoiceOver was started and restored off, but its spoken output could not be
+verified through the available export interfaces. Accessibility-tree inspection
+does not establish live announcement timing or complete accessibility support.
+Native Linux, Apple Silicon, other display scales, and actual Fetcher acceptance
+remain separate qualification work.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope

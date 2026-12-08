@@ -1,0 +1,6655 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded Intel macOS Sortable requalification at the upstream merge; scoped Sortable checks pass, but nested Base bounce qualification has a confirmed open defect.",
+  "source": {
+    "repository": "zevarix/gpui-kit",
+    "head": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+    "tree": "7492fa184b38a0aa438150029fd9a671f95ca7e5",
+    "parentQualifiedHead": "3e853367b0769b2ad06a81ed3a504b845f69d8bb",
+    "previousEvidenceHead": "1acc060ec87ebc30186a1aa8ee34a59a56db3919",
+    "productionChangesDuringRun": false,
+    "diagnosticTargets": "Two separately hashed untracked public-API Kit test targets were added only for diagnosis after the six normal checks. They are archived with this evidence, not installed as a production change."
+  },
+  "environment": {
+    "os": "macOS 15.8.3 (24H241)",
+    "architecture": "x86_64",
+    "cpu": "Intel Core i7-8850H",
+    "memoryGiB": 16,
+    "xcode": "16.3",
+    "toolchain": "Rust 1.100.1",
+    "gpuiPre": "0.3.16",
+    "gpuiFast": "0.1.22",
+    "displayLogical": [
+      1680,
+      1050
+    ],
+    "backingScale": 2,
+    "wideWindow": [
+      1280,
+      850
+    ],
+    "initialPreWindow": [
+      1428,
+      850
+    ],
+    "compactWindow": [
+      1000,
+      800
+    ],
+    "appearance": [
+      "Default Light / normal text",
+      "Default Dark / Large text"
+    ],
+    "overrides": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+      "CARGO_TARGET_DIR": "<dedicated-target>",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "distribution": "Isolated local Story app bundles, embedded SVG assets, repository themes, local ad-hoc signature; no Developer ID certificate, notarization, installation replacement, or release."
+  },
+  "automatedChecks": [
+    {
+      "name": "pre-tests",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "test-support",
+        "--locked",
+        "sortable"
+      ],
+      "started": "2026-12-08T17:30:07.888081+00:00",
+      "pid": 17910,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:31:22.306504+00:00",
+      "log_sha256": "33bf6dba61bfc59bd511b9ead60c91a64534f7be22657b52e4c023b5355559a7"
+    },
+    {
+      "name": "pre-clippy",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T17:31:22.308371+00:00",
+      "pid": 18012,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:31:53.355189+00:00",
+      "log_sha256": "55eb726912acaf79d586ba5590c018cab27788a6385624d7a4711edba5a2ce51"
+    },
+    {
+      "name": "pre-build",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed",
+        "--locked",
+        "-j2"
+      ],
+      "started": "2026-12-08T17:31:53.355797+00:00",
+      "pid": 18103,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:33:13.649214+00:00",
+      "log_sha256": "15766e01e975bf456fc2c9157a34e5f0557746c835d9ca61088e08e4d27a5e66"
+    },
+    {
+      "name": "fast-tests",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "sortable"
+      ],
+      "started": "2026-12-08T17:33:15.770675+00:00",
+      "pid": 18272,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:34:30.489094+00:00",
+      "log_sha256": "651e483696f75131955746f58c88e64c2dff3a0dabfc88100840e47aac13c066"
+    },
+    {
+      "name": "fast-clippy",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T17:34:30.489696+00:00",
+      "pid": 18440,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:35:01.635979+00:00",
+      "log_sha256": "7577bc786fd4ecfa77a2612f86471198a09b2b79299e06d2f6704290394d0cd4"
+    },
+    {
+      "name": "fast-build",
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed,gpui-component-story/gpui-fast",
+        "--locked",
+        "-j2"
+      ],
+      "started": "2026-12-08T17:35:01.636658+00:00",
+      "pid": 18557,
+      "exit_code": 0,
+      "ended": "2026-12-08T17:36:28.546108+00:00",
+      "log_sha256": "9b4dc733336c60022ce165af2e4c7e7d318f9906e6cd6ab524eee547336e0eb8"
+    }
+  ],
+  "artifacts": [
+    {
+      "backend": "pre",
+      "source": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+      "sha256": "4b9295c6a1c90396d81ce94af0ecde8d607e377b9b31f13966e405c981dccb0c",
+      "bytes": 230790288,
+      "themeCount": 21,
+      "themes": {
+        "themes/ayu.json": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+        "themes/jellybeans.json": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+        "themes/macos-classic.json": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+        "themes/catppuccin.json": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+        "themes/spaceduck.json": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+        "themes/alduin.json": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+        "themes/gruvbox.json": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+        "themes/harper.json": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+        "themes/mellifluous.json": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+        "themes/aurora.json": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+        "themes/asciinema.json": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+        "themes/tokyonight.json": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+        "themes/adventure.json": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+        "themes/flexoki.json": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+        "themes/fahrenheit.json": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+        "themes/everforest.json": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+        "themes/molokai.json": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+        "themes/twilight.json": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+        "themes/solarized.json": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+        "themes/hybrid.json": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+        "themes/kibble.json": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371"
+      },
+      "pid": 18517,
+      "processStarted": "Tue Dec  8 10:34:52 2026",
+      "launched": "2026-12-08T17:34:52.114644+00:00"
+    },
+    {
+      "backend": "fast",
+      "source": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+      "sha256": "d7285fa95f860ae3580f3b2a3c9f8728b765791012891b5f14a9006d03e3a1b7",
+      "bytes": 242975392,
+      "themeCount": 21,
+      "themes": {
+        "themes/ayu.json": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+        "themes/jellybeans.json": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+        "themes/macos-classic.json": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+        "themes/catppuccin.json": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+        "themes/spaceduck.json": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+        "themes/alduin.json": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+        "themes/gruvbox.json": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+        "themes/harper.json": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+        "themes/mellifluous.json": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+        "themes/aurora.json": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+        "themes/asciinema.json": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+        "themes/tokyonight.json": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+        "themes/adventure.json": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+        "themes/flexoki.json": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+        "themes/fahrenheit.json": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+        "themes/everforest.json": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+        "themes/molokai.json": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+        "themes/twilight.json": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+        "themes/solarized.json": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+        "themes/hybrid.json": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+        "themes/kibble.json": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371"
+      },
+      "pid": 23351,
+      "processStarted": "Tue Dec  8 10:54:09 2026",
+      "launched": "2026-12-08T17:54:09.434263+00:00"
+    }
+  ],
+  "diagnostics": {
+    "nested": {
+      "status": {
+        "source": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+        "probe_sha256": "fe2b91c56420e29e6304c89f900a0982ed0de480c2f350d61003e1cadc97467b",
+        "runner_pid": 22592,
+        "started": "2026-12-08T17:51:56.787789+00:00",
+        "steps": [
+          {
+            "backend": "pre",
+            "command": [
+              "cargo",
+              "+1.100.1",
+              "test",
+              "-p",
+              "gpui-kit",
+              "--test",
+              "scroll_bounce_merge_probe",
+              "--features",
+              "test-support",
+              "--locked",
+              "--",
+              "--nocapture",
+              "--test-threads=1"
+            ],
+            "started": "2026-12-08T17:51:56.788850+00:00",
+            "pid": 22593,
+            "exit_code": 101,
+            "ended": "2026-12-08T17:52:00.591411+00:00",
+            "log_sha256": "ebaf1f8f682bcd02865d9dc1abf79b59d22cb15f0537a1eedde07ba280c53acc"
+          },
+          {
+            "backend": "fast",
+            "command": [
+              "cargo",
+              "+1.100.1",
+              "test",
+              "-p",
+              "gpui-kit",
+              "--test",
+              "scroll_bounce_merge_probe",
+              "--features",
+              "gpui-fast,test-support",
+              "--locked",
+              "--",
+              "--nocapture",
+              "--test-threads=1"
+            ],
+            "started": "2026-12-08T17:52:00.592060+00:00",
+            "pid": 22609,
+            "exit_code": 101,
+            "ended": "2026-12-08T17:52:04.483865+00:00",
+            "log_sha256": "d8332aa6273f895aebb7190b28128ecbb7b779aaaf76abf5b7718282f41436c1"
+          }
+        ],
+        "waiting_for_main_pipeline": false,
+        "complete": true,
+        "ended": "2026-12-08T17:52:04.484490+00:00"
+      },
+      "statusSha256": "84762d18c877534b60e4b05d6eb29393d39b685741389c37da8f92f57ebcc7d9",
+      "passedPerBackend": 5,
+      "failedPerBackend": 6,
+      "sourceSha256": "fe2b91c56420e29e6304c89f900a0982ed0de480c2f350d61003e1cadc97467b",
+      "failures": [
+        "outer_acquired_gesture_releases_on_zero_end",
+        "zero_start_before_next_paint_stretches_outer",
+        "zero_start_followed_by_paint_stretches_outer",
+        "zero_start_with_paint_keeps_later_moves_on_outer",
+        "zero_start_without_paint_keeps_later_moves_on_outer",
+        "zero_start_without_paint_then_nonzero_start_stretches_outer"
+      ],
+      "interpretation": "Six related phase/ownership cases, not six independent defects. Five controls pass, including inner release under the same explicit refreshed-frame clock treatment.",
+      "earlierAttempts": {
+        "v1SourceSha256": "48ce991e2f27e427bde06e756e0fc3b3724169f13b3ab56a24b998152fce7e99",
+        "v1Result": "Diagnostic fixture compile errors E0597/E0505; corrected handle cloning. Not a product failure.",
+        "v2SourceSha256": "9a75635017ec07df0916e3520ee3ed6186669d10d02d89f0d773707b30c767cf",
+        "v2PassedPerBackend": 3,
+        "v2FailedPerBackend": 2,
+        "v3StandaloneRun": false
+      }
+    },
+    "textarea": {
+      "status": {
+        "source": "9be8874a83859fa2e001a3af2a09e73f0835ace6",
+        "probe_sha256": "baacbc0eed48530f5f8346290c2fd5c090b20c63453adf163091be34776c7792",
+        "runner_pid": 23549,
+        "started": "2026-12-08T17:55:06.411139+00:00",
+        "steps": [
+          {
+            "backend": "pre",
+            "command": [
+              "cargo",
+              "+1.100.1",
+              "test",
+              "-p",
+              "gpui-kit",
+              "--test",
+              "textarea_scroll_bounce_refresh_probe",
+              "--features",
+              "test-support",
+              "--locked",
+              "--",
+              "--nocapture"
+            ],
+            "started": "2026-12-08T17:55:06.412219+00:00",
+            "pid": 23550,
+            "exit_code": 0,
+            "ended": "2026-12-08T17:55:10.280880+00:00",
+            "log_sha256": "dc42881bd29de1a2e460131397310c6187b74d566885ff72ea621ec6462ec58f"
+          },
+          {
+            "backend": "fast",
+            "command": [
+              "cargo",
+              "+1.100.1",
+              "test",
+              "-p",
+              "gpui-kit",
+              "--test",
+              "textarea_scroll_bounce_refresh_probe",
+              "--features",
+              "gpui-fast,test-support",
+              "--locked",
+              "--",
+              "--nocapture"
+            ],
+            "started": "2026-12-08T17:55:10.281371+00:00",
+            "pid": 23623,
+            "exit_code": 0,
+            "ended": "2026-12-08T17:55:14.568670+00:00",
+            "log_sha256": "06f3e77ee98daf7b939e39da3cadaaa60806309238f2d58f5d7a51503100d74c"
+          }
+        ],
+        "waiting_for_main_pipeline": false,
+        "complete": true,
+        "ended": "2026-12-08T17:55:14.569186+00:00"
+      },
+      "statusSha256": "528034c20481e55d8e4fa0fac6bc034b962083939f0887e7ae1c25c340b5bbca",
+      "passedPerBackend": 1,
+      "failedPerBackend": 0
+    }
+  },
+  "nativeInput": {
+    "helper": {
+      "at": "2026-12-08T17:33:13.982542+00:00",
+      "compile_exit_code": 0,
+      "source_sha256": "42039018a62e37e3f56e160a93a741f24c3810ac79219c91e37becbff1f9f3fd",
+      "binary_sha256": "481d5e274732bb3f786c78ce2d0458d8202074befd17088dcc4738f0c3b5e66f",
+      "added": "bounded precise CGEvent scroll packets with phase/momentum and pre-post NSEvent conversion telemetry; exact foreground guard for every packet"
+    },
+    "guards": "Exact source, executable hash, PID/start identity, one owned window, intended foreground before input; capture before/after window and semantic state verification.",
+    "wheel": "CGEvent precise wheel packets converted to NSEvent before posting; explicit native phases and momentum. This verifies posted native streams, not physical trackpad operation.",
+    "capture": "Normal OS screenshot shortcut; public images are crops of the owned Story window. Original captures and action receipts retained privately."
+  },
+  "nativeSteps": [
+    {
+      "backend": "pre",
+      "stem": "001-activate",
+      "action": "activate",
+      "args": [],
+      "started": "2026-12-08T17:35:01.086456+00:00",
+      "ended": "2026-12-08T17:35:01.675245+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e953065f7fcd2f283a0946bac9b62a419443f025e46e0735059192a73ddf5bdd",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "002-wide-window",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1428",
+        "850"
+      ],
+      "started": "2026-12-08T17:35:03.780092+00:00",
+      "ended": "2026-12-08T17:35:04.348242+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "5b99e3b1af200b281cf5bdc6bb4dabae1adf3800ea0332ae01e96be30c21382e",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 586.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 853,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "003-initial",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:35:22.929842+00:00",
+      "ended": "2026-12-08T17:35:30.877976+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "09e3943d0f48daa4424b04a48d48924edfe31ab2a9d63aaf61c900b849b32668",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "004-pointer-inner",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T17:36:07.431678+00:00",
+      "ended": "2026-12-08T17:36:08.079660+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e14882b66880cda2b288764366f04fc34888af506c8e1a39ab8d0ccf3cefe133",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "005-acquired-inner-gesture",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-40,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":-200,\"phase\":2,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20},{\"delta\":-30,\"phase\":0,\"momentum\":1,\"delay_ms\":20},{\"delta\":-20,\"phase\":0,\"momentum\":2,\"delay_ms\":20},{\"delta\":0,\"phase\":0,\"momentum\":3,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:36:10.946719+00:00",
+      "ended": "2026-12-08T17:36:11.979263+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "7526a803d9c8f2474bbda51cc8aa24162ea0ece10a282d4e9b90fa4c91e65f03",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 586.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 853,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": -40,
+            "nsDeltaY": -40,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 2,
+            "delayMs": 20,
+            "delta": -200,
+            "nsDeltaY": -200,
+            "nsMomentumPhase": 0,
+            "nsPhase": 4,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 1,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": -30,
+            "nsDeltaY": -30,
+            "nsMomentumPhase": 1,
+            "nsPhase": 0,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 2,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": -20,
+            "nsDeltaY": -20,
+            "nsMomentumPhase": 4,
+            "nsPhase": 0,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 3,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 8,
+            "nsPhase": 0,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:36:11Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "006-held-gesture-result",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:36:31.637629+00:00",
+      "ended": "2026-12-08T17:36:39.465177+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a3240b16c29e96414fc0b399d5962b545c26179f72871c6a4a92904f5b77ceea",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "007-fresh-edge-chains",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-110,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:36:45.372469+00:00",
+      "ended": "2026-12-08T17:36:45.965115+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8c283dc22c87f3861662aa884c7c914178ac31f187660a005190f59c5e144ce4",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 586.5,
+          "y": 190,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 98,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 450,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 853,
+          "y": 657.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": -110,
+            "nsDeltaY": -110,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:36:45Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "008-ancestor-scrolled",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:36:48.189850+00:00",
+      "ended": "2026-12-08T17:36:55.768897+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f4f6cb49e93843ad5964adf5a23f0a8e4c541871f73b720879e41855819d3e64",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "009-reverse-inner",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":80,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:37:30.136504+00:00",
+      "ended": "2026-12-08T17:37:30.735333+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "543380501a14f8b7e7c5abceace09edd9c9e6dde72c467168a4a1ed168103462",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 586.5,
+          "y": 190,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 178,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 530,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 853,
+          "y": 657.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 80,
+            "nsDeltaY": 80,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:37:30Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "010-reset-flat",
+      "action": "press",
+      "args": [
+        "Reset example"
+      ],
+      "started": "2026-12-08T17:37:32.907940+00:00",
+      "ended": "2026-12-08T17:37:33.495032+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c5fdccb3da575d5b89779407df166b96f7c6052895b186049660273d8b9860fe",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "011-pointer-page",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "740"
+      ],
+      "started": "2026-12-08T17:37:35.701765+00:00",
+      "ended": "2026-12-08T17:37:36.302020+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "9e36622715901d83d1f9ae8b2b2005d93bd40e8007d222aa7a7c95bd3850ea75",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "012-page-back-top",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":110,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:37:38.191407+00:00",
+      "ended": "2026-12-08T17:37:38.781224+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d05908f740712bb249c9bd7c0ad8b6ef6973e0aa4d4288bf9e70de51817cb08c",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 586.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 853,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 740
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 110,
+            "nsDeltaY": 110,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:37:38Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "013-flat-pointer",
+      "action": "pointer",
+      "args": [
+        "move",
+        "314",
+        "352"
+      ],
+      "started": "2026-12-08T17:38:28.447930+00:00",
+      "ended": "2026-12-08T17:38:29.048097+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b083314b6de45100e1f56a84da545066f5f7dfea7b20a3869fe8483b49ad37bf",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "014-flat-down",
+      "action": "pointer",
+      "args": [
+        "down",
+        "314",
+        "352"
+      ],
+      "started": "2026-12-08T17:38:31.431173+00:00",
+      "ended": "2026-12-08T17:38:32.032594+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d069d72746ee4e1a34c68febe5a00b4ff579a3073e872f8883200c3f4d27dbf7",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "015-flat-threshold",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "352"
+      ],
+      "started": "2026-12-08T17:38:34.015451+00:00",
+      "ended": "2026-12-08T17:38:34.849883+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b6bb6427e9d63873e23b36fe9b1b2813f016177aa01f27b8964a07ccd41f2513",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 1 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "017-flat-edge-preview",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:38:46.337911+00:00",
+      "ended": "2026-12-08T17:38:54.828096+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "0eaa9c07905c48e388fcfd1df811268fb7e153d216a16ec810c906bad73ebd21",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 1 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "018-flat-edge-reconciled",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "588"
+      ],
+      "started": "2026-12-08T17:39:30.878406+00:00",
+      "ended": "2026-12-08T17:39:31.708624+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d9983119dbc61a5ec8b0697ecc17b8ecf4a1c6d50fe8d836825644b9996a54bd",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "019-flat-final-edge-preview",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:39:34.068398+00:00",
+      "ended": "2026-12-08T17:39:42.700413+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "7fb5b08e84bee14686c772c7bae4cd17db127bcdf75f90078d66664440604a6c",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "020-flat-commit",
+      "action": "pointer",
+      "args": [
+        "up",
+        "322",
+        "588"
+      ],
+      "started": "2026-12-08T17:40:14.987020+00:00",
+      "ended": "2026-12-08T17:40:15.613035+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "080cd5c65516c97d3600da38f183f9e4bf1f255fb255f41f80437f40874e33d4",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reorder requested for Desktop alerts.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "021-keyboard-begin",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T17:40:17.550298+00:00",
+      "ended": "2026-12-08T17:40:18.260919+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c2021fae694a410a37d521c87aa5a643ce8aaba899fc6a138137e9fe4340057c",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "022-keyboard-to-top",
+      "action": "keys",
+      "args": [
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126"
+      ],
+      "started": "2026-12-08T17:40:20.119441+00:00",
+      "ended": "2026-12-08T17:40:27.075788+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "50571c34a8ef5e07a06e654cca99d27d4477e526c5e1490dca54c3185f57b62c",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 1 of 12. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "023-tab-cancel-reveal",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T17:40:32.162138+00:00",
+      "ended": "2026-12-08T17:40:32.873228+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f3664716e05dc3c0ba65c7bec3b6d16c29d5c2c02d9a1fc5d066aa5dc009eba4",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1227,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "024-flat-focus-restored",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:40:35.111007+00:00",
+      "ended": "2026-12-08T17:40:42.748155+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "52d84a9f1291dd807b1d3c95039e241db90b0adfc712c1845e69407d227e50c7",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1227,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "025-narrower-wide-window",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1280",
+        "850"
+      ],
+      "started": "2026-12-08T17:41:24.005346+00:00",
+      "ended": "2026-12-08T17:41:24.662229+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b109245d9a7589efd9df5450c216f03610f1ae2603aac6f809a655c765c983f8",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 528,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "026-flat-focus-clean",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:41:26.739565+00:00",
+      "ended": "2026-12-08T17:41:34.353007+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "97a6862bb13cad342892b1ec084b5a2d2e46c39a22b973481d99fc28cdb486e0",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "027-pointer-page-lower",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "850"
+      ],
+      "started": "2026-12-08T17:41:55.573226+00:00",
+      "ended": "2026-12-08T17:41:56.169710+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "964ec0d61aa0c731a8d01acb9b8c05417140a391ec240d2e8231e46008e27ea4",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "028-group-page",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-600,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:41:58.234721+00:00",
+      "ended": "2026-12-08T17:41:58.834846+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "fce65d32f1e6062f76ce5a17df771c6d14b0f1e85a2b5ac825b36839a64e3768",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": -300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": -72,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": -40,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 167.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 850
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": -600,
+            "nsDeltaY": -600,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:41:58Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "029-groups-initial",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:42:01.012707+00:00",
+      "ended": "2026-12-08T17:42:08.769219+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c6d6bbc8d9983afd2fc18eba98b5f5aa0f88d17ab0cf02d3cca9f7d4e59057dd",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "030-group-pointer",
+      "action": "pointer",
+      "args": [
+        "move",
+        "314",
+        "512"
+      ],
+      "started": "2026-12-08T17:44:15.376112+00:00",
+      "ended": "2026-12-08T17:44:15.962479+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c4342864ffd7e238256a28aedd952f231840d036aef82bd7c5753b6133935eec",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "031-group-down",
+      "action": "pointer",
+      "args": [
+        "down",
+        "314",
+        "512"
+      ],
+      "started": "2026-12-08T17:44:17.832165+00:00",
+      "ended": "2026-12-08T17:44:18.430096+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "6a7b16fc5a23aac02e549fa2de5e802ff1b1bac9669acbd6775c05806d7ddb72",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "032-group-threshold",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "512"
+      ],
+      "started": "2026-12-08T17:44:20.676826+00:00",
+      "ended": "2026-12-08T17:44:21.523417+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c109ab6ed02ef043df973eced9e07ccc71003607b05ee2f75fca863a39d90559",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 496,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 1 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "033-group-edge",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "715"
+      ],
+      "started": "2026-12-08T17:44:23.854625+00:00",
+      "ended": "2026-12-08T17:44:24.750083+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "0cd648768992a3cd0475f52af305fc64dc47cfbec73d7c500707fd3c9db9f59b",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 163,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "034-group-edge-preview",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:44:27.329624+00:00",
+      "ended": "2026-12-08T17:44:35.817575+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d19ee894d098c4bff96b8b7d2801b2b279fb09e6b41486643096adb15eeca908",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 106,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "035-group-over-child-control",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "1222",
+        "703"
+      ],
+      "started": "2026-12-08T17:45:53.450035+00:00",
+      "ended": "2026-12-08T17:45:54.342705+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "7d2a526f62c1324ce61a7db04db1f551f780359fbc893d68ef6c6bb418ce0f7e",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 106,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "036-group-drop-on-child-control",
+      "action": "pointer",
+      "args": [
+        "up",
+        "1222",
+        "703"
+      ],
+      "started": "2026-12-08T17:45:56.724187+00:00",
+      "ended": "2026-12-08T17:45:57.367986+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a01d8dca3bbd0927decc8f1bb91dea4e352f8b3649897ab7ac314a85bfa2d184",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 590,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "037-child-keyboard-begin",
+      "action": "press",
+      "args": [
+        "Reorder Personal: Email digest"
+      ],
+      "started": "2026-12-08T17:45:59.711607+00:00",
+      "ended": "2026-12-08T17:46:00.282111+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "6b38c590e1c73e74deb764d492d9539089b523635b8f92b8a92050969ff0e8dd",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 338,
+          "y": 559,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal: Email digest, position 2 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "038-child-keyboard-last",
+      "action": "keys",
+      "args": [
+        "125",
+        "125",
+        "125",
+        "125"
+      ],
+      "started": "2026-12-08T17:46:02.340008+00:00",
+      "ended": "2026-12-08T17:46:04.868627+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a75cac2307a81fac1a6eead75cdffceb8e9701625596346e2de478b51081b795",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 338,
+          "y": 559,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal: Email digest, position 6 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "039-nested-tab-cancel",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T17:46:06.638274+00:00",
+      "ended": "2026-12-08T17:46:07.346086+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "627d27711fea2bf7be99d7379a2a4fd32e7188d4e0a3c2c5605408a0ef84545b",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "040-nested-cancel-clean",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:46:09.202387+00:00",
+      "ended": "2026-12-08T17:46:16.792597+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a34849db1eb232563045ead44068c431f9d0ed3c127dc2a69245e9656165e523",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "041-pointer-page-return",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "300"
+      ],
+      "started": "2026-12-08T17:47:30.397996+00:00",
+      "ended": "2026-12-08T17:47:30.994696+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "cd024318fd745d1f2a3b9963b395757c94093e35ea223249210907df58d02879",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "042-page-top-for-zero-start",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":600,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:47:33.040918+00:00",
+      "ended": "2026-12-08T17:47:33.637721+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e41f8ecdd00714b1671a12aedb8aaad48420898b418e001328fa7ff6e9e5fda1",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 528,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 300
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 600,
+            "nsDeltaY": 600,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:47:33Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "043-reset-for-zero-start",
+      "action": "press",
+      "args": [
+        "Reset example"
+      ],
+      "started": "2026-12-08T17:47:35.844839+00:00",
+      "ended": "2026-12-08T17:47:36.429840+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "4469f28c79edc23ce6659716903a1a9acc4f95dcbb3dacbfc3288e0894b6fed2",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "044-pointer-zero-start",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T17:47:38.640715+00:00",
+      "ended": "2026-12-08T17:47:39.233879+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "6b638c090c12fab8806b83887768a586fad350bd7d47e931ea3ded80925d040f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "045-zero-start-native",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":60,\"phase\":2,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:47:41.162496+00:00",
+      "ended": "2026-12-08T17:47:41.736180+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "54d7fdcf8ff60b0410f1d2869b5ba0232b3ca051fc1d407751291d2159069fd5",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 0,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 2,
+            "delayMs": 20,
+            "delta": 60,
+            "nsDeltaY": 60,
+            "nsMomentumPhase": 0,
+            "nsPhase": 4,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:47:41Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "046-zero-start-native-held",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:47:44.457794+00:00",
+      "ended": "2026-12-08T17:47:52.243147+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "88cb5e65772c54924132796f0768f765b41e5ef2b6ecc9bc0d66c4c8f75fc2e6",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "047-zero-start-release",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:48:09.432930+00:00",
+      "ended": "2026-12-08T17:48:10.016114+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "fe72ab75e71556abb705313878ce47f5f612c3f1ae37e9e242233b561ba55e7f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:48:09Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "048-bounce-rest",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T17:48:11.926564+00:00",
+      "ended": "2026-12-08T17:48:11.926826+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "36ab87802d60064ce33e7684a8c79c7a6b197cf355cd2c781508894c881a098f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "049-nonzero-start-control",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":60,\"phase\":1,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:48:13.651852+00:00",
+      "ended": "2026-12-08T17:48:14.221095+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c93aba142e6fc2d9851c747610a8fef9c5df832c93c5a8d92c4edf27343606e6",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 60,
+            "nsDeltaY": 60,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:48:13Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "050-nonzero-start-control-held",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:48:16.269921+00:00",
+      "ended": "2026-12-08T17:48:23.811135+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "bce7eb977817ce383c391d2105860cdfaefae5e8fc24423e81c7ea816b85b7f7",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "051-control-release",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:48:27.913262+00:00",
+      "ended": "2026-12-08T17:48:28.485909+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "ce433a2a9836def909e97fa0f7f3d68e3330c79b30bbb8368dcf20a375aca055",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:48:28Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "052-after-ended-settled-read",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T17:49:30.242656+00:00",
+      "ended": "2026-12-08T17:49:30.242915+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8922dea439ff1dd821bcd99c37ef256ba4453e270746c3ac900a3cc49a25c069",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "053-pointer-outside-inner",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "800"
+      ],
+      "started": "2026-12-08T17:49:32.331575+00:00",
+      "ended": "2026-12-08T17:49:32.931309+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "9161eba4760f3bdf02e3845875bdbc4e6e4a714bb202103a14d96ff1983b6213",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "054-explicit-outer-ended-recovery",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:49:35.074351+00:00",
+      "ended": "2026-12-08T17:49:35.650549+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "98f89a226e19b2de1a2f0dffe6643b7af0f54333489b4ba1920b78b5011440b5",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 18517,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 800
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:34:52 2026",
+        "utc": "2026-12-08T17:49:35Z"
+      }
+    },
+    {
+      "backend": "pre",
+      "stem": "055-outer-recovery-read",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T17:49:37.809936+00:00",
+      "ended": "2026-12-08T17:49:37.810194+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "6b972f29e898a4d1eb530c0e241830a5bff9c48e415046df31b2ec563620f41a",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "056-compact-window",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1000",
+        "800"
+      ],
+      "started": "2026-12-08T17:49:39.965085+00:00",
+      "ended": "2026-12-08T17:49:40.502426+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "35f2803a49a106057cd5bd9aff4e6b7e80b01383273570651bd040f080f07ecd",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 799,
+          "y": 1228.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 372.5,
+          "y": 315,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 351,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 703,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 639,
+          "y": 808.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "057-theme-search",
+      "action": "key",
+      "args": [
+        "40",
+        "command"
+      ],
+      "started": "2026-12-08T17:49:42.847942+00:00",
+      "ended": "2026-12-08T17:49:43.573081+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b0096bf476d99235437a3408e7c6069d5ec286cd9c67ea96c8c566174cda28fb",
+      "focused": [
+        {
+          "role": "AXTextField",
+          "title": "Search themes...",
+          "value": "",
+          "x": 319,
+          "y": 160.5,
+          "width": 402,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "058-theme-search-text",
+      "action": "type",
+      "args": [
+        "Default Dark"
+      ],
+      "started": "2026-12-08T17:49:45.478223+00:00",
+      "ended": "2026-12-08T17:49:46.225949+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "726d065ee311426f46aa59d75ece3b731ba48054267efad44c67e5880e26b560",
+      "focused": [
+        {
+          "role": "AXTextField",
+          "title": "Search themes...",
+          "value": "Default Dark",
+          "x": 319,
+          "y": 160.5,
+          "width": 402,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "059-theme-select",
+      "action": "key",
+      "args": [
+        "36"
+      ],
+      "started": "2026-12-08T17:49:48.014045+00:00",
+      "ended": "2026-12-08T17:49:48.720324+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "437dd6c90e159cea53a7aa6e7f734cb4284429862f4d847cd74d28e61c4a197f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 799,
+          "y": 1228.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "060-appearance-menu",
+      "action": "click",
+      "args": [
+        "926",
+        "96"
+      ],
+      "started": "2026-12-08T17:51:19.020856+00:00",
+      "ended": "2026-12-08T17:51:19.572821+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a29ac6c710b7e155bb9cffa12898bdb37fb8c53b8bf002b8d7b5e49d4343da5e",
+      "focused": [],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "061-font-size-menu",
+      "action": "press",
+      "args": [
+        "Font Size"
+      ],
+      "started": "2026-12-08T17:51:47.989096+00:00",
+      "ended": "2026-12-08T17:51:48.568076+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c8c7c7429810dbb172a7b66484fe6a316cb308ed09c1070f5ff7d0b9e0670d50",
+      "focused": [
+        {
+          "role": "AXMenu",
+          "title": "Font Size",
+          "value": null,
+          "x": 598,
+          "y": 112.5,
+          "width": 159,
+          "height": 90
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "062-large-font",
+      "action": "press",
+      "args": [
+        "Large"
+      ],
+      "started": "2026-12-08T17:51:51.269287+00:00",
+      "ended": "2026-12-08T17:51:51.844508+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "1d93e04d652920dfec553473ede2ada53dbfd082f2365133b70a2869baeafdc1",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 1409.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "063-pointer-page-compact",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "800"
+      ],
+      "started": "2026-12-08T17:52:24.834228+00:00",
+      "ended": "2026-12-08T17:52:25.427450+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "54492a99e5abd2c120490c08e371691b0c31e4558df8becfd04ecf9076c0bc0f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 1409.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "064-compact-group-page",
+      "action": "scroll",
+      "args": [
+        "-900"
+      ],
+      "started": "2026-12-08T17:52:27.166881+00:00",
+      "ended": "2026-12-08T17:52:27.743334+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d82c46269ac744c164da7c72a91b79e992d6cea2fa137fa841890bfea31e3eca",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 509.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 349.5,
+          "y": -562.5,
+          "width": 137,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 300,
+          "y": -524.5,
+          "width": 36,
+          "height": 36,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 300,
+          "y": -128.5,
+          "width": 36,
+          "height": 36,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 639.5,
+          "y": -10,
+          "width": 129,
+          "height": 36,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "pre",
+      "stem": "065-compact-dark-initial",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:52:29.965764+00:00",
+      "ended": "2026-12-08T17:52:37.509707+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b5837472a0caede90f234405e05db30ac5efe41f8c0b60e809e98c3c54af806e",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 509.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "066-compact-child-begin",
+      "action": "press",
+      "args": [
+        "Reorder Personal: Email digest"
+      ],
+      "started": "2026-12-08T17:53:23.790017+00:00",
+      "ended": "2026-12-08T17:53:24.357517+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "2a41a1798008c7cf6ab0c752a8bbf508e6b86ea314758a251c6d7774444de4d3",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 345,
+          "y": 501.5,
+          "width": 36,
+          "height": 36
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering Personal: Email digest, position 2 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "067-compact-child-last",
+      "action": "keys",
+      "args": [
+        "125",
+        "125",
+        "125",
+        "125"
+      ],
+      "started": "2026-12-08T17:53:26.285708+00:00",
+      "ended": "2026-12-08T17:53:29.026686+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d956943a716c30aac06aa3981e6329df6f850b8493974517bc842ce45bcffcbd",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 345,
+          "y": 453.5,
+          "width": 36,
+          "height": 36
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering Personal: Email digest, position 6 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "068-compact-tab-cancel",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T17:53:31.281170+00:00",
+      "ended": "2026-12-08T17:53:31.984107+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c77477584be651d1aa4b2a563f8ff589fb15fc0b9b44ca9431c463514cde3e8c",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "069-compact-cancel-clean",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:53:34.405027+00:00",
+      "ended": "2026-12-08T17:53:41.949194+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b89889c07a35190482b01699bd744836dc9faca19062d9b8f38ffd59f2e4d332",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "070-row-control-off",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T17:53:46.063626+00:00",
+      "ended": "2026-12-08T17:53:46.772178+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "609ef68e07088182d4fd29cf6d6038774dfe8045fff9dbdbbca8b9acbd186592",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": false,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "071-row-control-on",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T17:53:48.955964+00:00",
+      "ended": "2026-12-08T17:53:49.668098+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f16f059a1ec05ca4f29b3c912ba69651a16d5485b3bb6044e1626553fb2097c5",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "pre",
+      "stem": "072-normal-quit",
+      "action": "quit",
+      "args": [],
+      "started": "2026-12-08T17:53:51.950996+00:00",
+      "ended": "2026-12-08T17:53:52.239405+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "4a8ceaf9ed8440317c88922cfb46f0ad167449469e973f5842e858da97f8bdbf",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "001-activate",
+      "action": "activate",
+      "args": [],
+      "started": "2026-12-08T17:55:08.405873+00:00",
+      "ended": "2026-12-08T17:55:09.021192+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "d29b5262362366466570d8b1b5ae40876969e80ca798eb98988c0fac608a67e7",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "002-wide-window",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1280",
+        "850"
+      ],
+      "started": "2026-12-08T17:55:11.476575+00:00",
+      "ended": "2026-12-08T17:55:12.027301+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8eb5b9bcf40ef413c7ec7405f6ca9d10625d6ba608f3c612d5ef4e0149b244ca",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "003-initial",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:55:14.336496+00:00",
+      "ended": "2026-12-08T17:55:21.904404+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e1bb0811c51cdddd44b2f15a77969fcde30d800d5c9e16e6fd3b96e10a37f310",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "004-pointer-inner",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T17:58:46.637698+00:00",
+      "ended": "2026-12-08T17:58:47.227037+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "23a1c57600c8f89c18f4a95ff4c82a55189b2b2594a7a10a17c9b90fe4e3c13f",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "005-acquired-phase-momentum",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-40,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":-200,\"phase\":2,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20},{\"delta\":-30,\"phase\":0,\"momentum\":1,\"delay_ms\":20},{\"delta\":-20,\"phase\":0,\"momentum\":2,\"delay_ms\":20},{\"delta\":0,\"phase\":0,\"momentum\":3,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:59:10.630897+00:00",
+      "ended": "2026-12-08T17:59:11.342383+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "eabf6bd7e21b45b9bb2f9411041cadb8c28e3469b269263d4ef204da1d925342",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": -40,
+            "nsDeltaY": -40,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 2,
+            "delayMs": 20,
+            "delta": -200,
+            "nsDeltaY": -200,
+            "nsMomentumPhase": 0,
+            "nsPhase": 4,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 1,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": -30,
+            "nsDeltaY": -30,
+            "nsMomentumPhase": 1,
+            "nsPhase": 0,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 2,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": -20,
+            "nsDeltaY": -20,
+            "nsMomentumPhase": 4,
+            "nsPhase": 0,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 3,
+            "cgPhase": 0,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 8,
+            "nsPhase": 0,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T17:59:10Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "006-acquired-gesture-held",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:59:11.614275+00:00",
+      "ended": "2026-12-08T17:59:19.361876+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "440003450187900df4ff54638b6d6f740498d3baac06c396af01d4f65b1601fb",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "007-fresh-edge-parent",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-110,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:59:19.632872+00:00",
+      "ended": "2026-12-08T17:59:20.231980+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8dec44044697496b1f1687700d47efeb424d6c8744bade4694006963dec6c763",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 190,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 98,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 450,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 657.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": -110,
+            "nsDeltaY": -110,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T17:59:19Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "008-fresh-edge-parent",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T17:59:20.514917+00:00",
+      "ended": "2026-12-08T17:59:27.806252+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "718b5a47e6ea191feb66af357eab3729399a02a2f923cc26b44150566ce0da15",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "009-fresh-reverse-inner",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":80,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T17:59:28.080513+00:00",
+      "ended": "2026-12-08T17:59:28.698308+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "5869bab3e145a5c99b2b26cacfc0caa21ef5b4de2e85b16444aaf5bd2399f09e",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 190,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 178,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 530,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 657.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 80,
+            "nsDeltaY": 80,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T17:59:28Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "010-reset-flat",
+      "action": "press",
+      "args": [
+        "Reset example"
+      ],
+      "started": "2026-12-08T17:59:59.031737+00:00",
+      "ended": "2026-12-08T17:59:59.613737+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "07242f65b2b365dadaa22598ee0844469fae44500afc2a803018bb2b3ed951bc",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "011-pointer-page",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "740"
+      ],
+      "started": "2026-12-08T17:59:59.887525+00:00",
+      "ended": "2026-12-08T18:00:00.487335+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "26a94f0fbd10ad6749332b9648eecba9848ab53b27cd11c5da550d26d548f283",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "012-page-return",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":110,\"phase\":1,\"momentum\":0,\"delay_ms\":20},{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":20}]"
+      ],
+      "started": "2026-12-08T18:00:00.754107+00:00",
+      "ended": "2026-12-08T18:00:01.838686+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "fa5ff897771d825af8bc7e01ba057961e12f0e0bbb67d4f67373fea0b899c002",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 740
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 20,
+            "delta": 110,
+            "nsDeltaY": 110,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 20,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:00:00Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "013-pointer-flat",
+      "action": "pointer",
+      "args": [
+        "move",
+        "314",
+        "352"
+      ],
+      "started": "2026-12-08T18:00:02.106333+00:00",
+      "ended": "2026-12-08T18:00:02.697798+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "865bf74c79816e944f9aed8d8ab5d72865c180cea2040ad6991171892bf06610",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "014-flat-down",
+      "action": "pointer",
+      "args": [
+        "down",
+        "314",
+        "352"
+      ],
+      "started": "2026-12-08T18:00:02.977185+00:00",
+      "ended": "2026-12-08T18:00:03.590662+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "084a0220fdbb96d473a51b5a9de61267909c892fe32004aba604195de6848236",
+      "focused": [],
+      "statuses": [
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "015-flat-threshold",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "352"
+      ],
+      "started": "2026-12-08T18:00:03.858889+00:00",
+      "ended": "2026-12-08T18:00:04.834074+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "7002866b7905eae6e1332dffa92c511638c6ca8645826baec7460039575200b8",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 1 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "016-flat-edge",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "588"
+      ],
+      "started": "2026-12-08T18:00:05.403744+00:00",
+      "ended": "2026-12-08T18:00:06.229766+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "bc29e67205e9d546694fb78dc7b8578ced26171d83b7a588e96ed7de5f8faab5",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "017-flat-edge-preview",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:00:11.668069+00:00",
+      "ended": "2026-12-08T18:00:19.972510+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "cf3d4278edce876a64946a36fc4d2227298cc162a6275f3a86f10445d4279949",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 208,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Release to request this position, or Escape to cancel.",
+        "No move requested",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "018-flat-commit",
+      "action": "pointer",
+      "args": [
+        "up",
+        "322",
+        "588"
+      ],
+      "started": "2026-12-08T18:00:20.596145+00:00",
+      "ended": "2026-12-08T18:00:21.415907+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c10f5f869310368180bc17a1ed9b889572e086868253664111eb279e9aa6dad5",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reorder requested for Desktop alerts.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "019-keyboard-begin",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T18:00:21.685529+00:00",
+      "ended": "2026-12-08T18:00:22.391006+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "142cfa3e6518191b5627995c34163e50b03eb0bc18ac169626fe50a80b0deecf",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 12 of 12. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "020-keyboard-top",
+      "action": "keys",
+      "args": [
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126",
+        "126"
+      ],
+      "started": "2026-12-08T18:00:22.656561+00:00",
+      "ended": "2026-12-08T18:00:29.573207+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f7f77aeadb8e350366dec981be9f85c4af988192a81761f01984d88c81dd9824",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Desktop alerts",
+          "value": null,
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering Desktop alerts, position 1 of 12. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "021-tab-cancel",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T18:00:29.857072+00:00",
+      "ended": "2026-12-08T18:00:30.564730+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "ca7694efbc5901af680ed26903eea4aa63a8733280efe5fc51717048584d30be",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "022-flat-focus-recovered",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:00:30.836007+00:00",
+      "ended": "2026-12-08T18:00:39.393253+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c0c251e1fa80df56326c1b4fe52631a23096065686dd95b3a6a0cbcab8c494b6",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "023-pointer-page-bottom",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "850"
+      ],
+      "started": "2026-12-08T18:00:55.395848+00:00",
+      "ended": "2026-12-08T18:00:55.984436+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "133c0fdc84127049d9ae55e72e3327aaec3bbd82d8f37ed94a64dda685c24c2e",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": 566,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "024-page-to-groups",
+      "action": "scroll",
+      "args": [
+        "-600"
+      ],
+      "started": "2026-12-08T18:00:56.250000+00:00",
+      "ended": "2026-12-08T18:00:56.820183+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f9799c7fc05e9fa66ee49223617970082819c6e9722d9bd48bb68f333524ed48",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": -300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": -72,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": -40,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 167.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "025-groups-before",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:00:57.084653+00:00",
+      "ended": "2026-12-08T18:01:04.677565+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8f37f21cb5bd3aa60372866d25605b9456b760a00efa1a95fee4e854c903d2b1",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "026-group-pointer",
+      "action": "pointer",
+      "args": [
+        "move",
+        "314",
+        "512"
+      ],
+      "started": "2026-12-08T18:01:04.967895+00:00",
+      "ended": "2026-12-08T18:01:05.563561+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "67ace5cd9a01c35495dc440354ae74343c01384d8aee8c23e5f0cdb2177892c6",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "027-group-down",
+      "action": "pointer",
+      "args": [
+        "down",
+        "314",
+        "512"
+      ],
+      "started": "2026-12-08T18:01:05.840607+00:00",
+      "ended": "2026-12-08T18:01:06.446476+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "17c4146a2dbb2c5a77fdae59cdc6eb0b2417311998b8cd686b2286ea22b068b3",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Desktop alerts",
+          "value": true,
+          "x": 1079,
+          "y": -34,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "028-group-threshold",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "512"
+      ],
+      "started": "2026-12-08T18:01:06.719005+00:00",
+      "ended": "2026-12-08T18:01:07.629428+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "34cfa05d865189db7e40eff5e825a7b624147b4fda5fa64b1426258fe702cee1",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 496,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 1 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "029-group-edge",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "322",
+        "715"
+      ],
+      "started": "2026-12-08T18:01:08.211545+00:00",
+      "ended": "2026-12-08T18:01:09.093504+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b598b9258d41cc1b5a661d2d88cc01e2664857164532fc5253bebbb2e444459d",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 311,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "030-group-edge-preview",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:01:14.806421+00:00",
+      "ended": "2026-12-08T18:01:23.333400+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "55a6ddeb6bde450e556033355cc84e7386b78b36396ecd518c83c60cfd11db43",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 106,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "031-group-over-child",
+      "action": "pointer",
+      "args": [
+        "drag",
+        "1222",
+        "703"
+      ],
+      "started": "2026-12-08T18:01:23.862254+00:00",
+      "ended": "2026-12-08T18:01:24.697141+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "59aa7848bf578a225c52771e08c1cae8037723cac8067d00f2868d977d241f7d",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 106,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal group, position 3 of 3. Release to request this position, or Escape to cancel.",
+        "No grouped move requested"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "032-group-commit",
+      "action": "pointer",
+      "args": [
+        "up",
+        "1222",
+        "703"
+      ],
+      "started": "2026-12-08T18:01:25.234047+00:00",
+      "ended": "2026-12-08T18:01:25.876558+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "66d1027ab887e0952ea740f0df9a8ba0433a8e31632acb1a07c2dd1a2d581923",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal group",
+          "value": null,
+          "x": 298,
+          "y": 590,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "033-nested-begin",
+      "action": "press",
+      "args": [
+        "Reorder Personal: Email digest"
+      ],
+      "started": "2026-12-08T18:01:26.200281+00:00",
+      "ended": "2026-12-08T18:01:26.799539+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "709d0be656474294311915d022e11037a21e2e3628c227b9654036b7bc31c926",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 338,
+          "y": 559,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal: Email digest, position 2 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "034-nested-bottom",
+      "action": "keys",
+      "args": [
+        "125",
+        "125",
+        "125",
+        "125"
+      ],
+      "started": "2026-12-08T18:01:27.074206+00:00",
+      "ended": "2026-12-08T18:01:29.605069+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "bb25a153fafa408ab09aa75c86397b0b6b51bfc6e2d3d52dca5967847eacfacf",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 338,
+          "y": 559,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering Personal: Email digest, position 6 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "035-nested-tab-cancel",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T18:01:29.882843+00:00",
+      "ended": "2026-12-08T18:01:30.597913+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "cc359557466cb564d9707c4a64a9ff8950485c0a880ceca12553b394de4cec87",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "036-nested-focus-recovered",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:01:30.868920+00:00",
+      "ended": "2026-12-08T18:01:38.414783+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "33b63329171dc0e86c5832fbf88a55d6a41726a770a1a3d80522285fe6447f2d",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "037-pointer-page-top",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "300"
+      ],
+      "started": "2026-12-08T18:02:09.296072+00:00",
+      "ended": "2026-12-08T18:02:09.897376+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f085751aec9711ec08f551354b3486d9bc52cfda262cf0c30191af0d009544f8",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 565,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "038-page-return",
+      "action": "scroll",
+      "args": [
+        "600"
+      ],
+      "started": "2026-12-08T18:02:10.167675+00:00",
+      "ended": "2026-12-08T18:02:10.740656+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a351b4faffefc4815f9ee35388604faeaf5c3a3c01e241617091051402f840d0",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "Applied: Desktop alerts after Weekly summary (request 1)",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 528,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 560,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "039-reset-flat",
+      "action": "press",
+      "args": [
+        "Reset example"
+      ],
+      "started": "2026-12-08T18:02:11.008697+00:00",
+      "ended": "2026-12-08T18:02:11.599805+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a49a507c77037b46409a76123b6de070e6298758a2d3d146d852236393f93992",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "040-pointer-inner-start",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T18:02:11.869298+00:00",
+      "ended": "2026-12-08T18:02:12.515915+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a9129649d5ff92515931b81ad20ac7cdb5f5be5d0af2059ee0ea3887c144c447",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "041-zero-start-then-move",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":60,\"phase\":2,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T18:02:12.869479+00:00",
+      "ended": "2026-12-08T18:02:13.833848+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "77411b5f0e7bf465a0beefa29e2968335f244352a67ba9bbd7f7d4649a33b05b",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 0,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          },
+          {
+            "cgMomentum": 0,
+            "cgPhase": 2,
+            "delayMs": 0,
+            "delta": 60,
+            "nsDeltaY": 60,
+            "nsMomentumPhase": 0,
+            "nsPhase": 4,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:02:12Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "042-zero-start-held",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:02:14.103857+00:00",
+      "ended": "2026-12-08T18:02:21.670267+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "1359f2337a0d1ce6e05cc4fc525ca7d8909755110d4e94e6ed80f6795827ab5f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "043-zero-start-release",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T18:02:21.940241+00:00",
+      "ended": "2026-12-08T18:02:22.521906+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "092ec9a55b87a3aa6c01c55162aba4f09e4c71a817904eddf4c30044ac672f4e",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 0,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:02:22Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "044-nonzero-start-control",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":60,\"phase\":1,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T18:02:22.799129+00:00",
+      "ended": "2026-12-08T18:02:23.349729+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "f8d76a946ba12e6f95a4be5d16b7e714bfcb9cf8dba5356d95e36af3fa3836e6",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 1,
+            "delayMs": 0,
+            "delta": 60,
+            "nsDeltaY": 60,
+            "nsMomentumPhase": 0,
+            "nsPhase": 1,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:02:22Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "045-nonzero-start-held",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:02:23.618591+00:00",
+      "ended": "2026-12-08T18:02:30.908951+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "9011419e09942f6cd40602fc9552f198fc876b4a38c9903f4a60a85a97a34dba",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "046-outer-zero-end",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T18:02:38.663113+00:00",
+      "ended": "2026-12-08T18:02:39.216423+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "1cbbb453f4a44cda4641a565caf49422754a31cee6acf465f934faca2de955eb",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 440
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 0,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:02:38Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "047-after-outer-end",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T18:02:39.499589+00:00",
+      "ended": "2026-12-08T18:02:39.499906+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "22883c033af6220236f095960e1ec3f78c6b5086354d4df867c95bbff9f340f9",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "048-outer-still-held",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T18:02:56.442479+00:00",
+      "ended": "2026-12-08T18:02:56.442729+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "0b3ed1d8741775315ae65c26fa75f967e82d599f5e0ad6367dbc24b4171e21a0",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 304.5,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 340.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 692.5,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 772,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "049-pointer-page-recovery",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "800"
+      ],
+      "started": "2026-12-08T18:02:56.711892+00:00",
+      "ended": "2026-12-08T18:02:57.303175+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "10f048dfd4daa7c67d824c53b3c434e3c4b82a9b0c60b6cac4b4a9d48ad84e37",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1169.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "050-outer-end-recovery",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T18:02:57.572359+00:00",
+      "ended": "2026-12-08T18:02:58.154858+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c6c3520ce5104f779d7a3753413a09a0f34e679b72542fe4ca857abe18d9a89f",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ],
+      "postedNativeTelemetry": {
+        "action": "scroll-sequence",
+        "executable": "<qualification-root>/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 23351,
+        "pointerAfter": {
+          "hidLeftPressed": false,
+          "nativePressedMouseButtons": 0,
+          "sessionLeftPressed": false,
+          "x": 700,
+          "y": 800
+        },
+        "postedPackets": [
+          {
+            "cgMomentum": 0,
+            "cgPhase": 4,
+            "delayMs": 0,
+            "delta": 0,
+            "nsDeltaY": 0,
+            "nsMomentumPhase": 0,
+            "nsPhase": 8,
+            "nsPrecise": true
+          }
+        ],
+        "process_started": "Tue Dec  8 10:54:09 2026",
+        "utc": "2026-12-08T18:02:57Z"
+      }
+    },
+    {
+      "backend": "fast",
+      "stem": "051-outer-recovered",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T18:02:58.422624+00:00",
+      "ended": "2026-12-08T18:02:58.422881+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "8e24a8302fdce96290591c05cd2f0e1acf4b1e2c42cb06a1e7bbd3683957cf99",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 1079,
+          "y": 1165,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 512.5,
+          "y": 300,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 336,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 688,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 779,
+          "y": 767.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "052-compact-window",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1000",
+        "800"
+      ],
+      "started": "2026-12-08T18:02:58.692475+00:00",
+      "ended": "2026-12-08T18:02:59.236109+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "972d8be6089523f9459fe9cba0a1199350548d19e461a439c0630bc629b1a7e1",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 799,
+          "y": 1228.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 372.5,
+          "y": 315,
+          "width": 127,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 298,
+          "y": 351,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 298,
+          "y": 703,
+          "width": 32,
+          "height": 32,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 639,
+          "y": 808.5,
+          "width": 117,
+          "height": 32,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "053-theme-selector",
+      "action": "key",
+      "args": [
+        "40",
+        "command"
+      ],
+      "started": "2026-12-08T18:02:59.502064+00:00",
+      "ended": "2026-12-08T18:03:00.228939+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "79e0894e938cc6d0fbaade06b6111b173c7efc10ff55eaf6d5ba9b847696d35a",
+      "focused": [
+        {
+          "role": "AXTextField",
+          "title": "Search themes...",
+          "value": "",
+          "x": 319,
+          "y": 160.5,
+          "width": 402,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "054-theme-search",
+      "action": "type",
+      "args": [
+        "Default Dark"
+      ],
+      "started": "2026-12-08T18:03:00.507179+00:00",
+      "ended": "2026-12-08T18:03:01.255747+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "30686125316b532c802aebcf8219a6c8752f173e8631c958cf1fdd93356db296",
+      "focused": [
+        {
+          "role": "AXTextField",
+          "title": "Search themes...",
+          "value": "Default Dark",
+          "x": 319,
+          "y": 160.5,
+          "width": 402,
+          "height": 32
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "055-theme-dark",
+      "action": "key",
+      "args": [
+        "36"
+      ],
+      "started": "2026-12-08T18:03:01.581773+00:00",
+      "ended": "2026-12-08T18:03:02.330426+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "635f2e951e447cd7a142a4dc9cea23b8522b5e1edc45fb82469a18c3cead6e74",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 799,
+          "y": 1228.5,
+          "width": 96,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "056-appearance-down",
+      "action": "pointer",
+      "args": [
+        "down",
+        "926",
+        "96"
+      ],
+      "started": "2026-12-08T18:03:13.131577+00:00",
+      "ended": "2026-12-08T18:03:13.738178+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e2b3d5285baadac55d266ff59cf85c0d55313883ca2c0a3296b0e11f84c86646",
+      "focused": [],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "057-appearance-up",
+      "action": "pointer",
+      "args": [
+        "up",
+        "926",
+        "96"
+      ],
+      "started": "2026-12-08T18:03:14.011469+00:00",
+      "ended": "2026-12-08T18:03:14.614254+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "885f696de6dd9bcf9abc66beb798b56c8525aa2bc39b06fdffb70981089809a3",
+      "focused": [],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "058-font-size",
+      "action": "press",
+      "args": [
+        "Font Size"
+      ],
+      "started": "2026-12-08T18:03:14.888545+00:00",
+      "ended": "2026-12-08T18:03:15.462144+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "9a81747811ac0c7ac39245fc1631cccdb009e0ceb52f466ef2a918613313d86d",
+      "focused": [
+        {
+          "role": "AXMenu",
+          "title": "Font Size",
+          "value": null,
+          "x": 942,
+          "y": 112.5,
+          "width": 159,
+          "height": 90
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "059-large-text",
+      "action": "press",
+      "args": [
+        "Large"
+      ],
+      "started": "2026-12-08T18:03:15.738024+00:00",
+      "ended": "2026-12-08T18:03:16.306875+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a1601b4c26cb89fdb02777843a32fc4b5c2b19258de6755155208611839d01ef",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 1409.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "060-pointer-page",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "800"
+      ],
+      "started": "2026-12-08T18:03:16.572577+00:00",
+      "ended": "2026-12-08T18:03:17.168584+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "a1e3b67e235dedba85b93dffe342d4c65b791ce4cd45e969ecbe442da7deb0c0",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 1409.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "061-compact-to-groups",
+      "action": "scroll",
+      "args": [
+        "-900"
+      ],
+      "started": "2026-12-08T18:03:17.436043+00:00",
+      "ended": "2026-12-08T18:03:17.999520+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "87285bfec93e7dab051ca557e9caae22c3ca08b1fbecf8f305f62c160bbfc007",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 509.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": [
+        {
+          "title": "Apply moves",
+          "x": 349.5,
+          "y": -562.5,
+          "width": 137,
+          "height": 20,
+          "value": true
+        },
+        {
+          "title": "Reorder Desktop alerts",
+          "x": 300,
+          "y": -524.5,
+          "width": 36,
+          "height": 36,
+          "value": null
+        },
+        {
+          "title": "Reorder Weekly summary",
+          "x": 300,
+          "y": -128.5,
+          "width": 36,
+          "height": 36,
+          "value": null
+        },
+        {
+          "title": "Reset example",
+          "x": 639.5,
+          "y": -10,
+          "width": 129,
+          "height": 36,
+          "value": null
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "stem": "062-compact-dark-initial",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:03:18.273932+00:00",
+      "ended": "2026-12-08T18:03:25.855998+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "b9668e66443a20284e475a8effa94bcf24c4465b6ca641c50a2e55e10bacf5db",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 509.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "063-compact-nested-begin",
+      "action": "press",
+      "args": [
+        "Reorder Personal: Email digest"
+      ],
+      "started": "2026-12-08T18:03:43.565378+00:00",
+      "ended": "2026-12-08T18:03:44.133308+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "9d6e567226515a3232e6cb6209cba5fd398c057d4dee92e87d1fca4f7f37a691",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 345,
+          "y": 501.5,
+          "width": 36,
+          "height": 36
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering Personal: Email digest, position 2 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "064-compact-nested-bottom",
+      "action": "keys",
+      "args": [
+        "125",
+        "125",
+        "125",
+        "125"
+      ],
+      "started": "2026-12-08T18:03:44.401211+00:00",
+      "ended": "2026-12-08T18:03:46.917846+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "3e034c84e69dda81f79ec2cc54ed6ef922827e6356db073d42da7d3b5f8c2ad3",
+      "focused": [
+        {
+          "role": "AXButton",
+          "title": "Reorder Personal: Email digest",
+          "value": null,
+          "x": 345,
+          "y": 453.5,
+          "width": 36,
+          "height": 36
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering Personal: Email digest, position 6 of 6. Use Up and Down, Enter to commit, or Escape to cancel.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "065-compact-tab-cancel",
+      "action": "key",
+      "args": [
+        "48"
+      ],
+      "started": "2026-12-08T18:03:47.193309+00:00",
+      "ended": "2026-12-08T18:03:47.898541+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "c7b19accce415c7f846fc7e68c19510c784e0ca9e804aeb594190cf9c059a804",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "066-compact-focus-recovered",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T18:03:48.171338+00:00",
+      "ended": "2026-12-08T18:03:55.749637+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "17778723cee56d7ba69d395732359dc9eed91ddcaa155f5e14607b2d1b848af4",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "067-focused-toggle-off",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T18:03:56.017024+00:00",
+      "ended": "2026-12-08T18:03:56.722011+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "fcbdccd45314ba4251e8c08196f50ec2903b8e28a33c5c7046efd327f41a7df7",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": false,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "068-focused-toggle-on",
+      "action": "key",
+      "args": [
+        "49"
+      ],
+      "started": "2026-12-08T18:03:56.988445+00:00",
+      "ended": "2026-12-08T18:03:57.694391+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "e4173fe0f2331c9a1c4da5f544266fbda5c4a1d6fdc4d1dbb8d4bb866f902308",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    },
+    {
+      "backend": "fast",
+      "stem": "069-normal-quit",
+      "action": "quit",
+      "args": [],
+      "started": "2026-12-08T18:03:57.966158+00:00",
+      "ended": "2026-12-08T18:03:58.256304+00:00",
+      "complete": true,
+      "error": null,
+      "receiptSha256": "122c5847befe5c6966ea49e2d0a3f981581a09cf59d8cfb6b89117e85fb8ffe3",
+      "focused": [
+        {
+          "role": "AXCheckBox",
+          "title": "Enable Personal: Email digest",
+          "value": true,
+          "x": 781.5,
+          "y": 461.5,
+          "width": 103,
+          "height": 20
+        }
+      ],
+      "statuses": [
+        "Reordering cancelled.",
+        "No move requested",
+        "Reordering cancelled.",
+        "Reorder requested for Personal group.",
+        "Applied: Personal group after Project (request 1)"
+      ],
+      "geometry": []
+    }
+  ],
+  "selectedScreenshots": [
+    {
+      "file": "pre-019-flat-final-edge-preview.png",
+      "backend": "pre",
+      "sourceStem": "019-flat-final-edge-preview",
+      "purpose": "Flat edge preview at final destination",
+      "sha256": "bb413c88768b64f556d25324507033e514dc7f6f549a5f77c7738b148e24602e",
+      "bytes": 398028,
+      "actionReceiptSha256": "7fb5b08e84bee14686c772c7bae4cd17db127bcdf75f90078d66664440604a6c",
+      "cropReceiptSha256": "a90c241b4a1a874241d43bae4c73b78ee9bd4108bec2697f5d78331c51affdc5",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "pre-040-nested-cancel-clean.png",
+      "backend": "pre",
+      "sourceStem": "040-nested-cancel-clean",
+      "purpose": "Nested cancellation and visible row-control focus",
+      "sha256": "736ca8480e52ccacdb3cf8b3503c40f70b2f351b395dcfdffa24b98034b9f895",
+      "bytes": 388471,
+      "actionReceiptSha256": "a34849db1eb232563045ead44068c431f9d0ed3c127dc2a69245e9656165e523",
+      "cropReceiptSha256": "f9c84d6615becef004e5cf982d4dc79f007f6d6d37d1680142097dd652ff1daa",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "pre-046-zero-start-native-held.png",
+      "backend": "pre",
+      "sourceStem": "046-zero-start-native-held",
+      "purpose": "Zero Started followed by Moved stretches only inner list",
+      "sha256": "f18fedf163b2fdd19a82397f95236bffc213d3de94309818ce075891cae758d1",
+      "bytes": 374549,
+      "actionReceiptSha256": "88cb5e65772c54924132796f0768f765b41e5ef2b6ecc9bc0d66c4c8f75fc2e6",
+      "cropReceiptSha256": "e2f2dedaa617f9b969351288b2a0003a161a0788210f541dd6314eaa3f88fdb8",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "pre-050-nonzero-start-control-held.png",
+      "backend": "pre",
+      "sourceStem": "050-nonzero-start-control-held",
+      "purpose": "Nonzero Started control stretches outer page",
+      "sha256": "c8bc0d79301eabe5e40a4a940b2e8077d948c735c7b376f2d2e76e8cb5b9b775",
+      "bytes": 374570,
+      "actionReceiptSha256": "bce7eb977817ce383c391d2105860cdfaefae5e8fc24423e81c7ea816b85b7f7",
+      "cropReceiptSha256": "a713445c9149086efd0bb719f3e0f26dd273c46976a3291a5786b712971609d3",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "pre-069-compact-cancel-clean.png",
+      "backend": "pre",
+      "sourceStem": "069-compact-cancel-clean",
+      "purpose": "Dark Large compact nested cancellation and focus",
+      "sha256": "fbdd523737ae71fe246a39ea8925118edf4a95136753adea8cfb16605c90cd4f",
+      "bytes": 346425,
+      "actionReceiptSha256": "b89889c07a35190482b01699bd744836dc9faca19062d9b8f38ffd59f2e4d332",
+      "cropReceiptSha256": "635cb776ba18cb8283de0637913c47faed06819037ba852b9e40e63588f3998a",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "fast-008-fresh-edge-parent.png",
+      "backend": "fast",
+      "sourceStem": "008-fresh-edge-parent",
+      "purpose": "Fresh gesture at inner boundary reaches outer page",
+      "sha256": "0253fc4e2ac6aa3fd4e3a1c3226d870861e63368f25a8b86def60911279f9eb2",
+      "bytes": 367781,
+      "actionReceiptSha256": "718b5a47e6ea191feb66af357eab3729399a02a2f923cc26b44150566ce0da15",
+      "cropReceiptSha256": "18a371b791e4256279c3716456e0a3b2937f22e5d4012deafc35576e2482a0d9",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "fast-017-flat-edge-preview.png",
+      "backend": "fast",
+      "sourceStem": "017-flat-edge-preview",
+      "purpose": "Flat pointer edge auto-scroll insertion preview",
+      "sha256": "6ecc401f3195e9db42c248dbbeff9c6590d5119d58c53c02c3306c185627a8fb",
+      "bytes": 382144,
+      "actionReceiptSha256": "cf3d4278edce876a64946a36fc4d2227298cc162a6275f3a86f10445d4279949",
+      "cropReceiptSha256": "bf36b99ed31c108f232ffe96a375a8b5322656ae951958a4a8d1b46a7346e200",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "fast-030-group-edge-preview.png",
+      "backend": "fast",
+      "sourceStem": "030-group-edge-preview",
+      "purpose": "Whole-group edge preview",
+      "sha256": "78f0f4e3896c20e53708bdff597513c6395fb4f674a705ba272156d9eb8a88f5",
+      "bytes": 389157,
+      "actionReceiptSha256": "55a6ddeb6bde450e556033355cc84e7386b78b36396ecd518c83c60cfd11db43",
+      "cropReceiptSha256": "76c373f46837923badfff20251df07bf27da241e56b2184c26a51768d368f694",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "fast-036-nested-focus-recovered.png",
+      "backend": "fast",
+      "sourceStem": "036-nested-focus-recovered",
+      "purpose": "Committed group membership and nested cancellation",
+      "sha256": "e8137633f9e8c3aace6f7ec6a86288a15265385bec1aa87cc36ce5a81985a269",
+      "bytes": 388171,
+      "actionReceiptSha256": "33b63329171dc0e86c5832fbf88a55d6a41726a770a1a3d80522285fe6447f2d",
+      "cropReceiptSha256": "ae43f8dbbb2b2c6985b2a764b1db3a7f4cc27ca50fdf8cc3de1f0e820e0c11cb",
+      "personallyInspectedByPrimary": true
+    },
+    {
+      "file": "fast-066-compact-focus-recovered.png",
+      "backend": "fast",
+      "sourceStem": "066-compact-focus-recovered",
+      "purpose": "Dark Large compact nested cancellation and focus",
+      "sha256": "6039449718ffb34344d96d23fab6b6c5cf788ff0ec847128e2854f671eab7daa",
+      "bytes": 347595,
+      "actionReceiptSha256": "17778723cee56d7ba69d395732359dc9eed91ddcaa155f5e14607b2d1b848af4",
+      "cropReceiptSha256": "5d9e469eb5f64deaf2d66730bee02d40799f6b087f97eca802bb9875074fc6c0",
+      "personallyInspectedByPrimary": true
+    }
+  ],
+  "excludedPublicCaptures": [
+    {
+      "backend": "pre",
+      "stem": "024-flat-focus-restored",
+      "reason": "Unrelated desktop notification overlapped capture; clean replacement026 retained."
+    },
+    {
+      "backend": "pre",
+      "stem": "017-flat-edge-preview",
+      "reason": "After a transport interruption, this was an intermediate first-position state, not final edge evidence; final019 retained."
+    }
+  ],
+  "nativeAssertions": {
+    "wheel": "Acquired inner gesture reaches its end while outer Apply moves remains y300. Fresh -110 gesture moves outer Apply to y190; fresh +80 reverses inner while outer stays y190. Both backends.",
+    "flat": "Pointer drag Desktop alerts to last position requests Desktop alerts after Weekly summary once. Keyboard move to first position then Tab cancels and reveals Enable Desktop alerts at y566. Both backends.",
+    "group": "Pointer edge drag Personal after Project, released over a child Inspect control, commits one group request with all child membership preserved. Both backends.",
+    "nested": "Keyboard Personal Email digest to position6 followed by Tab clears active presentation/status and focuses that row checkbox. Both backends.",
+    "compact": "1000x800 Dark/Large: nested destination6 reveals ancestor; Tab focuses Enable Personal Email digest at y461.5; Space toggles false then true, proving operability. Both backends.",
+    "baseFinding": "Zero Started then positive Moved selects inner stretch; positive Started selects outer stretch; outer Ended0 over inner fails to release, later Ended0 over page body restores. Reproduced natively on both backends and in exact v4 diagnostic."
+  },
+  "cleanup": {
+    "checkedUtc": "2026-12-08T18:04:37.816426+00:00",
+    "receiptSha256": "12bbb408b1175a2170ef2e0f267469e33e26e06236a5f670eeafe2f9b18bd59a",
+    "preservationBeforeSha256": "9ed14c7fb9d1445e2f829a6b1e6875c0555672107064323448b1016552eb5fe9",
+    "protectedFilesChecked": 24,
+    "allBytesAndRecordedMetadataUnchanged": true,
+    "sameFetcherProcessIdentity": true,
+    "fetcherInputOrNavigation": false,
+    "allOwnedStoryAppsClosed": true,
+    "exits": {
+      "pre": {
+        "pid": 18517,
+        "exit_code": 0,
+        "at": "2026-12-08T17:53:52.208714+00:00"
+      },
+      "fast": {
+        "pid": 23351,
+        "exit_code": 0,
+        "at": "2026-12-08T18:03:58.224980+00:00"
+      }
+    },
+    "previousQualificationCheckoutUnchanged": true,
+    "temporaryOSPermissionChanges": false
+  },
+  "limitations": [
+    "Confirmed nested precise-wheel Base lifecycle defect remains; no unqualified merged-candidate native pass.",
+    "This is a bounded merge requalification, not a rerun of every earlier native case or the entire integration suite.",
+    "No audible VoiceOver or other spoken screen-reader verification; accessibility tree inspection does not prove spoken timing.",
+    "Posted precise native wheel/phase/momentum packets do not establish physical trackpad behavior.",
+    "No native Linux, other DPI configurations, separate minimum-Rust-version qualification, or actual Fetcher Settings integration.",
+    "Existing compact gallery description clipping remains separate. Viewport pixels and geometry govern reachability rather than accessibility offscreen flags.",
+    "No Base, Shell, Sortable production, dependency manifest, or lockfile modifications were made for this requalification."
+  ]
+}

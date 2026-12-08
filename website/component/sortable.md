@@ -1,6 +1,6 @@
 ---
 title: Sortable
-description: Controlled reordering for short lists and groups, with dedicated handles and keyboard access.
+description: Controlled reordering for bounded lists and groups, with handles, keyboard access and edge auto-scroll.
 maturity: [experimental]
 ---
 
@@ -12,10 +12,11 @@ the application owns the collection, its stable IDs and any persistence.
 `SortableItem` keeps normal row content, including buttons and switches,
 separate from the reorder handle.
 
-**Prototype scope:** short vertical lists and groups that fit in their viewport.
-Nest a Sortable inside a group's content to reorder groups and their rows
-independently. Use `can_move` for application-specific destination rules.
-Cross-list transfers, edge auto-scroll and virtualization are not supported.
+**Prototype scope:** bounded vertical lists and groups, including content taller
+than its viewport. Nest a Sortable inside a group's content to reorder groups
+and their rows independently. Use `can_move` for application-specific
+destination rules and `scroll_handle` to opt into drag edge scrolling.
+Cross-list transfers and virtualization are not supported.
 This prototype is not part of the GPUI Kit 0.13.0 release.
 
 ## Import
@@ -154,7 +155,8 @@ another's drags, even when their local row IDs repeat. Keyboard reordering
 likewise applies only to the focused handle's list.
 
 Keep this composition bounded. It does not provide tree reparenting,
-cross-group transfers, independent scrolling coordination or virtualization.
+cross-group transfers or virtualization. Each list explicitly chooses its
+scroll owner as described below.
 
 ## Identity and dynamic changes
 
@@ -185,6 +187,77 @@ Hovering changes the proposed destination without changing the owner's order.
 Release over a valid destination to request the move. Escape or release outside
 the list cancels it. A cancelled or ignored move leaves no active insertion
 indicator and the next gesture can begin normally.
+
+## Scrolling
+
+Keep a `gpui_kit::ScrollHandle` on the owning view and initialize it once with
+`ScrollHandle::default()`. Attach it to the ancestor that owns the viewport,
+then pass that same handle to `Sortable::scroll_handle`. The viewport needs a
+constrained height and vertical scrolling:
+
+```rust
+use gpui_kit::{div, ScrollHandle};
+use gpui_kit::component::scroll::ScrollableElement as _;
+
+div()
+    .id("channel-viewport")
+    .relative()
+    .h_64()
+    .w_full()
+    .min_h_0()
+    .overflow_y_scroll()
+    .track_scroll(&self.scroll_handle)
+    .vertical_scrollbar(&self.scroll_handle)
+    .child(
+        Sortable::new("channel-order")
+            .scroll_handle(&self.scroll_handle)
+            .items(self.items.iter().map(|(id, label)| {
+                SortableItem::new(id.clone())
+                    .accessibility_label(label.clone())
+                    .child(label.clone())
+            }))
+            .on_reorder(cx.listener(Self::request_reorder)),
+    )
+```
+
+This extends the controlled view above with a retained `scroll_handle` field.
+`scroll_handle` connects to an existing ancestor; it does not create a second
+viewport, attach `track_scroll`, or choose a scrollbar. Use the handle of the
+actual ancestor containing this list, not an unrelated scroll area. Recreating
+the handle during every render would lose that connection.
+
+Hold a drag near the top or bottom of the visible viewport to scroll. The
+pointer may stay still: as rows move beneath it, the insertion target updates
+from their current positions. The viewport comes from the handle's measured
+bounds, intersected with the list's current clipping region. The full height
+of the list is not treated as the viewport.
+
+Only the source list drives scrolling for its gesture. For grouped settings,
+pass the same outer viewport handle to the outer Sortable and each inner
+Sortable that should scroll that viewport. If an inner list instead has its
+own scroll area, pass its own ancestor's handle. The component does not also
+scroll another ancestor or transfer the row between lists.
+
+Scrolling stops at the top and bottom limits, in the middle of the viewport,
+or when the pointer leaves the visible source list. Returning to an edge can
+resume it while the same drag is held. A completed or cancelled gesture stops
+scrolling before the owner callback; source removal, disabling, unmounting,
+window closure and external drag cancellation also stop it. Idle lists
+schedule no recurring scroll work.
+
+Continuous edge scrolling applies to pointer drags. With a configured scroll
+handle, Up and Down also adjust the viewport once to reveal the chosen
+insertion edge; they do not start a recurring scroll task. The keyboard's
+begin, commit and cancel contract remains unchanged.
+
+When a move ends, the configured viewport also reveals the source handle at
+its current owner-supplied position if that handle still has focus. This applies
+after accepted or ignored requests and cancellation. Tab and Shift-Tab continue
+normal focus departure; the component does not reveal the previous handle after
+focus moves elsewhere.
+
+This is a bounded settings list, not a virtualized collection; use List or
+DataTable for collection-scale data.
 
 ## Keyboard and accessibility
 
@@ -273,6 +346,7 @@ A predicate filters destinations; it does not disable the source handle.
 | `.item(item)` / `.items(items)` | Supply the current ordered `SortableItem` values |
 | `.disabled(bool)` | Set reorder availability; defaults to `false` |
 | `.can_move(predicate)` | Filter destinations with `Fn(&SortableMove, &App) -> bool`; defaults to allowing valid moves |
+| `.scroll_handle(&ScrollHandle)` | Opt into drag edge scrolling through an existing ancestor viewport; defaults to no auto-scroll |
 | `.on_reorder(callback)` | Receive `Fn(&SortableMove, &mut Window, &mut App)` requests |
 | `SortableItem::new(id)` | Create a row with stable identity |
 | `.accessibility_label(label)` | Name the item for the handle, preview and announcements |
@@ -288,20 +362,24 @@ The component owns its handle lane and insertion feedback.
 
 ## Gallery
 
-The Sortable story contains a four-row notification list with working Enabled
-switches and Inspect buttons. Turn off **Apply moves** to observe an ignored
+The Sortable story contains twelve named notification channels in a bounded
+scroll viewport, with working Enabled switches and Inspect buttons. Turn off **Apply moves** to observe an ignored
 request without changing the order. **Enable reordering** and **Allow moving
 Mobile push** demonstrate container and item availability. **Reverse order**
 changes the owner's model directly; **Reset example** restores the initial
-example. The current order and last applied or ignored request stay visible.
+example and returns the viewport to the top. The current order and last
+applied or ignored request stay visible.
 
-The **Grouped channels** section has Personal and Team groups, each with its
-own Enabled switches and Inspect buttons. The outer handles move whole groups;
-inner handles move Email digest and Mobile push within their group.
+The **Grouped channels** section has Personal, Team and Project groups, each
+with six channels, Enabled switches and Inspect buttons. All groups share one
+viewport. The outer handles move whole groups; inner handles reorder channels
+within their group.
 Desktop alerts remains first through a disabled source handle plus the
 `can_move` policy. **Apply grouped moves** can ignore either kind of request,
-and **Reset groups** restores the example. Group and child order remain visible.
+and **Reset groups** restores the example and returns its viewport to the top.
+Group and child order remain visible.
 
-These examples demonstrate short lists and groups. Large collections and edge
-auto-scroll remain unsupported. Native Windows/macOS rendering, accessibility
-Press delivery and screen-reader speech require separate platform qualification.
+Hold a drag near an edge without moving the pointer to observe scrolling and
+retargeting. The examples keep the data bounded; large collections still need
+virtualization. Native Windows/macOS rendering, accessibility Press delivery
+and screen-reader speech require separate platform qualification.

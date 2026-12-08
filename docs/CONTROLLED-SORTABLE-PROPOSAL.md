@@ -1,8 +1,9 @@
 # Controlled sortable lists
 
-Status: controlled list and grouped-list candidate with a shared allowed-move
-predicate. Edge auto-scroll remains planned work. Native platform and visual
-qualification are outstanding.
+Status: controlled flat and grouped lists with move policies and opt-in edge
+scrolling. Headless behavior is qualified on Windows with both pinned GPUI
+backends. Native presentation, accessibility and downstream integration remain
+outstanding.
 
 Implementation baseline: GPUI Kit `baa7c52a22c7cf3ce31496bae27c13132e581c55`
 (v0.13.0 workspace), including the upstream canonical-test compatibility fix.
@@ -25,9 +26,10 @@ accidentally transferring a child into a different group. Long lists must remain
 usable through an explicit scroll owner and edge auto-scroll. The application
 continues to own ordering, grouping rules, persistence, and domain operations.
 
-The candidate now covers bounded flat lists and the grouped composition.
-Edge auto-scroll remains an explicit integration requirement below; the current
-candidate does not complete the long-list or downstream application outcome.
+The candidate covers bounded flat lists and the grouped composition. The
+scrolling step adds an explicit connection to an existing ancestor viewport.
+Its qualification requirements are below; headless scrolling evidence alone
+does not complete the native or downstream application outcome.
 
 ## Existing groundwork
 
@@ -79,7 +81,7 @@ operations, and saving preferences remain outside the component.
 
 ## Prototype public contract
 
-The list and grouped-list candidate implements the following API. The
+The list, grouped-list and scrolling candidate implements the following API. The
 [Sortable guide](../website/component/sortable.md) documents its current behavior
 and includes a complete controlled consumer. These signatures are a contribution
 candidate; upstream acceptance is not assumed.
@@ -90,6 +92,7 @@ candidate; upstream acceptance is not assumed.
 | `Sortable::item(item)` / `items(items)` | Supplies the currently ordered `SortableItem` values |
 | `Sortable::disabled(bool)` | Disables reordering and cancels an active gesture when it becomes disabled |
 | `Sortable::can_move(predicate)` | Filters pointer/keyboard destinations and commit with `Fn(&SortableMove, &App) -> bool + 'static` |
+| `Sortable::scroll_handle(&ScrollHandle)` | Opts into pointer edge scrolling through the measured viewport of an existing ancestor |
 | `Sortable::on_reorder(callback)` | Requests one move; the application decides whether and how to update its model |
 | `SortableItem::new(id)` | Identifies an item independently of its current visible position |
 | `SortableItem::accessibility_label(label)` | Names the item for its handle, preview and status announcements |
@@ -106,8 +109,8 @@ The move callback receives `&SortableMove`, `&mut Window`, and `&mut App`.
 It is a semantic request, not an invented click event. The callback runs once
 after the component has cleared the pending gesture, so it may synchronously
 replace or remove the container. The owner updates its model and notifies its
-view; ignored requests leave the supplied order unchanged. A future scrolling
-integration must also stop its scrolling before invoking the callback.
+view; ignored requests leave the supplied order unchanged. Any active scrolling
+must stop before invoking the callback.
 
 ### Identity and reconciliation
 
@@ -206,8 +209,8 @@ interaction state.
 An outer group's drag continues to target group order when the pointer crosses
 a nested child list. A child reorder remains inside its source scope.
 Unrelated sibling lists do not consume or change each other's gestures.
-The Story demonstrates this with generic Personal and Team channel groups,
-working row controls, ignored requests, and a fixed-first-item policy.
+The Story demonstrates this with generic Personal, Team and Project channel
+groups, working row controls, ignored requests, and a fixed-first-item policy.
 
 ### Current GPUI dependency
 
@@ -246,27 +249,43 @@ immediate start/release without a repaint, and externally retired drag payloads.
 ## Scrolling and lifecycle
 
 Long sortable lists need a known viewport and exactly one scroll owner.
-Reuse `gpui_base::AutoScroll`; do not add another timer or velocity algorithm.
+The candidate composes `gpui_base::AutoScroll`; it does not add another timer
+or velocity algorithm.
 
-The integration should expose a deliberate scroll-owning composition or a
-validated connection to an existing scroll owner. Merely accepting a
-`ScrollHandle` is insufficient if the component cannot identify its viewport.
-The full content bounds of an unconstrained list are not the viewport bounds.
+`Sortable::scroll_handle(&ScrollHandle)` binds an existing scrollable ancestor.
+The application retains the handle and attaches it with `track_scroll` to a
+constrained, vertically scrolling viewport. Sortable does not create a new
+scroll area. The handle's measured `bounds()`, intersected with the list's
+current content mask, supplies the viewport; full list content bounds are not
+used as the viewport. The handle must belong to an actual ancestor of that
+Sortable, rather than an unrelated scroll area.
 
-While a valid drag is held near a viewport edge, scroll the owning list and
-recompute the candidate from current geometry, including when the pointer is
-stationary. Clamp at the collection boundaries. An inner list and its ancestor
-must not both auto-scroll the same gesture.
+Each source list explicitly selects one owner. Outer and inner Sortables can
+share an ancestor handle, or an inner list can choose its own viewport.
+Only the list owning the live source gesture drives scrolling. A child and
+its ancestor must not both auto-scroll the same gesture.
 
-Stop scrolling on drop, Escape, outside cancellation, loss of the source,
-disabling, window close, and unmount. Retain the task on its interaction owner;
-do not detach a recurring task. An idle list must schedule no recurring work.
+While a valid drag is held near a visible viewport edge, scroll the selected
+owner and recompute the candidate from current row geometry, including when
+the pointer is stationary. Clamp at the collection boundaries and stop the
+task once the selected edge cannot scroll farther. Moving into the middle or
+outside the visible source list stops scrolling; returning to an edge can
+restart it during the same held drag.
 
-The first prototype may use a short bounded list to isolate its controlled
-contract. It must not advertise long-list completion until this scrolling
-behavior is implemented and verified. Virtualization is a later design:
-do not render collection-scale datasets through an unbounded `items` builder
-or imply that this settings-list component replaces List or DataTable.
+Drop, Escape, outside cancellation, loss of the source, disabling, window
+close, unmount and external payload retirement stop scrolling. Retain the
+task on the interaction owner; do not detach recurring work. The task must
+not keep an unmounted element or closed window alive. An idle list schedules
+no recurring work.
+
+The Story uses twelve notification rows and three groups of six rows in
+separate constrained viewports, with working row controls and explicit
+handles. With a configured handle, keyboard Up/Down reveals the chosen
+insertion edge through a one-shot viewport adjustment; it starts no recurring
+task. Continuous edge auto-scroll is a pointer interaction. Virtualization is
+a later design: do not render
+collection-scale datasets through an unbounded `items` builder or imply that
+this settings-list component replaces List or DataTable.
 
 ## Implementation sequence
 
@@ -289,14 +308,15 @@ a grouped Story and grouped UI integration regressions. Qualify whole-group and
 within-group moves, sibling isolation, keyboard/focus behavior, policy changes,
 ignored requests and payload retirement through both GPUI backends.
 
-This boundary still excludes cross-list transfers, edge auto-scroll,
-virtualization and unqualified arbitrary-depth trees.
+The grouping boundary excludes cross-list transfers, virtualization and
+unqualified arbitrary-depth trees. The next step adds explicit scrolling.
 
 ### 3. Scrolling qualification
 
-Add explicit scrolling integration using AutoScroll. Exercise a long list and
-groups while the pointer crosses child controls and scroll edges, including a
-stationary pointer at the edge and every cancellation/unmount path.
+The candidate adds explicit scrolling integration using AutoScroll and the
+ancestor's measured viewport. Qualify a bounded long list and groups while the
+pointer crosses child controls and scroll edges, including a stationary
+pointer, clipped viewports, scroll limits and cancellation/unmount paths.
 
 Grouping plus scrolling completes the intended reusable settings interaction.
 Application-specific hierarchy policy and persistence remain with the owner.
@@ -317,17 +337,21 @@ compiles or an upstream PR merges.
 - `crates/component/src/sortable/mod.rs`: public API, semantic handle composition,
   pointer dispatch, geometry observation and preview.
 - `crates/component/src/sortable/interaction.rs`: private keyed gesture, focus
-  and lifecycle state.
+  and lifecycle state, including the owned auto-scroll task.
 - `crates/component/src/sortable/model.rs`: placement and geometry logic with
   focused behavior tests.
+- `crates/component/src/sortable/scroll.rs`: clipped viewport measurements,
+  live offset correction, scroll limits and keyboard/focus reveal.
 - `crates/component/src/lib.rs`: module export. Existing Button activation and
   contextual event handling require no new global action registration.
 - `crates/story/src/stories/sortable_story.rs`,
   `crates/story/src/stories/mod.rs`, and `crates/story/src/gallery.rs`: gallery
   example and registration.
 - `crates/kit/tests/integration/sortable.rs`,
-  `crates/kit/tests/integration/sortable_grouped.rs` and their `main.rs`
-  registration: external-style flat, grouped and policy interaction coverage.
+  `crates/kit/tests/integration/sortable_grouped.rs`,
+  `crates/kit/tests/integration/sortable_scroll.rs` and their `main.rs`
+  registration: external-style flat, grouped, policy and scrolling interaction
+  coverage.
 - `website/component/sortable.md` and
   `website/zh-CN/component/sortable.md`: paired public documentation of the
   implemented candidate and its limits.
@@ -361,11 +385,13 @@ For an implementation candidate, run formatting, affected Component/Kit tests,
 Clippy and the relevant Story. Qualify both default GPUI and GPUI Fast builds
 using the repository's existing commands and feature combinations. Identify
 baseline failures separately; do not claim a failure was resolved by an unrelated
-component change. The checked-in interaction tests cover bounded flat/grouped
-behavior and move policies; edge auto-scroll requires subsequent implementation
-and coverage. Native Windows and macOS visual, accessibility-action and
-screen-reader qualification remain outstanding. Headless interaction tests do
-not establish those native outcomes.
+component change. The candidate's flat, grouped, policy and scrolling behavior
+is covered by headless tests through both pinned backends. Scrolling coverage
+includes stationary-pointer targeting, clipped viewports, one scroll owner,
+an offset change before release, cancellation and focus recovery.
+Native Windows and macOS visual, accessibility-action and screen-reader
+qualification remain outstanding. Headless interaction tests do not establish
+those native outcomes.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope
@@ -377,7 +403,7 @@ and remaining limits. Maintainer acceptance is not assumed.
    feedback, using the prior review as precedent.
 2. Review the `can_move` predicate and nested composition through ordinary
    consumers without adding a collection-owning tree model.
-3. Choose the explicit scroll owner/viewport API; prove stationary-pointer
-   retargeting and cleanup before exposing long-list support.
+3. Qualify the explicit ancestor scroll-handle connection, stationary-pointer
+   retargeting, clipping and cleanup through both GPUI backends.
 4. Complete native grouped interaction and accessibility qualification before
    replacing application-specific interaction code.

@@ -3,6 +3,7 @@ use gpui_kit::component::{
     button::Button,
     h_flex,
     live_region::LiveRegion,
+    scroll::ScrollableElement as _,
     sortable::{Sortable, SortableItem, SortableMove, SortablePlacement},
     switch::Switch,
     v_flex,
@@ -24,6 +25,14 @@ fn channels() -> Vec<Channel> {
         ("email", "Email digest"),
         ("mobile", "Mobile push"),
         ("feed", "Activity feed"),
+        ("calendar", "Calendar reminders"),
+        ("mentions", "Mentions"),
+        ("replies", "Replies"),
+        ("reviews", "Review requests"),
+        ("releases", "Release updates"),
+        ("security", "Security notices"),
+        ("billing", "Billing notices"),
+        ("summary", "Weekly summary"),
     ]
     .into_iter()
     .map(|(id, label)| Channel {
@@ -42,15 +51,19 @@ struct ChannelGroup {
 }
 
 fn channel_groups() -> Vec<ChannelGroup> {
-    [("personal", "Personal"), ("team", "Team")]
-        .into_iter()
-        .map(|(id, label)| ChannelGroup {
-            id,
-            label: label.into(),
-            // Local row IDs deliberately repeat across the two group scopes.
-            channels: channels().into_iter().take(3).collect(),
-        })
-        .collect()
+    [
+        ("personal", "Personal"),
+        ("team", "Team"),
+        ("project", "Project"),
+    ]
+    .into_iter()
+    .map(|(id, label)| ChannelGroup {
+        id,
+        label: label.into(),
+        // Local row IDs deliberately repeat across the group scopes.
+        channels: channels().into_iter().take(6).collect(),
+    })
+    .collect()
 }
 
 fn desktop_first(movement: &SortableMove) -> bool {
@@ -61,6 +74,8 @@ fn desktop_first(movement: &SortableMove) -> bool {
 
 pub struct SortableStory {
     focus_handle: FocusHandle,
+    channel_scroll: ScrollHandle,
+    group_scroll: ScrollHandle,
     channels: Vec<Channel>,
     groups: Vec<ChannelGroup>,
     apply_group_moves: bool,
@@ -82,7 +97,7 @@ impl super::Story for SortableStory {
     }
 
     fn description() -> &'static str {
-        "Reorder lists and groups with handles or a keyboard while keeping row controls usable."
+        "Reorder lists and groups with handles or a keyboard. Hold a drag near the viewport edge to scroll."
     }
 
     fn new_view(window: &mut Window, cx: &mut App) -> Entity<impl Render> {
@@ -95,6 +110,8 @@ impl SortableStory {
         cx.new(|cx| {
             let mut story = Self {
                 focus_handle: cx.focus_handle(),
+                channel_scroll: ScrollHandle::default(),
+                group_scroll: ScrollHandle::default(),
                 channels: channels(),
                 groups: channel_groups(),
                 apply_group_moves: true,
@@ -291,7 +308,7 @@ impl SortableStory {
 
     fn render_groups(&self, cx: &mut Context<Self>) -> impl IntoElement {
         section("Grouped channels")
-            .description("Move a whole group with its outer handle, or move a channel inside its group. Desktop alerts stays first; other channels cannot move before it.")
+            .description("Move a whole group or a channel within its group. Hold near the viewport edge to scroll. Desktop alerts stays first.")
             .v_flex()
             .w_full()
             .gap_4()
@@ -305,77 +322,90 @@ impl SortableStory {
                     })),
             )
             .child(
-                Sortable::new("channel-groups")
-                    .gap_4()
-                    .items(self.groups.iter().map(|group| {
-                        let group_id = group.id;
-                        SortableItem::new(group_id)
-                            .accessibility_label(format!("{} group", group.label))
-                            .child(
-                                v_flex()
-                                    .w_full()
-                                    .min_w_0()
-                                    .gap_2()
-                                    .child(div().font_semibold().child(group.label.clone()))
+                div()
+                    .id("group-viewport")
+                    .relative()
+                    .h_80()
+                    .w_full()
+                    .min_h_0()
+                    .overflow_y_scroll()
+                    .track_scroll(&self.group_scroll)
+                    .vertical_scrollbar(&self.group_scroll)
+                    .child(
+                        Sortable::new("channel-groups")
+                            .scroll_handle(&self.group_scroll)
+                            .gap_4()
+                            .items(self.groups.iter().map(|group| {
+                                let group_id = group.id;
+                                SortableItem::new(group_id)
+                                    .accessibility_label(format!("{} group", group.label))
                                     .child(
-                                        Sortable::new("channels")
-                                            .can_move(|movement, _| desktop_first(movement))
-                                            .items(group.channels.iter().map(|channel| {
-                                                let channel_id = channel.id;
-                                                let name: SharedString =
-                                                    format!("{}: {}", group.label, channel.label).into();
-                                                SortableItem::new(channel_id)
-                                                    .accessibility_label(name.clone())
-                                                    .disabled(channel_id == "desktop")
-                                                    .child(
-                                                        h_flex()
-                                                            .w_full()
-                                                            .min_w_0()
-                                                            .gap_3()
-                                                            .child(div().flex_1().min_w_0().child(channel.label.clone()))
+                                        v_flex()
+                                            .w_full()
+                                            .min_w_0()
+                                            .gap_2()
+                                            .child(div().font_semibold().child(group.label.clone()))
+                                            .child(
+                                                Sortable::new("channels")
+                                                    .scroll_handle(&self.group_scroll)
+                                                    .can_move(|movement, _| desktop_first(movement))
+                                                    .items(group.channels.iter().map(|channel| {
+                                                        let channel_id = channel.id;
+                                                        let name: SharedString =
+                                                            format!("{}: {}", group.label, channel.label).into();
+                                                        SortableItem::new(channel_id)
+                                                            .accessibility_label(name.clone())
+                                                            .disabled(channel_id == "desktop")
                                                             .child(
-                                                                Switch::new("enabled")
-                                                                    .label("Enabled")
-                                                                    .accessibility_label(format!("Enable {name}"))
-                                                                    .checked(channel.enabled)
-                                                                    .on_change(cx.listener(move |this, checked, _, cx| {
-                                                                        if let Some(channel) = this
-                                                                            .groups
-                                                                            .iter_mut()
-                                                                            .find(|group| group.id == group_id)
-                                                                            .and_then(|group| group.channels.iter_mut().find(|channel| channel.id == channel_id))
-                                                                        {
-                                                                            channel.enabled = *checked;
-                                                                            cx.notify();
-                                                                        }
-                                                                    })),
+                                                                h_flex()
+                                                                    .w_full()
+                                                                    .min_w_0()
+                                                                    .gap_3()
+                                                                    .child(div().flex_1().min_w_0().child(channel.label.clone()))
+                                                                    .child(
+                                                                        Switch::new("enabled")
+                                                                            .label("Enabled")
+                                                                            .accessibility_label(format!("Enable {name}"))
+                                                                            .checked(channel.enabled)
+                                                                            .on_change(cx.listener(move |this, checked, _, cx| {
+                                                                                if let Some(channel) = this
+                                                                                    .groups
+                                                                                    .iter_mut()
+                                                                                    .find(|group| group.id == group_id)
+                                                                                    .and_then(|group| group.channels.iter_mut().find(|channel| channel.id == channel_id))
+                                                                                {
+                                                                                    channel.enabled = *checked;
+                                                                                    cx.notify();
+                                                                                }
+                                                                            })),
+                                                                    )
+                                                                    .child(
+                                                                        Button::new("inspect")
+                                                                            .label("Inspect")
+                                                                            .accessibility_label(format!("Inspect {name}"))
+                                                                            .on_click(cx.listener(move |this, _, _, cx| {
+                                                                                if let Some(group) = this.groups.iter_mut().find(|group| group.id == group_id)
+                                                                                    && let Some(channel) = group.channels.iter_mut().find(|channel| channel.id == channel_id)
+                                                                                {
+                                                                                    channel.inspections += 1;
+                                                                                    this.last_group_move = format!(
+                                                                                        "Inspected {}: {} ({})",
+                                                                                        group.label, channel.label, channel.inspections
+                                                                                    ).into();
+                                                                                    cx.notify();
+                                                                                }
+                                                                            })),
+                                                                    ),
                                                             )
-                                                            .child(
-                                                                Button::new("inspect")
-                                                                    .label("Inspect")
-                                                                    .accessibility_label(format!("Inspect {name}"))
-                                                                    .on_click(cx.listener(move |this, _, _, cx| {
-                                                                        if let Some(group) = this.groups.iter_mut().find(|group| group.id == group_id)
-                                                                            && let Some(channel) = group.channels.iter_mut().find(|channel| channel.id == channel_id)
-                                                                        {
-                                                                            channel.inspections += 1;
-                                                                            this.last_group_move = format!(
-                                                                                "Inspected {}: {} ({})",
-                                                                                group.label, channel.label, channel.inspections
-                                                                            ).into();
-                                                                            cx.notify();
-                                                                        }
-                                                                    })),
-                                                            ),
-                                                    )
-                                            }))
-                                            .on_reorder(cx.listener(move |this, movement, window, cx| {
-                                                this.request_channel_reorder(group_id, movement, window, cx);
-                                            })),
-                                    ),
-                            )
-                    }))
-                    .on_reorder(cx.listener(Self::request_group_reorder)),
+                                                    }))
+                                                    .on_reorder(cx.listener(move |this, movement, window, cx| {
+                                                        this.request_channel_reorder(group_id, movement, window, cx);
+                                                    })),
+                                            ),
+                                    )
+                            }))
+                            .on_reorder(cx.listener(Self::request_group_reorder)),
+                    ),
             )
             .child(
                 v_flex()
@@ -389,6 +419,7 @@ impl SortableStory {
                     .label("Reset groups")
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.groups = channel_groups();
+                        this.group_scroll.set_offset(point(px(0.), px(0.)));
                         this.apply_group_moves = true;
                         this.group_requests = 0;
                         this.update_group_order();
@@ -412,7 +443,7 @@ impl Render for SortableStory {
             .gap_4()
             .child(
                 section("Notification channels")
-                    .description("Drag a handle, or activate it with a click, Space or Enter. Use Up or Down, then activate again to move. Escape cancels; Tab continues.")
+                    .description("Drag a handle and hold near the top or bottom edge to scroll. Click, Space or Enter starts keyboard reordering; Up and Down choose a position. Escape cancels.")
                     .v_flex()
                     .w_full()
                     .gap_4()
@@ -437,41 +468,53 @@ impl Render for SortableStory {
                                 }))),
                     )
                     .child(
-                        Sortable::new("notification-channels")
+                        div()
+                            .id("channel-viewport")
+                            .relative()
+                            .h_64()
                             .w_full()
-                            .disabled(!self.reorder_enabled)
-                            .items(self.channels.iter().map(|channel| {
-                                let id = channel.id;
-                                SortableItem::new(id)
-                                    .accessibility_label(channel.label.clone())
-                                    .disabled(id == "mobile" && !self.mobile_movable)
-                                    .child(
-                                        h_flex()
-                                            .w_full()
-                                            .min_w_0()
-                                            .gap_3()
-                                            .child(div().flex_1().min_w_0().child(channel.label.clone()))
-                                            .child(Switch::new("enabled").label("Enabled")
-                                                .accessibility_label(format!("Enable {}", channel.label))
-                                                .checked(channel.enabled)
-                                                .on_change(cx.listener(move |this, checked, _, cx| {
-                                                    if let Some(channel) = this.channels.iter_mut().find(|channel| channel.id == id) {
-                                                        channel.enabled = *checked;
-                                                        cx.notify();
-                                                    }
-                                                })))
-                                            .child(Button::new("inspect").label("Inspect")
-                                                .accessibility_label(format!("Inspect {}", channel.label))
-                                                .on_click(cx.listener(move |this, _, _, cx| {
-                                                    if let Some(channel) = this.channels.iter_mut().find(|channel| channel.id == id) {
-                                                        channel.inspections += 1;
-                                                        this.inspected = format!("Inspected {} ({})", channel.label, channel.inspections).into();
-                                                        cx.notify();
-                                                    }
-                                                }))),
-                                    )
-                            }))
-                            .on_reorder(cx.listener(Self::request_reorder)),
+                            .min_h_0()
+                            .overflow_y_scroll()
+                            .track_scroll(&self.channel_scroll)
+                            .vertical_scrollbar(&self.channel_scroll)
+                            .child(
+                                Sortable::new("notification-channels")
+                                    .scroll_handle(&self.channel_scroll)
+                                    .w_full()
+                                    .disabled(!self.reorder_enabled)
+                                    .items(self.channels.iter().map(|channel| {
+                                        let id = channel.id;
+                                        SortableItem::new(id)
+                                            .accessibility_label(channel.label.clone())
+                                            .disabled(id == "mobile" && !self.mobile_movable)
+                                            .child(
+                                                h_flex()
+                                                    .w_full()
+                                                    .min_w_0()
+                                                    .gap_3()
+                                                    .child(div().flex_1().min_w_0().child(channel.label.clone()))
+                                                    .child(Switch::new("enabled").label("Enabled")
+                                                        .accessibility_label(format!("Enable {}", channel.label))
+                                                        .checked(channel.enabled)
+                                                        .on_change(cx.listener(move |this, checked, _, cx| {
+                                                            if let Some(channel) = this.channels.iter_mut().find(|channel| channel.id == id) {
+                                                                channel.enabled = *checked;
+                                                                cx.notify();
+                                                            }
+                                                        })))
+                                                    .child(Button::new("inspect").label("Inspect")
+                                                        .accessibility_label(format!("Inspect {}", channel.label))
+                                                        .on_click(cx.listener(move |this, _, _, cx| {
+                                                            if let Some(channel) = this.channels.iter_mut().find(|channel| channel.id == id) {
+                                                                channel.inspections += 1;
+                                                                this.inspected = format!("Inspected {} ({})", channel.label, channel.inspections).into();
+                                                                cx.notify();
+                                                            }
+                                                        }))),
+                                            )
+                                    }))
+                                    .on_reorder(cx.listener(Self::request_reorder)),
+                            ),
                     )
                     .child(
                         v_flex()
@@ -495,6 +538,7 @@ impl Render for SortableStory {
                             .child(Button::new("reset-example").label("Reset example")
                                 .on_click(cx.listener(|this, _, _, cx| {
                                     this.channels = channels();
+                                    this.channel_scroll.set_offset(point(px(0.), px(0.)));
                                     this.apply_moves = true;
                                     this.reorder_enabled = true;
                                     this.mobile_movable = true;
@@ -510,6 +554,6 @@ impl Render for SortableStory {
             )
             .child(self.render_groups(cx))
             .child(div().text_sm().text_color(cx.theme().muted_foreground)
-                .child("Short lists and groups. Cross-list transfers, edge auto-scroll and virtualization are not supported."))
+                .child("Hold the pointer still near an edge while dragging to keep scrolling. Cross-list transfers and virtualization are not supported."))
     }
 }

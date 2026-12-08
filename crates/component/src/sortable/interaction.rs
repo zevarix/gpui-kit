@@ -4,10 +4,12 @@ use std::{
 };
 
 use gpui::{App, Context, ElementId, FocusHandle, SharedString, Subscription, Window};
+use gpui_base::AutoScroll;
 
 use super::{
     MovePredicate, SortableMove,
     model::{Direction, Gesture, Input, ItemIdentity},
+    scroll::Geometry,
 };
 
 struct Handle {
@@ -27,6 +29,9 @@ pub(super) struct Interaction {
     source_label: SharedString,
     pointer_drag: Weak<()>,
     can_move: Option<MovePredicate>,
+    geometry: Weak<Geometry>,
+    auto_scroll: AutoScroll,
+    reveal_source: Option<ElementId>,
 }
 
 impl Interaction {
@@ -43,6 +48,9 @@ impl Interaction {
             source_label: SharedString::default(),
             pointer_drag: Weak::new(),
             can_move: None,
+            geometry: Weak::new(),
+            auto_scroll: AutoScroll::default(),
+            reveal_source: None,
         }
     }
 
@@ -83,7 +91,9 @@ impl Interaction {
 
         // An order/identity/disabled transition invalidates the whole gesture,
         // rather than applying a stale visible index to a new occupant.
-        if self.gesture.take().is_some() {
+        self.auto_scroll.stop();
+        if let Some(gesture) = self.gesture.take() {
+            self.reveal_source = Some(gesture.source);
             self.pointer_drag = Weak::new();
             self.serial = self.serial.wrapping_add(1);
             self.announcement = "Reordering cancelled.".into();
@@ -147,6 +157,103 @@ impl Interaction {
         self.handles.get(item).map(|handle| handle.focus.clone())
     }
 
+    pub fn set_geometry(&mut self, geometry: &Rc<Geometry>) {
+        self.geometry = Rc::downgrade(geometry);
+        if geometry.scroll_handle.is_none() {
+            self.auto_scroll.stop();
+        }
+    }
+
+    pub fn take_focus_reveal(&mut self) -> Option<(ElementId, u64)> {
+        self.reveal_source
+            .take()
+            .map(|source| (source, self.serial))
+    }
+
+    pub fn reveal_focus(&self, source: &ElementId, serial: u64, window: &mut Window) {
+        // The owner may accept, ignore, or remove the source. Use its new
+        // layout, and do not scroll back after Tab moved focus elsewhere.
+        if self.serial != serial
+            || self.gesture.is_some()
+            || !self
+                .focus(source)
+                .is_some_and(|focus| focus.is_focused(window))
+        {
+            return;
+        }
+        if let Some(index) = self.items.iter().position(|item| &item.id == source) {
+            if self
+                .geometry
+                .upgrade()
+                .is_some_and(|geometry| geometry.reveal_row(index))
+            {
+                window.refresh();
+            }
+        }
+    }
+
+    /// Runs on pointer movement and after row measurement. Re-evaluating here
+    /// also accounts for layout changes while the pointer is stationary.
+    pub fn update_pointer(&mut self, window: &Window, cx: &mut Context<Self>) {
+        self.cancel_expired_drag(cx);
+        if !self.owns_pointer_drag() {
+            self.auto_scroll.stop();
+            return;
+        }
+        if !window.is_window_active() {
+            self.cancel(cx);
+            return;
+        }
+        let Some(geometry) = self.geometry.upgrade() else {
+            self.cancel(cx);
+            return;
+        };
+        let position = window.mouse_position();
+        self.pointer_target(geometry.gap(position), cx);
+        let delta = geometry.scroll_delta(position);
+        if delta.is_none() {
+            self.auto_scroll.stop();
+            return;
+        }
+        self.auto_scroll.last_drag_position = Some(position);
+        let window = window.window_handle();
+        self.auto_scroll.set(delta, cx, move |_, state, cx| {
+            state.cancel_expired_drag(cx);
+            if !state.owns_pointer_drag() {
+                state.auto_scroll.stop();
+                return;
+            }
+            let Some(geometry) = state.geometry.upgrade() else {
+                state.cancel(cx);
+                return;
+            };
+            // The callback already holds Interaction's entity lease. Read and
+            // update the window here, then mutate Interaction after it returns.
+            let result = window.update(cx, |_, window, _| {
+                if !window.is_window_active() {
+                    return None;
+                }
+                let position = window.mouse_position();
+                let delta = geometry.scroll_delta(position);
+                if let Some(delta) = delta {
+                    if geometry.scroll_by(delta) {
+                        window.refresh();
+                    }
+                }
+                Some((geometry.gap(position), geometry.scroll_delta(position)))
+            });
+            match result {
+                Ok(Some((gap, delta))) => {
+                    state.pointer_target(gap, cx);
+                    if delta.is_none() {
+                        state.auto_scroll.stop();
+                    }
+                }
+                Ok(None) | Err(_) => state.cancel(cx),
+            }
+        });
+    }
+
     pub fn owns_pointer_drag(&self) -> bool {
         self.gesture
             .as_ref()
@@ -196,6 +303,8 @@ impl Interaction {
         };
 
         self.serial = self.serial.wrapping_add(1);
+        self.auto_scroll.stop();
+        self.reveal_source = None;
         self.pointer_drag = Weak::new();
         self.source_label = label;
         self.gesture = Some(Gesture {
@@ -224,7 +333,7 @@ impl Interaction {
         cx.notify();
     }
 
-    pub fn step(&mut self, direction: Direction, cx: &mut Context<Self>) {
+    pub fn step(&mut self, direction: Direction, window: &mut Window, cx: &mut Context<Self>) {
         let Some(mut candidate) = self
             .gesture
             .as_ref()
@@ -240,6 +349,15 @@ impl Interaction {
             {
                 self.gesture = Some(candidate);
                 self.announce_position(cx);
+                if let Some(gap) = self.gesture.as_ref().and_then(|gesture| gesture.gap) {
+                    if self
+                        .geometry
+                        .upgrade()
+                        .is_some_and(|geometry| geometry.reveal_gap(gap))
+                    {
+                        window.refresh();
+                    }
+                }
                 cx.notify();
                 break;
             }
@@ -253,7 +371,9 @@ impl Interaction {
     }
 
     pub fn finish(&mut self, cx: &mut Context<Self>) -> Option<SortableMove> {
+        self.auto_scroll.stop();
         let gesture = self.gesture.take()?;
+        self.reveal_source = Some(gesture.source.clone());
         self.pointer_drag = Weak::new();
         self.serial = self.serial.wrapping_add(1);
         let request = (self.enabled && self.valid_ids)
@@ -270,7 +390,9 @@ impl Interaction {
     }
 
     pub fn cancel(&mut self, cx: &mut Context<Self>) {
-        if self.gesture.take().is_some() {
+        self.auto_scroll.stop();
+        if let Some(gesture) = self.gesture.take() {
+            self.reveal_source = Some(gesture.source);
             self.pointer_drag = Weak::new();
             self.serial = self.serial.wrapping_add(1);
             self.announcement = "Reordering cancelled.".into();

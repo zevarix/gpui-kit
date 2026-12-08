@@ -76,7 +76,7 @@ impl Gesture {
 }
 
 /// Resolve the pointer to a single gap, including space between rows.
-/// The viewport is deliberately bounded in this first, non-scrolling version.
+/// The caller supplies the current visible bounds and measured row geometry.
 pub(super) fn pointer_gap(
     position: Point<Pixels>,
     bounds: Bounds<Pixels>,

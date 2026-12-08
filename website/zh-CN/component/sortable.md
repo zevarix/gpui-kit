@@ -1,6 +1,6 @@
 ---
 title: Sortable
-description: 为短列表及分组提供受控排序、独立拖动手柄和键盘操作。
+description: 为有界列表及分组提供受控排序、独立手柄、键盘操作和边缘自动滚动。
 maturity: [experimental]
 ---
 
@@ -10,9 +10,10 @@ maturity: [experimental]
 拖动预览、插入指示线和键盘交互；集合、稳定 ID 和持久化均由应用管理。
 `SortableItem` 将排序手柄与行内容分开，行内按钮、开关等控件仍可正常操作。
 
-**原型范围：** 能完整显示在视口内的短垂直列表和分组。将 Sortable 放入分组内容中，
-即可分别调整整组顺序和组内条目顺序。通过 `can_move` 设置应用的目标位置规则。
-目前不支持跨列表转移、边缘自动滚动或虚拟化。此原型不包含在 GPUI Kit 0.13.0 发布版中。
+**原型范围：** 有界的垂直列表和分组，内容可以高于视口。将 Sortable 放入分组内容中，
+即可分别调整整组顺序和组内条目顺序。通过 `can_move` 设置应用的目标位置规则，
+通过 `scroll_handle` 启用拖动时的边缘自动滚动。目前不支持跨列表转移或虚拟化。
+此原型不包含在 GPUI Kit 0.13.0 发布版中。
 
 ## 导入
 
@@ -141,7 +142,8 @@ Sortable::new("groups")
 内层列表；在另一组上松开不会请求转移。即使局部条目 ID 相同，各容器也不会消费对方的拖动。
 键盘排序同样只作用于当前焦点手柄所在的列表。
 
-请将此组合用于有界内容。它不提供树节点重新挂载、跨组转移、独立滚动协调或虚拟化。
+请将此组合用于有界内容。它不提供树节点重新挂载、跨组转移或虚拟化。
+每个列表需要明确选择负责滚动的容器，详见下文。
 
 ## 身份与动态更新
 
@@ -165,6 +167,64 @@ Sortable::new("groups")
 
 在有效位置松开指针会请求移动。按 Escape 或在列表外松开会取消交互。
 取消或忽略移动后，插入指示线会消失，下一次交互可正常开始。
+
+## 滚动
+
+在持有视图中保留一个 `gpui_kit::ScrollHandle`，并在初始化时通过
+`ScrollHandle::default()` 创建它。将它绑定到负责视口的祖先元素，再把同一个句柄
+传给 `Sortable::scroll_handle`。视口需要受约束的高度和垂直滚动：
+
+```rust
+use gpui_kit::{div, ScrollHandle};
+use gpui_kit::component::scroll::ScrollableElement as _;
+
+div()
+    .id("channel-viewport")
+    .relative()
+    .h_64()
+    .w_full()
+    .min_h_0()
+    .overflow_y_scroll()
+    .track_scroll(&self.scroll_handle)
+    .vertical_scrollbar(&self.scroll_handle)
+    .child(
+        Sortable::new("channel-order")
+            .scroll_handle(&self.scroll_handle)
+            .items(self.items.iter().map(|(id, label)| {
+                SortableItem::new(id.clone())
+                    .accessibility_label(label.clone())
+                    .child(label.clone())
+            }))
+            .on_reorder(cx.listener(Self::request_reorder)),
+    )
+```
+
+这段代码在前面的受控视图中增加了持久的 `scroll_handle` 字段。
+`scroll_handle` 连接已有的祖先容器，不会另建视口、添加 `track_scroll` 或决定滚动条样式。
+应传入实际包含该列表的祖先容器句柄，而不是其他滚动区域的句柄。
+不要在每次 render 中重新创建句柄，否则会失去原来的连接。
+
+拖动时，将指针停在可见视口的顶部或底部附近即可滚动。指针无需继续移动：
+行在指针下方移动时，插入目标会按它们的当前位置更新。视口取自句柄测得的边界，
+并与列表当前的裁剪区域求交；列表内容的完整高度不会被当作视口。
+
+每次拖动只由发起操作的列表驱动滚动。对于分组设置，可将同一个外层视口句柄传给
+外层 Sortable 及需要滚动该视口的各个内层 Sortable。如果内层列表有独立的滚动区域，
+则传入它自己的祖先容器句柄。组件不会同时滚动另一个祖先，也不会将条目转移到其他列表。
+
+到达顶部或底部边界、指针回到视口中部，或离开源列表的可见区域时，滚动停止。
+保持同一次拖动并回到边缘后，可以继续滚动。交互完成或取消时，会在应用回调前停止滚动；
+移除源条目、禁用、卸载、关闭窗口或从外部取消拖动也会停止滚动。
+空闲列表不会调度周期性的滚动任务。
+
+连续的边缘滚动用于指针拖动。配置滚动句柄后，Up 和 Down 也会按需一次性调整视口，
+让选中的插入边缘可见；它们不会启动周期性的滚动任务。键盘排序原有的开始、提交和取消约定不变。
+
+交互结束时，如果源条目的手柄仍有焦点，配置的视口也会显示该手柄在应用当前传入顺序中的位置。
+请求被接受、被忽略或交互被取消时，都适用这一行为。Tab 和 Shift-Tab 继续正常转移焦点；
+焦点移到其他控件后，组件不会再将原手柄滚动到可见区域。
+
+此组件面向有界的设置列表，不提供虚拟化；集合规模较大时应使用 List 或 DataTable。
 
 ## 键盘与无障碍
 
@@ -238,6 +298,7 @@ fn desktop_first(movement: &SortableMove) -> bool {
 | `.item(item)` / `.items(items)` | 传入当前有序的 `SortableItem` 集合 |
 | `.disabled(bool)` | 设置排序是否禁用；默认为 `false` |
 | `.can_move(predicate)` | 用 `Fn(&SortableMove, &App) -> bool` 限制目标位置；默认允许有效移动 |
+| `.scroll_handle(&ScrollHandle)` | 通过已有祖先视口启用拖动时的边缘滚动；默认不自动滚动 |
 | `.on_reorder(callback)` | 接收 `Fn(&SortableMove, &mut Window, &mut App)` 请求 |
 | `SortableItem::new(id)` | 创建具有稳定身份的行 |
 | `.accessibility_label(label)` | 为手柄、预览和播报提供条目名称 |
@@ -252,17 +313,20 @@ fn desktop_first(movement: &SortableMove) -> bool {
 
 ## Gallery
 
-Sortable story 展示四行通知渠道，每行的 Enabled 开关和 Inspect 按钮均可操作。
+Sortable story 在受限高度的滚动视口中展示十二个命名通知渠道，
+每行的 Enabled 开关和 Inspect 按钮均可操作。
 关闭 **Apply moves** 可以观察请求被忽略而顺序保持不变的行为。
 **Enable reordering** 和 **Allow moving Mobile push** 分别展示容器和单条目的可用状态。
-**Reverse order** 直接修改应用模型，**Reset example** 恢复初始示例。
+**Reverse order** 直接修改应用模型，**Reset example** 恢复初始示例并将视口返回顶部。
 当前顺序以及最近一次被应用或忽略的请求始终可见。
 
-**Grouped channels** 部分包含 Personal 和 Team 两个分组，每组都有可操作的 Enabled
-开关和 Inspect 按钮。外层手柄移动整组，内层手柄在组内调整 Email digest 和 Mobile push
-的顺序。Desktop alerts 通过禁用源手柄及 `can_move` 规则保持首位。
-关闭 **Apply grouped moves** 可忽略这两类请求；**Reset groups** 恢复示例。
+**Grouped channels** 部分包含 Personal、Team 和 Project 三个分组，每组有六个渠道，
+以及可操作的 Enabled 开关和 Inspect 按钮。所有分组共用一个视口。
+外层手柄移动整组，内层手柄在组内调整渠道顺序。
+Desktop alerts 通过禁用源手柄及 `can_move` 规则保持首位。
+关闭 **Apply grouped moves** 可忽略这两类请求；**Reset groups** 恢复示例并将视口返回顶部。
 分组和子条目的当前顺序始终可见。
 
-这些示例展示短列表和分组。大集合及边缘自动滚动仍不受支持。
+拖动时将指针停在边缘，不再移动，便可观察滚动及目标位置更新。
+示例的数据量保持有界；大集合仍需虚拟化。
 Windows/macOS 原生渲染、无障碍 Press 分发和屏幕阅读器播报需要单独进行平台验证。

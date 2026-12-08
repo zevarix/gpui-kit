@@ -2,18 +2,20 @@
 //!
 //! The owner supplies the current order and applies or ignores move requests.
 //! Nest containers to move whole groups or reorder rows within their group.
-//! Cross-list transfers, virtualization, and drag auto-scroll are not supported.
+//! Bind an existing scrollable ancestor for edge scrolling. Cross-list transfers
+//! and virtualization are not supported.
 
 mod interaction;
 mod model;
+mod scroll;
 
-use std::{cell::Cell, collections::HashSet, rc::Rc};
+use std::{collections::HashSet, rc::Rc};
 
 use gpui::{
-    AnyElement, App, AppContext as _, Bounds, Context, DispatchPhase, ElementId, EntityId,
+    AnyElement, App, AppContext as _, Context, DispatchPhase, ElementId, EntityId,
     InteractiveElement as _, IntoElement, KeyDownEvent, MouseButton, MouseUpEvent, ParentElement,
-    Pixels, Render, RenderOnce, SharedString, StyleRefinement, Styled, Subscription, WeakEntity,
-    Window, canvas, div, prelude::FluentBuilder as _, px,
+    Render, RenderOnce, ScrollHandle, SharedString, StyleRefinement, Styled, Subscription,
+    WeakEntity, Window, canvas, div, prelude::FluentBuilder as _, px,
 };
 use gpui_base::TestSupportExt as _;
 
@@ -25,7 +27,8 @@ use crate::{
     v_flex,
 };
 use interaction::Interaction;
-use model::{Direction, Input, ItemIdentity, pointer_gap};
+use model::{Direction, Input, ItemIdentity};
+use scroll::Geometry;
 
 type ReorderCallback = Rc<dyn Fn(&SortableMove, &mut Window, &mut App)>;
 type MovePredicate = Rc<dyn Fn(&SortableMove, &App) -> bool>;
@@ -125,8 +128,9 @@ impl ParentElement for SortableItem {
 /// Nest a container inside an item's content to reorder that item's children.
 /// Each container has an independent scope; moving an outer item leaves its
 /// children attached, and a child cannot move into another container.
-/// Use bounded, non-scrolling lists; cross-list transfers and auto-scroll are
-/// not supported.
+/// Bind an existing scrollable ancestor with [Self::scroll_handle] for edge
+/// scrolling and keyboard destination reveal. Lists remain bounded and fully
+/// rendered; cross-list transfers and virtualization are not supported.
 #[derive(IntoElement)]
 pub struct Sortable {
     id: ElementId,
@@ -134,6 +138,7 @@ pub struct Sortable {
     items: Vec<SortableItem>,
     disabled: bool,
     can_move: Option<MovePredicate>,
+    scroll_handle: Option<ScrollHandle>,
     on_reorder: Option<ReorderCallback>,
 }
 
@@ -146,6 +151,7 @@ impl Sortable {
             items: Vec::new(),
             disabled: false,
             can_move: None,
+            scroll_handle: None,
             on_reorder: None,
         }
     }
@@ -179,6 +185,18 @@ impl Sortable {
     /// rejecting both moves of that item and moves across it.
     pub fn can_move(mut self, predicate: impl Fn(&SortableMove, &App) -> bool + 'static) -> Self {
         self.can_move = Some(Rc::new(predicate));
+        self
+    }
+
+    /// Enables edge scrolling through an existing scrollable ancestor.
+    ///
+    /// Attach this handle to that ancestor with `track_scroll`, constrain its
+    /// height, and enable vertical scrolling there. Sortable uses the handle's
+    /// viewport, clipped by its ancestors; it does not create a scroll region.
+    /// Bind each nested Sortable to the one ancestor its own drags should scroll.
+    /// They may share a handle: only the source container drives a gesture.
+    pub fn scroll_handle(mut self, handle: &ScrollHandle) -> Self {
+        self.scroll_handle = Some(handle.clone());
         self
     }
 
@@ -266,28 +284,27 @@ impl Render for DragPreview {
     }
 }
 
-#[derive(Default)]
-struct Geometry {
-    bounds: Cell<Option<Bounds<Pixels>>>,
-    rows: Vec<Cell<Option<Bounds<Pixels>>>>,
-}
-
-impl Geometry {
-    fn gap(&self, window: &Window) -> Option<usize> {
-        pointer_gap(
-            window.mouse_position(),
-            self.bounds.get()?,
-            self.rows.iter().map(Cell::get),
-        )
-    }
-}
-
 /// Capture every release, even over a child control or outside the container.
 /// Run cleanup after normal dispatch so a valid drop can commit first.
 fn lifecycle(owner: WeakEntity<Interaction>, geometry: Rc<Geometry>) -> impl IntoElement {
     canvas(
-        move |bounds, _, _| geometry.bounds.set(Some(bounds)),
-        move |_, (), window, _| {
+        move |bounds, window, _| geometry.measure(bounds, window),
+        move |_, (), window, cx| {
+            // This canvas paints after every row has been measured. Do not
+            // schedule a recurring frame: only changed feedback notifies.
+            let reveal = owner
+                .update(cx, |state, cx| {
+                    state.update_pointer(window, cx);
+                    state.take_focus_reveal()
+                })
+                .ok()
+                .flatten();
+            if let Some((source, serial)) = reveal {
+                let owner = owner.clone();
+                window.on_next_frame(move |window, cx| {
+                    _ = owner.update(cx, |state, _| state.reveal_focus(&source, serial, window));
+                });
+            }
             window.on_mouse_event(move |event: &MouseUpEvent, phase, window, cx| {
                 if phase != DispatchPhase::Capture || event.button != MouseButton::Left {
                     return;
@@ -364,6 +381,7 @@ fn keyboard(
                     } else {
                         Direction::Next
                     },
+                    window,
                     cx,
                 );
             });
@@ -390,8 +408,10 @@ impl RenderOnce for Sortable {
         let owner = window.use_keyed_state((self.id.clone(), "sortable"), cx, |_, cx| {
             Interaction::new(cx)
         });
+        let geometry = Rc::new(Geometry::new(self.items.len(), self.scroll_handle));
         owner.update(cx, |state, cx| {
             state.reconcile(identities, enabled, valid_ids, self.can_move, window, cx);
+            state.set_geometry(&geometry);
         });
         let scope = owner.entity_id();
         let state = owner.read(cx);
@@ -399,10 +419,6 @@ impl RenderOnce for Sortable {
         let gap = state.indicator_gap(cx);
         let active_source = state.gesture.as_ref().map(|gesture| gesture.source.clone());
         let announcement = state.announcement.clone();
-        let geometry = Rc::new(Geometry {
-            rows: (0..self.items.len()).map(|_| Cell::new(None)).collect(),
-            ..Default::default()
-        });
         let total = self.items.len();
         let rows: Vec<_> = self
             .items
@@ -547,13 +563,12 @@ impl RenderOnce for Sortable {
             .when(enabled, |this| {
                 this.on_drag_move({
                     let owner = owner.downgrade();
-                    let geometry = geometry.clone();
                     move |event: &gpui::DragMoveEvent<DragItem>, window, cx| {
                         if event.drag(cx).scope != scope {
                             return;
                         }
                         _ = owner.update(cx, |state, cx| {
-                            state.pointer_target(geometry.gap(window), cx);
+                            state.update_pointer(window, cx);
                         });
                     }
                 })
@@ -576,7 +591,7 @@ impl RenderOnce for Sortable {
                                     if !state.owns_pointer_drag() {
                                         return None;
                                     }
-                                    state.pointer_target(geometry.gap(window), cx);
+                                    state.pointer_target(geometry.gap(window.mouse_position()), cx);
                                     Some(state.finish(cx))
                                 })
                                 .ok()
@@ -621,12 +636,14 @@ mod tests {
             .items([SortableItem::new("second").child("D")])
             .disabled(true)
             .can_move(|movement, _| movement.item() != &ElementId::from("first"))
+            .scroll_handle(&ScrollHandle::new())
             .gap_2()
             .on_reorder(|_, _, _| {});
         assert_eq!(sortable.id, "sources".into());
         assert_eq!(sortable.items.len(), 2);
         assert!(sortable.disabled);
         assert!(sortable.can_move.is_some());
+        assert!(sortable.scroll_handle.is_some());
         assert!(sortable.on_reorder.is_some());
         let first = &sortable.items[0];
         assert_eq!(first.id, "first".into());

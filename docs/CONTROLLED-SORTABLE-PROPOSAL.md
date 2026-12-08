@@ -1,11 +1,23 @@
 # Controlled sortable lists
 
 Status: controlled flat and grouped lists with move policies and opt-in edge
-scrolling. Headless behavior and the scoped Windows Story native checks pass
-through both pinned GPUI backends. See the
-[native qualification report](CONTROLLED-SORTABLE-NATIVE-QUALIFICATION.md) for
-the exact tested code, evidence, and limits. Native macOS, audible screen-reader
-testing, and downstream application integration remain outstanding.
+scrolling. Headless behavior and the scoped Windows and Intel macOS Story checks
+pass through both pinned GPUI backends. The
+[Windows report](CONTROLLED-SORTABLE-NATIVE-QUALIFICATION.md) and
+[macOS report](CONTROLLED-SORTABLE-MACOS-QUALIFICATION.md) bind the observations
+to exact source and binary identities. The Mac report retains an initial
+unexplained posted-input anomaly and the successful instrumented repeats.
+Audible screen-reader testing, other native/display configurations, and actual
+downstream integration remain outstanding. The
+[Fetcher migration plan](CONTROLLED-SORTABLE-FETCHER-INTEGRATION.md) prepares
+the dependency and Settings adoption without claiming it has been implemented.
+
+Qualification snapshot: the tested `3e853367` implementation and evidence are
+preserved on `qualification/sortable-macos-20261208`. The original feature branch
+subsequently merged upstream at `9be8874a`; that merge changes Base scrolling and
+Cargo metadata and is not covered by the earlier Windows or these Mac results.
+See the Mac report's branch-reconciliation section before choosing a downstream
+revision.
 
 Implementation baseline: GPUI Kit `baa7c52a22c7cf3ce31496bae27c13132e581c55`
 (v0.13.0 workspace), including the upstream canonical-test compatibility fix.
@@ -407,10 +419,23 @@ The Windows Story checks at code revision `10760e6` additionally cover real
 pointer/wheel/keyboard interaction, native Invoke/Toggle, focus and status
 inspection, grouped moves, compact Large-text layout, and light/dark feedback
 through both backends. The linked native report binds those observations to
-binary hashes and records 28 focused Sortable tests per backend. Native macOS
-and audible screen-reader qualification remain outstanding; UI Automation
-inspection does not establish spoken announcement timing or complete
-accessibility support.
+binary hashes and records 28 focused Sortable tests per backend.
+
+The Intel macOS Story checks at source revision `3e853367` use the same
+implementation. Both pinned backends passed 28 focused tests, integration-target
+Clippy, native builds, and the scoped real-window cases recorded in the Mac
+report. Those cases cover flat and grouped pointer moves, pixel wheel input,
+stationary edge scrolling, accepted/ignored requests, policy rejection,
+keyboard and native Press activation, focus reveal and cancellation, and
+compact Large-text light/dark presentation. The report distinguishes a
+non-reproduced posted-release anomaly from successful later observations and
+records normal exit for all three isolated Story runs.
+
+VoiceOver was started and restored off, but its spoken output could not be
+verified through the available export interfaces. Accessibility-tree inspection
+does not establish live announcement timing or complete accessibility support.
+Native Linux, Apple Silicon, other display scales, and actual Fetcher acceptance
+remain separate qualification work.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope

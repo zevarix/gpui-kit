@@ -79,6 +79,8 @@ mod slider_steps;
 #[cfg(all(feature = "test-support", feature = "component"))]
 mod sortable;
 #[cfg(all(feature = "test-support", feature = "component"))]
+mod sortable_grouped;
+#[cfg(all(feature = "test-support", feature = "component"))]
 mod tab_focus;
 mod test_macro;
 #[cfg(all(feature = "test-support", feature = "component"))]

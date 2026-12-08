@@ -1,6 +1,6 @@
 ---
 title: Sortable
-description: 为短垂直列表提供受控排序、独立拖动手柄和键盘操作。
+description: 为短列表及分组提供受控排序、独立拖动手柄和键盘操作。
 maturity: [experimental]
 ---
 
@@ -10,8 +10,9 @@ maturity: [experimental]
 拖动预览、插入指示线和键盘交互；集合、稳定 ID 和持久化均由应用管理。
 `SortableItem` 将排序手柄与行内容分开，行内按钮、开关等控件仍可正常操作。
 
-**原型范围：** 能完整显示在视口内的短垂直列表。目前不支持嵌套 Sortable、跨列表转移、
-边缘自动滚动、虚拟化或应用自定义的移动条件。此原型不包含在 GPUI Kit 0.13.0 发布版中。
+**原型范围：** 能完整显示在视口内的短垂直列表和分组。将 Sortable 放入分组内容中，
+即可分别调整整组顺序和组内条目顺序。通过 `can_move` 设置应用的目标位置规则。
+目前不支持跨列表转移、边缘自动滚动或虚拟化。此原型不包含在 GPUI Kit 0.13.0 发布版中。
 
 ## 导入
 
@@ -102,6 +103,46 @@ impl Render for ChannelOrder {
 没有 `on_reorder` 的容器不可排序，其手柄不会提供可用的排序操作。
 只有应用能够处理移动请求时，才应注册回调。
 
+## 分组与嵌套列表
+
+将分组表示为外层的 `SortableItem`，并在它的内容中放入内层 `Sortable`。
+外层回调移动完整的分组值及其子条目；每个内层回调只在自己的组内查找请求中的 ID。
+层级模型由应用持有，组件不另设分组状态对象。
+
+对于包含 `id`、`label` 和 `items` 字段的分组，可在视图的 render 中这样组合：
+
+```rust
+Sortable::new("groups")
+    .items(self.groups.iter().map(|group| {
+        let group_id = group.id.clone();
+        SortableItem::new(group_id.clone())
+            .accessibility_label(group.label.clone())
+            .child(
+                Sortable::new("rows")
+                    .items(group.items.iter().map(|(id, label)| {
+                        SortableItem::new(id.clone())
+                            .accessibility_label(label.clone())
+                            .child(label.clone())
+                    }))
+                    .on_reorder(cx.listener(move |this, movement, window, cx| {
+                        this.request_item_reorder(&group_id, movement, window, cx);
+                    })),
+            )
+    }))
+    .on_reorder(cx.listener(Self::request_group_reorder))
+```
+
+这两个应用方法沿用前面的基于 ID 的移动方式：
+`request_group_reorder` 查找分组集合；
+`request_item_reorder` 先查找 `group_id`，再查找该组中的条目。
+移动整组时，子条目及其状态随组保留。Story 展示了这种组合，行内开关和按钮均可操作。
+
+拖动整组经过嵌套行或控件时，仍然调整外层分组顺序。拖动子条目时，操作始终局限于发起拖动的
+内层列表；在另一组上松开不会请求转移。即使局部条目 ID 相同，各容器也不会消费对方的拖动。
+键盘排序同样只作用于当前焦点手柄所在的列表。
+
+请将此组合用于有界内容。它不提供树节点重新挂载、跨组转移、独立滚动协调或虚拟化。
+
 ## 身份与动态更新
 
 容器 ID 应保持稳定，条目 ID 在容器内必须唯一。使用业务对象的 ID，不要使用行索引或
@@ -135,7 +176,7 @@ impl Render for ChannelOrder {
 | --- | --- |
 | Tab / Shift-Tab | 按正常顺序在控件间导航 |
 | 单击手柄、原生 Press，或在手柄上按 Space / Enter | 开始排序，或提交当前候选位置 |
-| 排序时按 Up / Down | 将候选位置移动一位 |
+| 排序时按 Up / Down | 移动到下一个允许的位置 |
 | Escape | 取消，不产生移动请求 |
 | 排序时按 Tab / Shift-Tab | 先取消排序，再继续正常导航 |
 
@@ -154,8 +195,40 @@ impl Render for ChannelOrder {
 `SortableItem::disabled(true)` 阻止该条目发起移动。这两项设置都不会禁用应用提供的行内控件。
 
 禁用条目**并不固定其位置**：其他条目仍可移动到它的前后，改变它在列表中的序号。
-如果应用需要固定位置或其他业务规则，应在持有集合的一方验证请求。
-此原型尚未提供同时限制预览目标的条件回调。
+通过 `can_move` 限制固定位置或其他目标位置规则，并在持有集合的一方验证请求。
+
+## 允许的移动
+
+`Sortable::can_move` 接收只读条件回调：
+
+```rust
+Fn(&SortableMove, &App) -> bool + 'static
+```
+
+未设置条件时，源容器内其他有效的移动均可执行。条件回调不能允许跨列表转移，也不能绕过
+源条目禁用、重复 ID 或无变化移动的限制。
+
+同一条规则用于指针插入指示线、键盘候选位置和最终提交。Up 和 Down 会跳过不允许的位置；
+如果该方向已没有可用位置，候选位置保持不变。指针停在不允许的位置时，不显示插入指示线，
+也不会调用 `on_reorder`。
+
+条件回调应无副作用：渲染或处理输入时可能多次调用它。可以通过 `&App` 读取当前应用状态。
+状态改变后，应通知持有视图的一方刷新反馈；执行请求前仍应依据当前模型验证。
+
+例如，下面的规则可让原本位于首位的 `desktop` 条目保持在列表开头：
+
+```rust
+fn desktop_first(movement: &SortableMove) -> bool {
+    movement.item() != &ElementId::from("desktop")
+        && (movement.target() != &ElementId::from("desktop")
+            || movement.placement() == SortablePlacement::After)
+}
+```
+
+在 Sortable builder 中添加 `.can_move(|movement, _| desktop_first(movement))`，
+并在应用回调中使用同一条规则。同时在 `desktop` 条目上设置 `.disabled(true)`，
+让手柄明确显示该条目不可移动。仅禁用手柄仍会允许其他条目移动到它之前。
+条件回调限制目标位置，不会自动禁用源条目的手柄。
 
 ## API
 
@@ -164,6 +237,7 @@ impl Render for ChannelOrder {
 | `Sortable::new(id)` | 创建具有稳定身份的垂直容器 |
 | `.item(item)` / `.items(items)` | 传入当前有序的 `SortableItem` 集合 |
 | `.disabled(bool)` | 设置排序是否禁用；默认为 `false` |
+| `.can_move(predicate)` | 用 `Fn(&SortableMove, &App) -> bool` 限制目标位置；默认允许有效移动 |
 | `.on_reorder(callback)` | 接收 `Fn(&SortableMove, &mut Window, &mut App)` 请求 |
 | `SortableItem::new(id)` | 创建具有稳定身份的行 |
 | `.accessibility_label(label)` | 为手柄、预览和播报提供条目名称 |
@@ -184,4 +258,11 @@ Sortable story 展示四行通知渠道，每行的 Enabled 开关和 Inspect �
 **Reverse order** 直接修改应用模型，**Reset example** 恢复初始示例。
 当前顺序以及最近一次被应用或忽略的请求始终可见。
 
-此 story 只展示有界原型，不表示嵌套设置分组、大集合或祖先滚动行为已经通过验证。
+**Grouped channels** 部分包含 Personal 和 Team 两个分组，每组都有可操作的 Enabled
+开关和 Inspect 按钮。外层手柄移动整组，内层手柄在组内调整 Email digest 和 Mobile push
+的顺序。Desktop alerts 通过禁用源手柄及 `can_move` 规则保持首位。
+关闭 **Apply grouped moves** 可忽略这两类请求；**Reset groups** 恢复示例。
+分组和子条目的当前顺序始终可见。
+
+这些示例展示短列表和分组。大集合及边缘自动滚动仍不受支持。
+Windows/macOS 原生渲染、无障碍 Press 分发和屏幕阅读器播报需要单独进行平台验证。

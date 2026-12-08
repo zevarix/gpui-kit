@@ -35,9 +35,38 @@ fn channels() -> Vec<Channel> {
     .collect()
 }
 
+struct ChannelGroup {
+    id: &'static str,
+    label: SharedString,
+    channels: Vec<Channel>,
+}
+
+fn channel_groups() -> Vec<ChannelGroup> {
+    [("personal", "Personal"), ("team", "Team")]
+        .into_iter()
+        .map(|(id, label)| ChannelGroup {
+            id,
+            label: label.into(),
+            // Local row IDs deliberately repeat across the two group scopes.
+            channels: channels().into_iter().take(3).collect(),
+        })
+        .collect()
+}
+
+fn desktop_first(movement: &SortableMove) -> bool {
+    movement.item() != &ElementId::from("desktop")
+        && (movement.target() != &ElementId::from("desktop")
+            || movement.placement() == SortablePlacement::After)
+}
+
 pub struct SortableStory {
     focus_handle: FocusHandle,
     channels: Vec<Channel>,
+    groups: Vec<ChannelGroup>,
+    apply_group_moves: bool,
+    group_requests: usize,
+    group_order: SharedString,
+    last_group_move: SharedString,
     apply_moves: bool,
     reorder_enabled: bool,
     mobile_movable: bool,
@@ -53,7 +82,7 @@ impl super::Story for SortableStory {
     }
 
     fn description() -> &'static str {
-        "Reorder a short list with a handle or keyboard while keeping row controls usable."
+        "Reorder lists and groups with handles or a keyboard while keeping row controls usable."
     }
 
     fn new_view(window: &mut Window, cx: &mut App) -> Entity<impl Render> {
@@ -67,6 +96,11 @@ impl SortableStory {
             let mut story = Self {
                 focus_handle: cx.focus_handle(),
                 channels: channels(),
+                groups: channel_groups(),
+                apply_group_moves: true,
+                group_requests: 0,
+                group_order: SharedString::default(),
+                last_group_move: "No grouped move requested".into(),
                 apply_moves: true,
                 reorder_enabled: true,
                 mobile_movable: true,
@@ -76,6 +110,7 @@ impl SortableStory {
                 inspected: "Use Inspect on any row".into(),
             };
             story.update_order();
+            story.update_group_order();
             story
         })
     }
@@ -130,6 +165,237 @@ impl SortableStory {
             self.update_order();
         }
         cx.notify();
+    }
+    fn update_group_order(&mut self) {
+        self.group_order = self
+            .groups
+            .iter()
+            .map(|group| {
+                format!(
+                    "{}: {}",
+                    group.label,
+                    group
+                        .channels
+                        .iter()
+                        .map(|channel| channel.label.as_ref())
+                        .collect::<Vec<_>>()
+                        .join(" → ")
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("; ")
+            .into();
+    }
+
+    fn request_group_reorder(
+        &mut self,
+        movement: &SortableMove,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let source = self
+            .groups
+            .iter()
+            .position(|group| ElementId::from(group.id) == *movement.item());
+        let target = self
+            .groups
+            .iter()
+            .position(|group| ElementId::from(group.id) == *movement.target());
+        let (Some(source), Some(target)) = (source, target) else {
+            return;
+        };
+        if source == target {
+            return;
+        }
+
+        self.group_requests += 1;
+        let decision = if self.apply_group_moves {
+            "Applied"
+        } else {
+            "Ignored"
+        };
+        let placement = match movement.placement() {
+            SortablePlacement::Before => "before",
+            SortablePlacement::After => "after",
+        };
+        self.last_group_move = format!(
+            "{decision}: {} group {placement} {} (request {})",
+            self.groups[source].label, self.groups[target].label, self.group_requests
+        )
+        .into();
+        if self.apply_group_moves {
+            let gap = target + usize::from(movement.placement() == SortablePlacement::After);
+            let insertion = gap - usize::from(source < gap);
+            let group = self.groups.remove(source);
+            self.groups.insert(insertion, group);
+            self.update_group_order();
+        }
+        cx.notify();
+    }
+
+    fn request_channel_reorder(
+        &mut self,
+        group_id: &'static str,
+        movement: &SortableMove,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if !desktop_first(movement) {
+            return;
+        }
+        let Some(group) = self.groups.iter_mut().find(|group| group.id == group_id) else {
+            return;
+        };
+        let source = group
+            .channels
+            .iter()
+            .position(|channel| ElementId::from(channel.id) == *movement.item());
+        let target = group
+            .channels
+            .iter()
+            .position(|channel| ElementId::from(channel.id) == *movement.target());
+        let (Some(source), Some(target)) = (source, target) else {
+            return;
+        };
+        if source == target {
+            return;
+        }
+
+        self.group_requests += 1;
+        let decision = if self.apply_group_moves {
+            "Applied"
+        } else {
+            "Ignored"
+        };
+        let placement = match movement.placement() {
+            SortablePlacement::Before => "before",
+            SortablePlacement::After => "after",
+        };
+        self.last_group_move = format!(
+            "{decision} in {}: {} {placement} {} (request {})",
+            group.label,
+            group.channels[source].label,
+            group.channels[target].label,
+            self.group_requests
+        )
+        .into();
+        if self.apply_group_moves {
+            let gap = target + usize::from(movement.placement() == SortablePlacement::After);
+            let insertion = gap - usize::from(source < gap);
+            let channel = group.channels.remove(source);
+            group.channels.insert(insertion, channel);
+            self.update_group_order();
+        }
+        cx.notify();
+    }
+
+    fn render_groups(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        section("Grouped channels")
+            .description("Move a whole group with its outer handle, or move a channel inside its group. Desktop alerts stays first; other channels cannot move before it.")
+            .v_flex()
+            .w_full()
+            .gap_4()
+            .child(
+                Switch::new("apply-group-moves")
+                    .label("Apply grouped moves")
+                    .checked(self.apply_group_moves)
+                    .on_change(cx.listener(|this, checked, _, cx| {
+                        this.apply_group_moves = *checked;
+                        cx.notify();
+                    })),
+            )
+            .child(
+                Sortable::new("channel-groups")
+                    .gap_4()
+                    .items(self.groups.iter().map(|group| {
+                        let group_id = group.id;
+                        SortableItem::new(group_id)
+                            .accessibility_label(format!("{} group", group.label))
+                            .child(
+                                v_flex()
+                                    .w_full()
+                                    .min_w_0()
+                                    .gap_2()
+                                    .child(div().font_semibold().child(group.label.clone()))
+                                    .child(
+                                        Sortable::new("channels")
+                                            .can_move(|movement, _| desktop_first(movement))
+                                            .items(group.channels.iter().map(|channel| {
+                                                let channel_id = channel.id;
+                                                let name: SharedString =
+                                                    format!("{}: {}", group.label, channel.label).into();
+                                                SortableItem::new(channel_id)
+                                                    .accessibility_label(name.clone())
+                                                    .disabled(channel_id == "desktop")
+                                                    .child(
+                                                        h_flex()
+                                                            .w_full()
+                                                            .min_w_0()
+                                                            .gap_3()
+                                                            .child(div().flex_1().min_w_0().child(channel.label.clone()))
+                                                            .child(
+                                                                Switch::new("enabled")
+                                                                    .label("Enabled")
+                                                                    .accessibility_label(format!("Enable {name}"))
+                                                                    .checked(channel.enabled)
+                                                                    .on_change(cx.listener(move |this, checked, _, cx| {
+                                                                        if let Some(channel) = this
+                                                                            .groups
+                                                                            .iter_mut()
+                                                                            .find(|group| group.id == group_id)
+                                                                            .and_then(|group| group.channels.iter_mut().find(|channel| channel.id == channel_id))
+                                                                        {
+                                                                            channel.enabled = *checked;
+                                                                            cx.notify();
+                                                                        }
+                                                                    })),
+                                                            )
+                                                            .child(
+                                                                Button::new("inspect")
+                                                                    .label("Inspect")
+                                                                    .accessibility_label(format!("Inspect {name}"))
+                                                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                                                        if let Some(group) = this.groups.iter_mut().find(|group| group.id == group_id)
+                                                                            && let Some(channel) = group.channels.iter_mut().find(|channel| channel.id == channel_id)
+                                                                        {
+                                                                            channel.inspections += 1;
+                                                                            this.last_group_move = format!(
+                                                                                "Inspected {}: {} ({})",
+                                                                                group.label, channel.label, channel.inspections
+                                                                            ).into();
+                                                                            cx.notify();
+                                                                        }
+                                                                    })),
+                                                            ),
+                                                    )
+                                            }))
+                                            .on_reorder(cx.listener(move |this, movement, window, cx| {
+                                                this.request_channel_reorder(group_id, movement, window, cx);
+                                            })),
+                                    ),
+                            )
+                    }))
+                    .on_reorder(cx.listener(Self::request_group_reorder)),
+            )
+            .child(
+                v_flex()
+                    .gap_2()
+                    .child(div().text_sm().child("Current group and channel order"))
+                    .child(self.group_order.clone())
+                    .child(LiveRegion::new("group-owner-result", self.last_group_move.clone()).text_sm()),
+            )
+            .child(
+                Button::new("reset-groups")
+                    .label("Reset groups")
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.groups = channel_groups();
+                        this.apply_group_moves = true;
+                        this.group_requests = 0;
+                        this.update_group_order();
+                        this.last_group_move = "No grouped move requested".into();
+                        cx.notify();
+                    })),
+            )
     }
 }
 
@@ -242,7 +508,8 @@ impl Render for SortableStory {
                     .child(div().text_sm().text_color(cx.theme().muted_foreground)
                         .child("Turn off Apply moves to keep the current order after a request. Disabling a handle still allows other rows to move past it.")),
             )
+            .child(self.render_groups(cx))
             .child(div().text_sm().text_color(cx.theme().muted_foreground)
-                .child("Prototype for short, flat vertical lists. Nested lists, cross-list transfers, edge auto-scroll and virtualization are not supported."))
+                .child("Short lists and groups. Cross-list transfers, edge auto-scroll and virtualization are not supported."))
     }
 }

@@ -1,8 +1,8 @@
 //! Controlled reordering for small, bounded vertical lists.
 //!
 //! The owner supplies the current order and applies or ignores move requests.
-//! This first version does not support nested sortable containers, cross-list
-//! transfers, virtualization, or drag auto-scroll.
+//! Nest containers to move whole groups or reorder rows within their group.
+//! Cross-list transfers, virtualization, and drag auto-scroll are not supported.
 
 mod interaction;
 mod model;
@@ -28,6 +28,7 @@ use interaction::Interaction;
 use model::{Direction, Input, ItemIdentity, pointer_gap};
 
 type ReorderCallback = Rc<dyn Fn(&SortableMove, &mut Window, &mut App)>;
+type MovePredicate = Rc<dyn Fn(&SortableMove, &App) -> bool>;
 
 /// Where an item should be placed relative to the request's target.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -121,14 +122,18 @@ impl ParentElement for SortableItem {
 /// position, Space or Enter requests the move, and Escape cancels. Leaving the
 /// handle, including with Tab, also cancels without trapping focus.
 ///
-/// Use this first version for bounded, non-scrolling lists. Nested sortables,
-/// cross-list transfers and auto-scroll require separate qualification.
+/// Nest a container inside an item's content to reorder that item's children.
+/// Each container has an independent scope; moving an outer item leaves its
+/// children attached, and a child cannot move into another container.
+/// Use bounded, non-scrolling lists; cross-list transfers and auto-scroll are
+/// not supported.
 #[derive(IntoElement)]
 pub struct Sortable {
     id: ElementId,
     style: StyleRefinement,
     items: Vec<SortableItem>,
     disabled: bool,
+    can_move: Option<MovePredicate>,
     on_reorder: Option<ReorderCallback>,
 }
 
@@ -140,6 +145,7 @@ impl Sortable {
             style: StyleRefinement::default(),
             items: Vec::new(),
             disabled: false,
+            can_move: None,
             on_reorder: None,
         }
     }
@@ -159,6 +165,20 @@ impl Sortable {
     /// Disables every reorder handle without disabling the row's own controls.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
+        self
+    }
+
+    /// Filters move destinations within this container.
+    ///
+    /// The predicate must be side-effect-free: it is evaluated for insertion
+    /// feedback, keyboard navigation, and again before requesting a move.
+    /// Up and Down skip forbidden destinations. With no predicate, all
+    /// non-no-op moves within this container are permitted. A predicate never
+    /// enables cross-list moves.
+    /// Unlike disabling a handle, this can keep an item at a fixed position by
+    /// rejecting both moves of that item and moves across it.
+    pub fn can_move(mut self, predicate: impl Fn(&SortableMove, &App) -> bool + 'static) -> Self {
+        self.can_move = Some(Rc::new(predicate));
         self
     }
 
@@ -188,15 +208,20 @@ struct DragItem {
     source: ElementId,
     label: SharedString,
     owner: WeakEntity<Interaction>,
+    // Only GPUI's payload owns this token once dragging starts. The source
+    // retains a Weak so an externally retired drag cannot later commit.
+    lifetime: Rc<()>,
 }
 
 struct DragPreview {
-    drag: DragItem,
+    source: ElementId,
+    label: SharedString,
+    owner: WeakEntity<Interaction>,
     _observers: Vec<Subscription>,
 }
 
 impl DragPreview {
-    fn new(drag: DragItem, cx: &mut Context<Self>) -> Self {
+    fn new(drag: &DragItem, cx: &mut Context<Self>) -> Self {
         let observers = drag
             .owner
             .upgrade()
@@ -208,7 +233,11 @@ impl DragPreview {
             })
             .unwrap_or_default();
         Self {
-            drag,
+            // A preview can outlive the payload in a rendered frame. It must
+            // not retain the lifetime token used to establish drag ownership.
+            source: drag.source.clone(),
+            label: drag.label.clone(),
+            owner: drag.owner.clone(),
             _observers: observers,
         }
     }
@@ -216,10 +245,13 @@ impl DragPreview {
 
 impl Render for DragPreview {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let active = self.drag.owner.upgrade().is_some_and(|owner| {
-            owner.read(cx).gesture.as_ref().is_some_and(|gesture| {
-                gesture.input == Input::Pointer && gesture.source == self.drag.source
-            })
+        let active = self.owner.upgrade().is_some_and(|owner| {
+            let state = owner.read(cx);
+            state.owns_pointer_drag()
+                && state
+                    .gesture
+                    .as_ref()
+                    .is_some_and(|gesture| gesture.source == self.source)
         });
         div().when(active, |this| {
             this.px_2()
@@ -229,7 +261,7 @@ impl Render for DragPreview {
                 .text_color(cx.theme().accent_foreground)
                 .rounded(cx.theme().radius)
                 .shadow_md()
-                .child(self.drag.label.clone())
+                .child(self.label.clone())
         })
     }
 }
@@ -296,6 +328,7 @@ fn keyboard(
     let Some(owner) = owner.upgrade() else {
         return;
     };
+    owner.update(cx, |state, cx| state.cancel_expired_drag(cx));
     let state = owner.read(cx);
     let Some(gesture) = &state.gesture else {
         return;
@@ -358,12 +391,12 @@ impl RenderOnce for Sortable {
             Interaction::new(cx)
         });
         owner.update(cx, |state, cx| {
-            state.reconcile(identities, enabled, valid_ids, window, cx);
+            state.reconcile(identities, enabled, valid_ids, self.can_move, window, cx);
         });
         let scope = owner.entity_id();
         let state = owner.read(cx);
         let container_focus = state.container_focus.clone();
-        let gap = state.indicator_gap();
+        let gap = state.indicator_gap(cx);
         let active_source = state.gesture.as_ref().map(|gesture| gesture.source.clone());
         let announcement = state.announcement.clone();
         let geometry = Rc::new(Geometry {
@@ -403,6 +436,7 @@ impl RenderOnce for Sortable {
                             source: identity.clone(),
                             label: label.clone(),
                             owner: owner.downgrade(),
+                            lifetime: Rc::new(()),
                         };
                         let drag_focus = focus.clone();
                         // Attach dragging to the semantic Button itself, so its
@@ -412,14 +446,14 @@ impl RenderOnce for Sortable {
                             .on_drag(drag, move |drag, _, window, cx| {
                                 drag_focus.focus(window, cx);
                                 _ = drag.owner.update(cx, |state, cx| {
-                                    state.begin(
+                                    state.begin_pointer(
                                         &drag.source,
                                         drag.label.clone(),
-                                        Input::Pointer,
+                                        &drag.lifetime,
                                         cx,
                                     );
                                 });
-                                cx.new(|cx| DragPreview::new(drag.clone(), cx))
+                                cx.new(|cx| DragPreview::new(drag, cx))
                             });
                         let callback = self.on_reorder.clone();
                         let owner = owner.downgrade();
@@ -427,12 +461,22 @@ impl RenderOnce for Sortable {
                             focus.focus(window, cx);
                             cx.stop_propagation();
                             let request = owner
-                                .update(cx, |state, cx| match state.gesture.as_ref() {
-                                    Some(gesture) if gesture.input == Input::Pointer => None,
-                                    Some(gesture) if gesture.source == identity => state.finish(cx),
-                                    _ => {
-                                        state.begin(&identity, label.clone(), Input::Keyboard, cx);
-                                        None
+                                .update(cx, |state, cx| {
+                                    state.cancel_expired_drag(cx);
+                                    match state.gesture.as_ref() {
+                                        Some(gesture) if gesture.input == Input::Pointer => None,
+                                        Some(gesture) if gesture.source == identity => {
+                                            state.finish(cx)
+                                        }
+                                        _ => {
+                                            state.begin(
+                                                &identity,
+                                                label.clone(),
+                                                Input::Keyboard,
+                                                cx,
+                                            );
+                                            None
+                                        }
                                     }
                                 })
                                 .ok()
@@ -514,26 +558,34 @@ impl RenderOnce for Sortable {
                     }
                 })
                 .when_some(self.on_reorder, |this, callback| {
-                    this.on_drop({
+                    // GPUI's typed drop handler consumes a matching payload
+                    // before calling its predicate. Nested containers share
+                    // our private payload type, so inspect source ownership
+                    // in normal bubbling dispatch before retiring the drag.
+                    // This listener is present before a drag starts; a fast
+                    // start/release does not depend on an intervening paint.
+                    this.on_mouse_up(MouseButton::Left, {
                         let owner = owner.downgrade();
                         let geometry = geometry.clone();
-                        move |drag: &DragItem, window, cx| {
-                            if drag.scope != scope {
+                        move |_, window, cx| {
+                            if !cx.has_active_drag() {
                                 return;
                             }
-                            let request = owner
+                            let Some(request) = owner
                                 .update(cx, |state, cx| {
-                                    if !state.gesture.as_ref().is_some_and(|gesture| {
-                                        gesture.input == Input::Pointer
-                                            && gesture.source == drag.source
-                                    }) {
+                                    if !state.owns_pointer_drag() {
                                         return None;
                                     }
                                     state.pointer_target(geometry.gap(window), cx);
-                                    state.finish(cx)
+                                    Some(state.finish(cx))
                                 })
                                 .ok()
-                                .flatten();
+                                .flatten()
+                            else {
+                                return;
+                            };
+                            cx.stop_active_drag(window);
+                            cx.stop_propagation();
                             if let Some(request) = request {
                                 callback(&request, window, cx);
                             }
@@ -568,11 +620,13 @@ mod tests {
             )
             .items([SortableItem::new("second").child("D")])
             .disabled(true)
+            .can_move(|movement, _| movement.item() != &ElementId::from("first"))
             .gap_2()
             .on_reorder(|_, _, _| {});
         assert_eq!(sortable.id, "sources".into());
         assert_eq!(sortable.items.len(), 2);
         assert!(sortable.disabled);
+        assert!(sortable.can_move.is_some());
         assert!(sortable.on_reorder.is_some());
         let first = &sortable.items[0];
         assert_eq!(first.id, "first".into());

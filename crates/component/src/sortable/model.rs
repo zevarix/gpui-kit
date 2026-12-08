@@ -21,6 +21,7 @@ pub(super) enum Direction {
 }
 
 /// Only interaction intent is retained; the caller supplies the order.
+#[derive(Clone)]
 pub(super) struct Gesture {
     pub source: ElementId,
     pub input: Input,

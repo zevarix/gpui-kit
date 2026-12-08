@@ -1,12 +1,14 @@
 # Controlled sortable lists
 
-Status: controlled flat-list prototype candidate. Grouped behavior and edge
-auto-scroll remain planned work. Native platform and visual qualification are
-outstanding.
+Status: controlled list and grouped-list candidate with a shared allowed-move
+predicate. Edge auto-scroll remains planned work. Native platform and visual
+qualification are outstanding.
 
-Baseline: GPUI Kit `c9fbc41e6511c38f98579d2b9f778d3b6896142f`
-(v0.13.0). This proposal follows the [Design Guides](../website/docs/design-guides.md)
-and [Coding Guides](../website/docs/coding-guides.md).
+Implementation baseline: GPUI Kit `baa7c52a22c7cf3ce31496bae27c13132e581c55`
+(v0.13.0 workspace), including the upstream canonical-test compatibility fix.
+The proposal began at `c9fbc41e6511c38f98579d2b9f778d3b6896142f`. It follows
+the [Design Guides](../website/docs/design-guides.md) and
+[Coding Guides](../website/docs/coding-guides.md).
 
 ## Problem and intended outcome
 
@@ -23,10 +25,9 @@ accidentally transferring a child into a different group. Long lists must remain
 usable through an explicit scroll owner and edge auto-scroll. The application
 continues to own ordering, grouping rules, persistence, and domain operations.
 
-A useful first prototype is smaller than that complete outcome. Flat-list
-interaction can be implemented and reviewed first, but grouped behavior and
-auto-scroll remain explicit integration requirements below. A flat-list prototype
-alone is not completion of this proposal.
+The candidate now covers bounded flat lists and the grouped composition.
+Edge auto-scroll remains an explicit integration requirement below; the current
+candidate does not complete the long-list or downstream application outcome.
 
 ## Existing groundwork
 
@@ -57,7 +58,7 @@ That review is useful design precedent, not present approval of a new change.
 
 ## Ownership and boundaries
 
-The first implementation belongs entirely in `crates/component`, composing
+The implementation belongs entirely in `crates/component`, composing
 existing GPUI and Base facilities. It does not modify `gpui-base`, add a crate,
 or introduce a dependency.
 
@@ -78,7 +79,7 @@ operations, and saving preferences remain outside the component.
 
 ## Prototype public contract
 
-The flat-list candidate implements the following API. The
+The list and grouped-list candidate implements the following API. The
 [Sortable guide](../website/component/sortable.md) documents its current behavior
 and includes a complete controlled consumer. These signatures are a contribution
 candidate; upstream acceptance is not assumed.
@@ -88,6 +89,7 @@ candidate; upstream acceptance is not assumed.
 | `Sortable::new(id)` | Creates a vertical container with a stable element identity |
 | `Sortable::item(item)` / `items(items)` | Supplies the currently ordered `SortableItem` values |
 | `Sortable::disabled(bool)` | Disables reordering and cancels an active gesture when it becomes disabled |
+| `Sortable::can_move(predicate)` | Filters pointer/keyboard destinations and commit with `Fn(&SortableMove, &App) -> bool + 'static` |
 | `Sortable::on_reorder(callback)` | Requests one move; the application decides whether and how to update its model |
 | `SortableItem::new(id)` | Identifies an item independently of its current visible position |
 | `SortableItem::accessibility_label(label)` | Names the item for its handle, preview and status announcements |
@@ -122,14 +124,21 @@ The prototype cancels a pending gesture when the supplied ID order, item
 availability, container availability, or callback availability changes. It never
 redirects a stale index to a new occupant. Duplicate IDs make reordering inert
 and produce a diagnostic; the rows still render. The owner must resolve the
-request's IDs against its current model before applying it. A future generic
-allowed-move policy must govern both preview and commit.
+request's IDs against its current model before applying it.
 
-A disabled source may shift position when another item moves past it. An
-application requiring fixed anchors or additional group rules needs an explicit
-move predicate, not an implied interpretation of disabled state. The precise
-generic predicate name and signature should be settled during integration;
-both its preview and commit paths must use the same policy.
+A disabled source may shift position when another item moves past it.
+`Sortable::can_move` supplies the explicit rule for fixed anchors or other
+application restrictions. Its readonly predicate defaults to allowing valid
+same-scope moves and governs pointer feedback, keyboard destinations and commit.
+Up and Down skip forbidden destinations; a denied pointer destination has no
+indicator or callback. No-op, disabled-source and cross-scope restrictions
+remain in force regardless of the predicate.
+
+The predicate must be free of side effects because it may run more than once
+during input or rendering. It can read current application state through
+`&App`; owners notify their view when relevant state changes and still validate
+the request before applying it. A predicate constrains destinations rather than
+automatically disabling the source handle.
 
 ## Pointer interaction
 
@@ -158,7 +167,7 @@ Do not replace it with a clickable div merely to attach dragging.
 - Tab and Shift-Tab follow normal control order.
 - Clicking or activating a handle with Space, Enter, or native accessibility
   Press begins reordering without dragging.
-- Up and Down move the candidate insertion position within the current scope.
+- Up and Down move to the next allowed candidate position within the current scope.
 - Clicking or activating the handle again commits a valid candidate; Escape
   cancels.
 - Tab or Shift-Tab cancels the pending reorder and continues normal navigation,
@@ -176,7 +185,8 @@ must name its item; visually repeated names are not a substitute for stable IDs.
 
 ## Grouped lists and drop scopes
 
-The grouped integration must cover two independent operations:
+The grouped candidate composes ordinary Sortable containers for two independent
+operations:
 
 - Reorder whole groups as atomic items, keeping their children attached.
 - Reorder children within one group.
@@ -184,13 +194,20 @@ The grouped integration must cover two independent operations:
 The framework supplies scope isolation and a generic allowed-move seam; the
 application supplies hierarchy and domain policy. It must not automatically
 permit cross-list movement because two lists share a Rust payload type. Cross-
-group transfers, tree reparenting and arbitrary nesting are not first-prototype
-features.
+group transfers, tree reparenting and arbitrary-depth tree behavior are outside
+this bounded grouped candidate.
 
-For the full grouped outcome, an outer group's drag must continue to work when
-the pointer crosses the group's nested child list. A child reorder must remain
-inside its own scope. Unrelated sibling lists must not consume or change each
-other's gestures. Test these relationships with generic group/item names.
+The outer container treats each group as one item; the application callback
+moves the complete group value, keeping its children attached. An inner
+container has its own identity and callback, which resolves row IDs only within
+its group. Local row IDs may repeat in different groups without sharing
+interaction state.
+
+An outer group's drag continues to target group order when the pointer crosses
+a nested child list. A child reorder remains inside its source scope.
+Unrelated sibling lists do not consume or change each other's gestures.
+The Story demonstrates this with generic Personal and Team channel groups,
+working row controls, ignored requests, and a fixed-first-item policy.
 
 ### Current GPUI dependency
 
@@ -204,15 +221,27 @@ is not an accepted upstream contract or a released dependency. This Component
 prototype keeps GPUI Kit's locked dependencies and does not rely on the separate
 fix.
 
-Separate runtime scope IDs with one shared payload type are therefore not, by
-themselves, a sufficient nested-drop solution. Before claiming grouped support,
-either prove a composition that avoids registering an incompatible receiver,
-or qualify a GPUI change that preserves a rejected drag for the intended parent.
-Keep that core fix separate from this Component proposal. Do not patch Base or
-silently rely on a local renderer fork.
+The locked default GPUI and GPUI Fast dependencies have this consuming-drop
+behavior as well. Merely adding a scope check to `can_drop` is insufficient.
 
-Until that condition is met, the prototype must state that nested sortable
-containers are unsupported. Grouped acceptance remains outstanding.
+The grouped candidate avoids installing typed `on_drop` receivers. Each
+container instead handles the ordinary bubbling left-button release only when
+it owns the live pointer gesture. A private marker belongs to the actual drag
+payload; interaction state keeps a weak marker reference, and the preview does
+not retain the payload. Retiring the payload invalidates ownership even if a
+preview survives temporarily. A foreign or nested container returns without
+consuming the drag, allowing the source container to handle it.
+
+The release listener already exists before a gesture begins, so a drag does
+not need an intervening repaint to install its receiver. An accepted release
+clears the gesture and retires its owned drag before calling the application.
+Existing capture/deferred cleanup handles outside or interrupted releases,
+with the gesture serial preventing cleanup from cancelling a later gesture.
+
+This is Component composition over the published APIs. It changes neither Base
+nor the locked GPUI dependencies, and it does not make the separate GPUI fix an
+assumed contract. Dispatch tests must prove nested targets, repeated local IDs,
+immediate start/release without a repaint, and externally retired drag payloads.
 
 ## Scrolling and lifecycle
 
@@ -250,20 +279,29 @@ The example includes working switches and buttons and can deliberately ignore
 move requests. External interaction tests exercise the actual component and
 owner-visible outcomes.
 
-At this boundary, expose its actual limits: no nested sortable containers,
-cross-list transfers, virtualization or unqualified ancestor auto-scroll.
+This flat-list foundation was qualified through the canonical Component and
+Kit integration targets before extending the behavior.
 
-### 2. Grouping and scrolling qualification
+### 2. Grouped composition
 
-Resolve the nested-drop dependency or prove a safe composition. Add generic
-nested and sibling scope stories, the allowed-move seam, and explicit scrolling
-integration using AutoScroll. Exercise a long list and groups while the pointer
-crosses child controls and scroll edges.
+The candidate adds scoped release handling, the shared `can_move` predicate,
+a grouped Story and grouped UI integration regressions. Qualify whole-group and
+within-group moves, sibling isolation, keyboard/focus behavior, policy changes,
+ignored requests and payload retirement through both GPUI backends.
 
-This completes the intended reusable settings interaction. It still leaves
-application-specific hierarchy policy and persistence with the owner.
+This boundary still excludes cross-list transfers, edge auto-scroll,
+virtualization and unqualified arbitrary-depth trees.
 
-### 3. Downstream integration
+### 3. Scrolling qualification
+
+Add explicit scrolling integration using AutoScroll. Exercise a long list and
+groups while the pointer crosses child controls and scroll edges, including a
+stationary pointer at the edge and every cancellation/unmount path.
+
+Grouping plus scrolling completes the intended reusable settings interaction.
+Application-specific hierarchy policy and persistence remain with the owner.
+
+### 4. Downstream integration
 
 Use the component in the motivating application's settings view, after its
 current dependency and native acceptance state are reconciled. Replace generic
@@ -287,8 +325,9 @@ compiles or an upstream PR merges.
 - `crates/story/src/stories/sortable_story.rs`,
   `crates/story/src/stories/mod.rs`, and `crates/story/src/gallery.rs`: gallery
   example and registration.
-- `crates/kit/tests/integration/sortable.rs` and its `main.rs` registration:
-  external-style interaction coverage.
+- `crates/kit/tests/integration/sortable.rs`,
+  `crates/kit/tests/integration/sortable_grouped.rs` and their `main.rs`
+  registration: external-style flat, grouped and policy interaction coverage.
 - `website/component/sortable.md` and
   `website/zh-CN/component/sortable.md`: paired public documentation of the
   implemented candidate and its limits.
@@ -306,7 +345,8 @@ outcomes, not only by calling private reorder functions.
 | --- | --- |
 | Controlled prototype | Pointer moves up/down and to first/last position; adjacent no-op gaps; one callback; owner accepts or ignores the request; keyboard commit/cancel/Tab; focus follows stable identity; disabled behavior; working child controls |
 | Dynamic inputs | Source/target removal and external ordering changes during a gesture cancel or reconcile safely; duplicate identity is diagnosed; no stale callback acts on an unrelated item |
-| Grouping | Whole-group and child moves remain distinct; a parent's drag works over nested child content; denied cross-scope moves have no indicator or callback; sibling scope isolation; exactly one successful owner callback |
+| Grouping | Whole-group and child moves remain distinct; a parent's drag works over nested child content; denied cross-scope moves have no indicator or callback; repeated local IDs stay isolated; immediate start/release needs no repaint; retired payloads cannot commit; exactly one successful owner callback |
+| Move policy | Pointer feedback and keyboard destinations follow the same predicate; denied moves do not commit; current policy is rechecked at commit; allowed moves remain reachable |
 | Scrolling | Stationary edge drag advances and retargets; top/bottom limits clamp; only the intended viewport scrolls; cancellation and unmount stop recurring work |
 | Presentation | One correctly placed insertion line; handle and preview remain legible; child controls stay usable; light/dark themes, long labels, larger rem size and narrow windows |
 | Native integration | Windows and macOS real-window pointer/keyboard behavior; accessibility Press, labels, focus and status; inspect screenshots of meaningful drag, indicator, keyboard and grouped states |
@@ -321,10 +361,11 @@ For an implementation candidate, run formatting, affected Component/Kit tests,
 Clippy and the relevant Story. Qualify both default GPUI and GPUI Fast builds
 using the repository's existing commands and feature combinations. Identify
 baseline failures separately; do not claim a failure was resolved by an unrelated
-component change. The checked-in tests cover the bounded prototype; grouped
-behavior and auto-scroll need their own subsequent coverage. Native Windows and
-macOS visual, accessibility-action and screen-reader qualification remain
-outstanding. Headless interaction tests do not establish those native outcomes.
+component change. The checked-in interaction tests cover bounded flat/grouped
+behavior and move policies; edge auto-scroll requires subsequent implementation
+and coverage. Native Windows and macOS visual, accessibility-action and
+screen-reader qualification remain outstanding. Headless interaction tests do
+not establish those native outcomes.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope
@@ -334,9 +375,9 @@ and remaining limits. Maintainer acceptance is not assumed.
 
 1. Qualify the controlled API through the Story consumer and current maintainer
    feedback, using the prior review as precedent.
-2. Choose the smallest generic move-validation and scope contract that supports
-   grouped settings without turning Sortable into a tree model.
+2. Review the `can_move` predicate and nested composition through ordinary
+   consumers without adding a collection-owning tree model.
 3. Choose the explicit scroll owner/viewport API; prove stationary-pointer
    retargeting and cleanup before exposing long-list support.
-4. Resolve or avoid the current nested-drop behavior before claiming nested
-   sortable containers work.
+4. Complete native grouped interaction and accessibility qualification before
+   replacing application-specific interaction code.

@@ -1,6 +1,6 @@
 ---
 title: Sortable
-description: Controlled reordering for short vertical lists, with dedicated handles and keyboard access.
+description: Controlled reordering for short lists and groups, with dedicated handles and keyboard access.
 maturity: [experimental]
 ---
 
@@ -12,9 +12,10 @@ the application owns the collection, its stable IDs and any persistence.
 `SortableItem` keeps normal row content, including buttons and switches,
 separate from the reorder handle.
 
-**Prototype scope:** short, flat vertical lists that fit in their viewport.
-Nested Sortable containers, cross-list transfers, edge auto-scroll,
-virtualization and application-specific move predicates are not supported.
+**Prototype scope:** short vertical lists and groups that fit in their viewport.
+Nest a Sortable inside a group's content to reorder groups and their rows
+independently. Use `can_move` for application-specific destination rules.
+Cross-list transfers, edge auto-scroll and virtualization are not supported.
 This prototype is not part of the GPUI Kit 0.13.0 release.
 
 ## Import
@@ -108,6 +109,53 @@ collection-owning `SortableState` and no implicit save operation.
 A container without `on_reorder` is inert: its handles do not offer reordering.
 Register a callback only when the owner can handle a move request.
 
+## Groups and nested lists
+
+Model a group as an outer `SortableItem`, then put an inner `Sortable` in
+that item's content. The outer callback moves the whole group value, including
+its children. Each inner callback resolves the request only against its own
+group. The application owns the hierarchy; there is no separate group state
+object in the component.
+
+For a view whose groups have `id`, `label` and `items` fields, the render
+composition is:
+
+```rust
+Sortable::new("groups")
+    .items(self.groups.iter().map(|group| {
+        let group_id = group.id.clone();
+        SortableItem::new(group_id.clone())
+            .accessibility_label(group.label.clone())
+            .child(
+                Sortable::new("rows")
+                    .items(group.items.iter().map(|(id, label)| {
+                        SortableItem::new(id.clone())
+                            .accessibility_label(label.clone())
+                            .child(label.clone())
+                    }))
+                    .on_reorder(cx.listener(move |this, movement, window, cx| {
+                        this.request_item_reorder(&group_id, movement, window, cx);
+                    })),
+            )
+    }))
+    .on_reorder(cx.listener(Self::request_group_reorder))
+```
+
+The two owner methods apply the same identity-based move shown above:
+`request_group_reorder` searches the group collection, while
+`request_item_reorder` first resolves `group_id` and then searches that
+group's items. Moving a whole group preserves its children and their state.
+The Story includes this composition with working row switches and buttons.
+
+Dragging a group over a nested row or control still targets the outer group
+order. A child drag remains within the inner list that started it; releasing
+over another group does not request a transfer. Containers do not consume one
+another's drags, even when their local row IDs repeat. Keyboard reordering
+likewise applies only to the focused handle's list.
+
+Keep this composition bounded. It does not provide tree reparenting,
+cross-group transfers, independent scrolling coordination or virtualization.
+
 ## Identity and dynamic changes
 
 Keep the container ID stable and give every item a unique ID within that
@@ -150,7 +198,7 @@ status without moving accessibility focus to the message.
 | --- | --- |
 | Tab / Shift-Tab | Follow the normal control order |
 | Click / native Press / Space / Enter on a handle | Begin reordering, or commit the pending destination |
-| Up / Down while reordering | Move the proposed destination one position |
+| Up / Down while reordering | Move to the next allowed destination |
 | Escape | Cancel without a move request |
 | Tab / Shift-Tab while reordering | Cancel, then continue normal navigation |
 
@@ -174,9 +222,48 @@ Child controls keep their own roles, labels and tab stops.
 Neither setting disables the application's child controls.
 
 A disabled item is **not a fixed anchor**: another item can move before or after
-it, changing its ordinal position. If the application requires fixed positions
-or other domain rules, validate the request in its owner. This prototype does
-not expose a predicate that also filters preview destinations.
+it, changing its ordinal position. Use `can_move` to enforce fixed positions
+or other destination rules, and validate the request in its owner.
+
+## Allowed moves
+
+`Sortable::can_move` accepts a readonly predicate:
+
+```rust
+Fn(&SortableMove, &App) -> bool + 'static
+```
+
+Without a predicate, all otherwise valid moves within the source container are
+allowed. A predicate cannot permit a cross-list transfer or bypass disabled
+sources, duplicate IDs or no-op suppression.
+
+The same rule filters the pointer insertion indicator, the keyboard's candidate
+destinations, and the final commit. Up and Down skip forbidden destinations;
+if no permitted destination remains in that direction, the candidate stays
+where it is. A denied pointer destination has no insertion indicator and does
+not call `on_reorder`.
+
+Keep the predicate free of side effects: it can run more than once while
+rendering or processing input. It may read current application state through
+`&App`. Notify the owning view when that state changes so feedback is refreshed,
+and validate the request against the current model before applying it.
+
+For example, this rule keeps a `desktop` item at the beginning of a list
+that initially places it there:
+
+```rust
+fn desktop_first(movement: &SortableMove) -> bool {
+    movement.item() != &ElementId::from("desktop")
+        && (movement.target() != &ElementId::from("desktop")
+            || movement.placement() == SortablePlacement::After)
+}
+```
+
+Add `.can_move(|movement, _| desktop_first(movement))` to the Sortable builder
+and use the same rule in the owner callback. Set `.disabled(true)` on the
+`desktop` item so its handle also communicates that it cannot move.
+Disabling that handle alone would still let other items move before it.
+A predicate filters destinations; it does not disable the source handle.
 
 ## API
 
@@ -185,6 +272,7 @@ not expose a predicate that also filters preview destinations.
 | `Sortable::new(id)` | Create a vertical container with stable identity |
 | `.item(item)` / `.items(items)` | Supply the current ordered `SortableItem` values |
 | `.disabled(bool)` | Set reorder availability; defaults to `false` |
+| `.can_move(predicate)` | Filter destinations with `Fn(&SortableMove, &App) -> bool`; defaults to allowing valid moves |
 | `.on_reorder(callback)` | Receive `Fn(&SortableMove, &mut Window, &mut App)` requests |
 | `SortableItem::new(id)` | Create a row with stable identity |
 | `.accessibility_label(label)` | Name the item for the handle, preview and announcements |
@@ -207,5 +295,13 @@ Mobile push** demonstrate container and item availability. **Reverse order**
 changes the owner's model directly; **Reset example** restores the initial
 example. The current order and last applied or ignored request stay visible.
 
-The story demonstrates the bounded prototype. It does not qualify nested
-settings groups, large collections or ancestor scrolling.
+The **Grouped channels** section has Personal and Team groups, each with its
+own Enabled switches and Inspect buttons. The outer handles move whole groups;
+inner handles move Email digest and Mobile push within their group.
+Desktop alerts remains first through a disabled source handle plus the
+`can_move` policy. **Apply grouped moves** can ignore either kind of request,
+and **Reset groups** restores the example. Group and child order remain visible.
+
+These examples demonstrate short lists and groups. Large collections and edge
+auto-scroll remain unsupported. Native Windows/macOS rendering, accessibility
+Press delivery and screen-reader speech require separate platform qualification.

@@ -1232,7 +1232,8 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                     return;
                 }
                 let start = crate::scroll_bounce::scroll_start_pending(event, window, cx);
-                state.update(cx, |state, _| {
+                state.update(cx, |state, cx| {
+                    state.begin_scroll(event, cx);
                     state.wheel_taken = None;
                     state.wheel_start = start;
                 });
@@ -1248,7 +1249,6 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                 let now = cx.background_executor().now();
                 let claimed_around = crate::scroll_bounce::claimed_around(hitbox, window, cx);
                 let (takes, held) = state.update(cx, |state, cx| {
-                    state.begin_scroll(event);
                     (
                         state.takes_scroll(event, delta, claimed_around, now, cx),
                         state.holds_scroll(event, now),
@@ -3942,6 +3942,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> Element for TextElement<M, R
             state.sync_font_spans(cx);
             state.display_map.ensure_text_prepared(&state.text, cx);
             M::sync_inlay_hint_widths(state, window, cx);
+            state.release_interrupted_scroll();
             if cx.reduce_motion() {
                 state.overscroll.reset();
             } else if state.overscroll.step(cx.background_executor().now()) {
@@ -11026,6 +11027,41 @@ mod tests {
                 assert_eq!(offset(&input, &cx), point(px(0.), px(-30.)));
                 assert_eq!(stretch(&input, &cx), px(0.));
             }
+        }
+
+        #[gpui::test]
+        fn a_new_page_gesture_releases_the_previous_input_edge(cx: &mut TestAppContext) {
+            let outer = ScrollHandle::new();
+            let (input, mut cx) = fixture_in_page(cx, true, None, Some(outer.clone()));
+            let bottom = input.read_with(&cx, |state, _| {
+                -(state.content_height_f64() - f64::from(state.input_bounds().size.height.as_f32()))
+            });
+            input.update(&mut cx, |state, cx| {
+                state.set_scroll_offset(point(px(0.), px(bottom as f32 + 20.)), cx);
+            });
+            paint(&mut cx);
+            let text = input.read_with(&cx, |state, _| state.input_bounds().center());
+            let page = point(px(120.), px(20.));
+            assert!(!input.read_with(&cx, |state, _| state.input_bounds().contains(&page)));
+            let origin = outer.bounds().origin.y;
+            packets(
+                &mut cx,
+                &[(text, point(px(0.), px(-30.)), TouchPhase::Started)],
+            );
+            paint(&mut cx);
+            assert!(stretch(&input, &cx) < px(0.));
+            packets(
+                &mut cx,
+                &[(page, point(px(0.), px(30.)), TouchPhase::Started)],
+            );
+            paint(&mut cx);
+            assert!(outer.bounds().origin.y > origin);
+            packets(&mut cx, &[(page, Point::default(), TouchPhase::Ended)]);
+            settle(&mut cx);
+            assert_eq!(outer.bounds().origin.y, origin);
+            assert_eq!(outer.offset(), Point::default());
+            assert_eq!(offset(&input, &cx), point(px(0.), px(bottom as f32)));
+            assert_eq!(stretch(&input, &cx), px(0.));
         }
 
         #[gpui::test]

@@ -82,6 +82,22 @@ impl Overscroll {
         self.physics.is_dragging()
     }
 
+    /// A fresh physical start retires the previous drag before choosing its
+    /// new owner. The selected area can catch the unchanged edge again in the
+    /// same dispatch; an unselected one returns with no carried velocity.
+    pub(crate) fn interrupt_drag(&mut self, now: Instant) -> bool {
+        if !self.physics.is_dragging() {
+            return false;
+        }
+        let before = self.offset();
+        self.resting = false;
+        self.physics.let_go(0.);
+        self.spent = self.offset() != 0.;
+        let moving = self.physics.is_moving();
+        self.sampled_at = moving.then_some(now);
+        moving || self.offset() != before
+    }
+
     /// A new gesture starts: it may stretch the edge again.
     fn start_gesture(&mut self) {
         self.spent = false;

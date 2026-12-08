@@ -3157,7 +3157,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         let now = cx.background_executor().now();
 
         // An event the text declines scrolls the areas around it instead.
-        self.wheel_hold.begin(event);
+        self.begin_scroll(event, cx);
         let captured = self.wheel_taken.take();
         let takes = match captured {
             Some(takes) => takes,
@@ -3268,6 +3268,9 @@ impl<M: InputModeKind> InputBaseState<M> {
             bounces,
             delta != Point::default() || self.overscroll.is_dragging(),
             now,
+            window,
+            cx.entity().entity_id(),
+            cx,
         );
         cx.stop_propagation();
 
@@ -3301,7 +3304,8 @@ impl<M: InputModeKind> InputBaseState<M> {
         now: crate::overscroll::Instant,
     ) -> bool {
         event.touch_phase != gpui::TouchPhase::Started
-            && (self.overscroll.is_dragging() || self.wheel_hold.holds(event, now))
+            && ((self.wheel_hold.is_current() && self.overscroll.is_dragging())
+                || self.wheel_hold.holds(event, now))
     }
 
     /// Whether the text takes a wheel event moving by `delta` from the
@@ -3349,9 +3353,26 @@ impl<M: InputModeKind> InputBaseState<M> {
         }
     }
 
-    /// Let go of a held wheel gesture when `event` starts a new one.
-    pub(super) fn begin_scroll(&mut self, event: &ScrollEvent) {
+    /// Observe new starts even outside the text, so a former owner lets go
+    /// when a different area acquires the new gesture.
+    pub(super) fn begin_scroll(&mut self, event: &ScrollEvent, cx: &mut Context<Self>) {
+        self.release_interrupted_scroll();
         self.wheel_hold.begin(event);
+        if event.touch_phase == gpui::TouchPhase::Started
+            && self
+                .overscroll
+                .interrupt_drag(cx.background_executor().now())
+        {
+            cx.notify();
+        }
+    }
+
+    /// A sibling may finish capture before this input sees its new gesture.
+    /// Its weak ownership token also retires the old drag when this view paints.
+    pub(super) fn release_interrupted_scroll(&mut self) {
+        if let Some(at) = self.wheel_hold.take_interruption() {
+            self.overscroll.interrupt_drag(at);
+        }
     }
 
     /// Whether multi-line text is taller than the input.

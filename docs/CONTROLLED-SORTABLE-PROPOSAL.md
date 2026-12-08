@@ -1,9 +1,11 @@
 # Controlled sortable lists
 
 Status: controlled flat and grouped lists with move policies and opt-in edge
-scrolling. Headless behavior is qualified on Windows with both pinned GPUI
-backends. Native presentation, accessibility and downstream integration remain
-outstanding.
+scrolling. Headless behavior and the scoped Windows Story native checks pass
+through both pinned GPUI backends. See the
+[native qualification report](CONTROLLED-SORTABLE-NATIVE-QUALIFICATION.md) for
+the exact tested code, evidence, and limits. Native macOS, audible screen-reader
+testing, and downstream application integration remain outstanding.
 
 Implementation baseline: GPUI Kit `baa7c52a22c7cf3ce31496bae27c13132e581c55`
 (v0.13.0 workspace), including the upstream canonical-test compatibility fix.
@@ -260,6 +262,18 @@ current content mask, supplies the viewport; full list content bounds are not
 used as the viewport. The handle must belong to an actual ancestor of that
 Sortable, rather than an unrelated scroll area.
 
+When the surrounding page uses ScrollBounce, the Story composes the inner
+viewport with the existing public ScrollBounce as well. It shares the same
+explicit handle across ScrollBounce, track_scroll, Sortable, and the scrollbar,
+so the inner viewport can claim its own wheel input. The paired public guides
+show this composition.
+
+After keyboard cancellation, a one-shot reveal follows the actual focused row
+inside the nearest Sortable owner. Focus moving outside leaves the viewport
+alone. The owning handle's blur callback cancels immediately and defers one
+window refresh so nested cancellation is painted after GPUI's focus-listener
+phase; that deferred callback does not mutate any gesture.
+
 Each source list explicitly selects one owner. Outer and inner Sortables can
 share an ancestor handle, or an inner list can choose its own viewport.
 Only the list owning the live source gesture drives scrolling. A child and
@@ -389,9 +403,14 @@ component change. The candidate's flat, grouped, policy and scrolling behavior
 is covered by headless tests through both pinned backends. Scrolling coverage
 includes stationary-pointer targeting, clipped viewports, one scroll owner,
 an offset change before release, cancellation and focus recovery.
-Native Windows and macOS visual, accessibility-action and screen-reader
-qualification remain outstanding. Headless interaction tests do not establish
-those native outcomes.
+The Windows Story checks at code revision `10760e6` additionally cover real
+pointer/wheel/keyboard interaction, native Invoke/Toggle, focus and status
+inspection, grouped moves, compact Large-text layout, and light/dark feedback
+through both backends. The linked native report binds those observations to
+binary hashes and records 28 focused Sortable tests per backend. Native macOS
+and audible screen-reader qualification remain outstanding; UI Automation
+inspection does not establish spoken announcement timing or complete
+accessibility support.
 
 The eventual PR must list every public API addition and its purpose, credit the
 earlier proposal, include representative evidence, and state its completed scope

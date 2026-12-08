@@ -117,15 +117,19 @@ impl Interaction {
                 }
                 let focus = cx.focus_handle();
                 let id = item.id.clone();
-                let blur = cx.on_blur(&focus, window, move |state, _, cx| {
+                let blur = cx.on_blur(&focus, window, move |state, window, cx| {
                     if state
                         .gesture
                         .as_ref()
                         .is_some_and(|gesture| gesture.source == id)
                     {
-                        // Tab may be handled by Root before a bubbling key
+                        // Tab may be handled by Root before a raw key
                         // listener. Actual focus departure is authoritative.
                         state.cancel(cx);
+                        // Blur runs after painting, when notification cannot
+                        // request a frame. Refresh after drawing so cancelled
+                        // feedback and the pending focus reveal are rendered.
+                        window.defer(cx, |window, _| window.refresh());
                     }
                 });
                 self.handles.insert(

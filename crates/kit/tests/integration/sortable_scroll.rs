@@ -11,8 +11,9 @@ use gpui_kit::component::{
 use gpui_kit::test::{TestEventExt, TestQueryExt, TestSupportExt, TestWindowExt};
 use gpui_kit::{
     AnyWindowHandle, App, AppContext, Bounds, Context, ElementId, Entity, InputEvent as _,
-    MouseButton, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollHandle, TestAppContext, Window,
-    WindowBounds, WindowOptions, div, point, prelude::*, px, size,
+    KeyDownEvent, KeyUpEvent, Keystroke, MouseButton, MouseUpEvent, Pixels, Point, ScrollDelta,
+    ScrollHandle, TestAppContext, Window, WindowBounds, WindowOptions, div, point, prelude::*, px,
+    size,
 };
 
 struct ScrollFixture {
@@ -1073,6 +1074,92 @@ async fn nested_focus_reveal_uses_the_nearest_sortable_scroll_owner(cx: &mut Tes
         })
         .unwrap();
     }
+}
+
+#[gpui_kit::test]
+async fn nested_focus_departure_repaints_without_an_unrelated_refresh(cx: &mut TestAppContext) {
+    cx.update(gpui_kit::init);
+    let (handle, content) = cx
+        .update(|cx| {
+            gpui_kit::open_window(
+                WindowOptions {
+                    window_bounds: Some(WindowBounds::Windowed(Bounds::new(
+                        Default::default(),
+                        size(px(520.), px(420.)),
+                    ))),
+                    ..Default::default()
+                },
+                cx,
+                |_, cx| {
+                    cx.new(|_| {
+                        let mut fixture = GroupedScrollFixture::new(false);
+                        fixture.interactive_content = true;
+                        for group in &mut fixture.groups {
+                            group.rows = (0..6).collect();
+                        }
+                        fixture
+                    })
+                },
+            )
+        })
+        .await
+        .expect("open nested focus invalidation window");
+    activate(handle, cx);
+    cx.update_window(handle, |_, window, cx| {
+        let viewport = window.find("group-viewport").bounds();
+        let source = window.find_by_label("Reorder South row 1").bounds();
+        content
+            .read(cx)
+            .scroll
+            .set_offset(point(px(0.), viewport.top() + px(40.) - source.top()));
+        window.render_frame(cx);
+        assert!(window.find_by_label("Reorder South row 1").visible());
+        window.within("South").within(row_id(1)).click("handle", cx);
+        for _ in 0..10 {
+            window.press("down", cx);
+        }
+        assert!(window.find("insertion-indicator").visible());
+        assert_eq!(
+            window.find_by_label("Reorder South row 1").focused(),
+            Some(true)
+        );
+    })
+    .unwrap();
+    // Drain the begin/step notifications before the focus departure, so an
+    // older pending update cannot accidentally repaint the cancellation.
+    cx.run_until_parked();
+    cx.update_window(handle, |_, window, cx| {
+        // Root handles Tab before Sortable's raw key listener. Dispatch the
+        // native key pair without the test helper's extra forced redraw:
+        // cancellation must schedule its own update after focus leaves.
+        let key = Keystroke::parse_with_os("tab", cx.platform_info().os).unwrap();
+        window.dispatch_event(
+            KeyDownEvent {
+                keystroke: key.clone(),
+                is_held: false,
+                prefer_character_input: false,
+            }
+            .to_platform_input(),
+            cx,
+        );
+        window.dispatch_event(KeyUpEvent { keystroke: key }.to_platform_input(), cx);
+    })
+    .unwrap();
+    cx.run_until_parked();
+    cx.update_window(handle, |_, window, cx| {
+        assert_eq!(
+            window.find_by_label("Edit South row 1").focused(),
+            Some(true)
+        );
+        no_indicator(window);
+        let state = content.read(cx);
+        assert_eq!(state.group_requests, 0);
+        assert!(state.row_requests.is_empty());
+        for group in &state.groups {
+            assert_eq!(group.rows, (0..6).collect::<Vec<_>>());
+        }
+    })
+    .unwrap();
 }
 
 #[derive(Default)]

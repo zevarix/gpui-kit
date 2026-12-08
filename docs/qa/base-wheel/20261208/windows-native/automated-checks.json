@@ -1,0 +1,782 @@
+{
+  "schema": "gpui-kit-windows-base-scroll-automation-review:v1",
+  "reviewer": "windows_final_reconcile",
+  "source": {
+    "commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "clean": true,
+    "checkedUtc": "2026-12-08T21:14:48.8515299Z",
+    "files": [
+      {
+        "path": "crates/base/src/scroll_bounce.rs",
+        "sha256": "3A90772637EF915E3D0B6E8EDAC918DEDE52C06EFCACB8AC5D558C7D467A965A",
+        "lfNormalizedSha256": "455e6e850c2964fe5619f62df816fa83391d60b9fc2e0bd2bbbdfc9ba7ef85d2",
+        "crlfCount": 3058,
+        "gitEol": "i/lf    w/crlf  attr/                 \tcrates/base/src/scroll_bounce.rs"
+      },
+      {
+        "path": "crates/base/src/overscroll.rs",
+        "sha256": "15510D4CE528C3A289750781A89F15D60250BE8D8DAA275719DA2B592622F054",
+        "lfNormalizedSha256": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+        "crlfCount": 703,
+        "gitEol": "i/lf    w/crlf  attr/                 \tcrates/base/src/overscroll.rs"
+      },
+      {
+        "path": "crates/base/src/input/base/element.rs",
+        "sha256": "F1430B3C1F6F36B1B20E2BC43472F5BD13894150A464759CA70C8AE39A410FAE",
+        "lfNormalizedSha256": "c5c76d523153af31a507ed876941f3091a5d7b9a2654a56938144c6c60b3b7fd",
+        "crlfCount": 11331,
+        "gitEol": "i/lf    w/crlf  attr/                 \tcrates/base/src/input/base/element.rs"
+      },
+      {
+        "path": "crates/base/src/input/base/state.rs",
+        "sha256": "3EC25CED979B50BCF2C63FC76D7C1D44FAB79066FC92208CF4272444AD6EFA0A",
+        "lfNormalizedSha256": "b431552d2bcd466a12484f8cca0a0f91337d0ec7d9e88c277030c22db49e756c",
+        "crlfCount": 15247,
+        "gitEol": "i/lf    w/crlf  attr/                 \tcrates/base/src/input/base/state.rs"
+      },
+      {
+        "path": "crates/base/src/virtual_list.rs",
+        "sha256": "F07CBAD92E15B23B6374C3095C001FAB75410B54C7E60AE7B3D2603EE2AE7F58",
+        "lfNormalizedSha256": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11",
+        "crlfCount": 1368,
+        "gitEol": "i/lf    w/crlf  attr/                 \tcrates/base/src/virtual_list.rs"
+      }
+    ],
+    "checkout_line_endings": "Git index LF, Windows working tree CRLF, core.autocrlf=true; LF-normalized bytes equal reviewed Mac source."
+  },
+  "toolchain": "Rust 1.100.0 / x86_64-pc-windows-msvc",
+  "scope": "Focused checks, existing scroll sweep, diagnostics and Story builds; no full-workspace or minimum-Rust-version claim.",
+  "receipt_verification": [
+    {
+      "receipt": "checks-status.json",
+      "receiptSha256": "ADFD43797AAE39B703A75420B5374ED8189D26C3C7670C617A53D9B2452E51E7",
+      "complete": true,
+      "head": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+      "steps": [
+        {
+          "name": "gpui-pre-base-new-regressions",
+          "exitCode": 0,
+          "expectedHash": "26A09DC1C2FCAFE1A7B9E25A228504EBD2EE2C25067E0F8935AE0AF229B1F856",
+          "actualHash": "26A09DC1C2FCAFE1A7B9E25A228504EBD2EE2C25067E0F8935AE0AF229B1F856",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 1999 filtered out; finished in 0.13s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-base-new-regressions",
+          "exitCode": 0,
+          "expectedHash": "A149941B30A75DF3DEE28EA6FFE002DD08B335FECCF17BEDA7D7EA44949CABF3",
+          "actualHash": "A149941B30A75DF3DEE28EA6FFE002DD08B335FECCF17BEDA7D7EA44949CABF3",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 2010 filtered out; finished in 0.18s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-pre-base-legacy-scroll",
+          "exitCode": 0,
+          "expectedHash": "5CBF7F74D71BD47C96AF61AD23A65DD6634F2C2B868430BE23337DC2DE1EED92",
+          "actualHash": "5CBF7F74D71BD47C96AF61AD23A65DD6634F2C2B868430BE23337DC2DE1EED92",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 209 passed; 0 failed; 0 ignored; 0 measured; 1815 filtered out; finished in 0.15s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-base-legacy-scroll",
+          "exitCode": 101,
+          "expectedHash": "DC7992E055949E358B5261F2A4330D1604DD44DF915F91A376BEF5C65BC0806D",
+          "actualHash": "DC7992E055949E358B5261F2A4330D1604DD44DF915F91A376BEF5C65BC0806D",
+          "hashMatch": true,
+          "testResults": [
+            "test result: FAILED. 199 passed; 12 failed; 0 ignored; 0 measured; 1824 filtered out; finished in 0.15s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-pre-base-clippy",
+          "exitCode": 101,
+          "expectedHash": "D87151E42DD6CE6ED67DF31BA709DCD418A6AE49C486EDD6DFE12E9077CF5366",
+          "actualHash": "D87151E42DD6CE6ED67DF31BA709DCD418A6AE49C486EDD6DFE12E9077CF5366",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-base-clippy",
+          "exitCode": 101,
+          "expectedHash": "687DF5701F23CD7B69DFF6C2C142D2D258B8412EB85A15C7D36202821DE94E6D",
+          "actualHash": "687DF5701F23CD7B69DFF6C2C142D2D258B8412EB85A15C7D36202821DE94E6D",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-pre-sortable-test",
+          "exitCode": 0,
+          "expectedHash": "FD5CBD0DE71BAE33CF865BC6621E7D7A81C8B946044039F1A6445DAF6BB9C23D",
+          "actualHash": "FD5CBD0DE71BAE33CF865BC6621E7D7A81C8B946044039F1A6445DAF6BB9C23D",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 475 filtered out; finished in 0.54s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-pre-integration-clippy",
+          "exitCode": 0,
+          "expectedHash": "811CF97D25E5377FA89F4A0D43DB18D4FBE0D638E8BCC813F9E261ACBCBC0AD2",
+          "actualHash": "811CF97D25E5377FA89F4A0D43DB18D4FBE0D638E8BCC813F9E261ACBCBC0AD2",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-sortable-test",
+          "exitCode": 0,
+          "expectedHash": "AA5ABCC1B434DAA7E39DD2423BF27CE4C5F6F2ACDB45A23856F670DFC7817556",
+          "actualHash": "AA5ABCC1B434DAA7E39DD2423BF27CE4C5F6F2ACDB45A23856F670DFC7817556",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 0.52s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-integration-clippy",
+          "exitCode": 0,
+          "expectedHash": "185AE4053086D2BA3D80C13A3418FDEFD18DA6371B7793D30530ACDB9C63403D",
+          "actualHash": "185AE4053086D2BA3D80C13A3418FDEFD18DA6371B7793D30530ACDB9C63403D",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        }
+      ]
+    },
+    {
+      "receipt": "build-receipt.json",
+      "receiptSha256": "2324387E307089FE7A984B80ADC4C3757026ECF0B1499FC016D1A09502018F70",
+      "complete": true,
+      "head": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+      "steps": [
+        {
+          "name": "gpui-pre-story-build",
+          "exitCode": 0,
+          "expectedHash": "EF73F5AEA30503D3C970743402B58774841D9229F9BD359A2FBD6E805E9CA4B2",
+          "actualHash": "EF73F5AEA30503D3C970743402B58774841D9229F9BD359A2FBD6E805E9CA4B2",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-story-build",
+          "exitCode": 0,
+          "expectedHash": "E7095BB17B92D6FC7DA36618A439D6F51596E388C8F0BF05A851BC7B1F3097F8",
+          "actualHash": "E7095BB17B92D6FC7DA36618A439D6F51596E388C8F0BF05A851BC7B1F3097F8",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        }
+      ]
+    },
+    {
+      "receipt": "diagnostics\\additional-status.json",
+      "receiptSha256": "9D278AD6701BFBB5AB1B11DEC37C79755CBD3CCD9E9BC63058C222DB490CA705",
+      "complete": true,
+      "head": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+      "steps": [
+        {
+          "name": "gpui-pre-base-production-clippy",
+          "exitCode": 0,
+          "expectedHash": "6625A10FF0A5669121A399CE19CC4EA7FF369C1C9E269E303B0BF77281E66B95",
+          "actualHash": "6625A10FF0A5669121A399CE19CC4EA7FF369C1C9E269E303B0BF77281E66B95",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-base-production-clippy",
+          "exitCode": 0,
+          "expectedHash": "99E3069EA026043CAF014E4F41C84CF0B6997AC843600D1F0EFD2EFE6B34DA61",
+          "actualHash": "99E3069EA026043CAF014E4F41C84CF0B6997AC843600D1F0EFD2EFE6B34DA61",
+          "hashMatch": true,
+          "testResults": [],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-pre-public-diagnostics",
+          "exitCode": 0,
+          "expectedHash": "A8A68267D8BED8D479D0DFE02EF27312EED519BB986803925DF4FC24930A30E0",
+          "actualHash": "A8A68267D8BED8D479D0DFE02EF27312EED519BB986803925DF4FC24930A30E0",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+            "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+          ],
+          "matchesReceiptResults": true
+        },
+        {
+          "name": "gpui-fast-public-diagnostics",
+          "exitCode": 0,
+          "expectedHash": "324985F876280DC6D6608E6126AD233D712D2131D437CBA1C5EDF6763046AE3F",
+          "actualHash": "324985F876280DC6D6608E6126AD233D712D2131D437CBA1C5EDF6763046AE3F",
+          "hashMatch": true,
+          "testResults": [
+            "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+            "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+          ],
+          "matchesReceiptResults": true
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "gpui-pre-base-new-regressions",
+      "command": "cargo +1.100.0 test -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 -- wheel_lifecycle wheel_input_boundaries wheel_sibling_interruption",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:13:47.3207581Z",
+      "finishedUtc": "2026-12-08T20:14:48.6969783Z",
+      "exitCode": 0,
+      "log": "gpui-pre-base-new-regressions.log",
+      "logSha256": "26A09DC1C2FCAFE1A7B9E25A228504EBD2EE2C25067E0F8935AE0AF229B1F856",
+      "stdoutSha256": "1EE41BC88EF63CD477B5B309CF1D15FFC16235B8B6B8734424B57E108656802B",
+      "stderrSha256": "35A45E62307F485189260F3EE9F80B75B8CB6B96459C4BCBBC76A133C9EBAC3A",
+      "results": [
+        "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 1999 filtered out; finished in 0.13s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-base-new-regressions",
+      "command": "cargo +1.100.0 test -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 --features gpui-fast -- wheel_lifecycle wheel_input_boundaries wheel_sibling_interruption",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:14:48.7513486Z",
+      "finishedUtc": "2026-12-08T20:15:48.8620012Z",
+      "exitCode": 0,
+      "log": "gpui-fast-base-new-regressions.log",
+      "logSha256": "A149941B30A75DF3DEE28EA6FFE002DD08B335FECCF17BEDA7D7EA44949CABF3",
+      "stdoutSha256": "14675FA2C39C33AE8955C73D813150D8BF7DAE03CA8DB3C85B4EDABF9DD69A92",
+      "stderrSha256": "3E8AD38998119E463631F5629CDB524D46E793AB84E6AF065E9F2696FDFBA298",
+      "results": [
+        "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 2010 filtered out; finished in 0.18s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-base-legacy-scroll",
+      "command": "cargo +1.100.0 test -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 -- scroll bounc stretch wheel swipe overscroll edge --skip wheel_lifecycle --skip wheel_input_boundaries --skip wheel_sibling_interruption",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:15:48.8675437Z",
+      "finishedUtc": "2026-12-08T20:15:49.5686282Z",
+      "exitCode": 0,
+      "log": "gpui-pre-base-legacy-scroll.log",
+      "logSha256": "5CBF7F74D71BD47C96AF61AD23A65DD6634F2C2B868430BE23337DC2DE1EED92",
+      "stdoutSha256": "0A3EAA12600FAB9C002EF892FC3D44798A2DFD39DFA5F0B49F97D30BB9043E57",
+      "stderrSha256": "D12E0C09C48C4E2C076F2A3C456B3AA3E6D0DC7AE4DD16BCF1447FBC8765BF2A",
+      "results": [
+        "test result: ok. 209 passed; 0 failed; 0 ignored; 0 measured; 1815 filtered out; finished in 0.15s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-base-legacy-scroll",
+      "command": "cargo +1.100.0 test -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 --features gpui-fast -- scroll bounc stretch wheel swipe overscroll edge --skip wheel_lifecycle --skip wheel_input_boundaries --skip wheel_sibling_interruption",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:15:49.5756813Z",
+      "finishedUtc": "2026-12-08T20:15:50.2604363Z",
+      "exitCode": 101,
+      "log": "gpui-fast-base-legacy-scroll.log",
+      "logSha256": "DC7992E055949E358B5261F2A4330D1604DD44DF915F91A376BEF5C65BC0806D",
+      "stdoutSha256": "A630ECD7D00E3BD4207E6A8701177F90FDA77AF28348BBB1D45A56FE51F85BF3",
+      "stderrSha256": "65429A05F6B48F8F036C6410B4E0854D4ED27C18DBE08600E8B2EAF81B687AA1",
+      "results": [
+        "test result: FAILED. 199 passed; 12 failed; 0 ignored; 0 measured; 1824 filtered out; finished in 0.15s"
+      ],
+      "failedTests": [
+        "input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal",
+        "input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back",
+        "scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing",
+        "scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge",
+        "scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle",
+        "scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle",
+        "input::element::tests::a_bouncing_textarea_keeps_its_gesture_and_hands_on_the_next",
+        "scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point",
+        "virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved",
+        "virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved",
+        "input::element::tests::overview_ruler_marks_follow_a_left_scrollbar",
+        "input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates"
+      ],
+      "acceptedKnownFailure": true,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-base-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-base --lib --tests --locked --target-dir <TARGET_DIR> -j2 -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:15:50.2906494Z",
+      "finishedUtc": "2026-12-08T20:17:22.1696451Z",
+      "exitCode": 101,
+      "log": "gpui-pre-base-clippy.log",
+      "logSha256": "D87151E42DD6CE6ED67DF31BA709DCD418A6AE49C486EDD6DFE12E9077CF5366",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "354AE827A0E4390087E4494974C7796A5C9CE89B5E264AA0E9CB7D1246692643",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-base-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-base --lib --tests --locked --target-dir <TARGET_DIR> -j2 --features gpui-fast -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:17:22.1741614Z",
+      "finishedUtc": "2026-12-08T20:17:44.8714821Z",
+      "exitCode": 101,
+      "log": "gpui-fast-base-clippy.log",
+      "logSha256": "687DF5701F23CD7B69DFF6C2C142D2D258B8412EB85A15C7D36202821DE94E6D",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "855CEEE9013C1076B1CFC23111022445EA7B9BC0FEDF6BD974C15A9CD82B14D0",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-sortable-test",
+      "command": "cargo +1.100.0 test -p gpui-kit --features test-support --test integration sortable --locked --target-dir <TARGET_DIR> -j2",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:17:44.8764696Z",
+      "finishedUtc": "2026-12-08T20:18:39.1988032Z",
+      "exitCode": 0,
+      "log": "gpui-pre-sortable-test.log",
+      "logSha256": "FD5CBD0DE71BAE33CF865BC6621E7D7A81C8B946044039F1A6445DAF6BB9C23D",
+      "stdoutSha256": "4F7D0F796616F38DA04A383F7C0EAAF8076A128CD451E8F0D346943E3508BABA",
+      "stderrSha256": "3062F0DEA98302C483700DB74B983796B55EB848BF3CED9FAB33246AC690A63F",
+      "results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 475 filtered out; finished in 0.54s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-integration-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-kit --features test-support --test integration --locked --target-dir <TARGET_DIR> -j2 -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:18:39.2103571Z",
+      "finishedUtc": "2026-12-08T20:18:59.9388316Z",
+      "exitCode": 0,
+      "log": "gpui-pre-integration-clippy.log",
+      "logSha256": "811CF97D25E5377FA89F4A0D43DB18D4FBE0D638E8BCC813F9E261ACBCBC0AD2",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "8A4920C1F75B898D206751A92DFC7169CEB3031392F1BF20DE8C96267CCF5156",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-sortable-test",
+      "command": "cargo +1.100.0 test -p gpui-kit --no-default-features --features gpui-fast,component,assets,test-support --test integration sortable --locked --target-dir <TARGET_DIR> -j2",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:18:59.9423513Z",
+      "finishedUtc": "2026-12-08T20:19:51.4041710Z",
+      "exitCode": 0,
+      "log": "gpui-fast-sortable-test.log",
+      "logSha256": "AA5ABCC1B434DAA7E39DD2423BF27CE4C5F6F2ACDB45A23856F670DFC7817556",
+      "stdoutSha256": "34FD60E84E8FDADA136188D289B290B13E768DA1B1543D1199FF061E0ACED245",
+      "stderrSha256": "ECB1BDD39BF51FB630FCD068564F14F46CF84F235160B78A357E486622106CDC",
+      "results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 0.52s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-integration-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-kit --no-default-features --features gpui-fast,component,assets,test-support --test integration --locked --target-dir <TARGET_DIR> -j2 -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:19:51.4086958Z",
+      "finishedUtc": "2026-12-08T20:20:10.2371373Z",
+      "exitCode": 0,
+      "log": "gpui-fast-integration-clippy.log",
+      "logSha256": "185AE4053086D2BA3D80C13A3418FDEFD18DA6371B7793D30530ACDB9C63403D",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "8430C4DAF45EA5E9698B10BBB4342B3DE86AA6C184888C6F95970D9F36C0C887",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-base-production-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:21:29.0614115Z",
+      "finishedUtc": "2026-12-08T20:21:53.4103708Z",
+      "exitCode": 0,
+      "log": "gpui-pre-base-production-clippy.log",
+      "logSha256": "6625A10FF0A5669121A399CE19CC4EA7FF369C1C9E269E303B0BF77281E66B95",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "2B4520C1E473215C6C6C1121033CBCD8114C3E4AE01534197B98B4A2428DD34C",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-base-production-clippy",
+      "command": "cargo +1.100.0 clippy -p gpui-base --lib --locked --target-dir <TARGET_DIR> -j2 --features gpui-fast -- -D warnings",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:21:53.4638698Z",
+      "finishedUtc": "2026-12-08T20:22:32.1242688Z",
+      "exitCode": 0,
+      "log": "gpui-fast-base-production-clippy.log",
+      "logSha256": "99E3069EA026043CAF014E4F41C84CF0B6997AC843600D1F0EFD2EFE6B34DA61",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "0E844CD3C4988CAE836C75D2B12C0A43BC8017E5E03CA09D3D962226BDB71BBB",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-public-diagnostics",
+      "command": "cargo +1.100.0 test -p gpui-kit --test scroll_bounce_merge_probe --test textarea_scroll_bounce_refresh_probe --locked --target-dir <TARGET_DIR> -j2 --features test-support -- --nocapture",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:22:32.1298047Z",
+      "finishedUtc": "2026-12-08T20:22:37.4485925Z",
+      "exitCode": 0,
+      "log": "gpui-pre-public-diagnostics.log",
+      "logSha256": "A8A68267D8BED8D479D0DFE02EF27312EED519BB986803925DF4FC24930A30E0",
+      "stdoutSha256": "1B678378FEA633DD648DB86365F8B84ADBE4B92F8194F80C854B620C3D4B43A0",
+      "stderrSha256": "048A62BCF56915D9E73B6848684800D9C3224925A47E0C86457112F8067C0810",
+      "results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-public-diagnostics",
+      "command": "cargo +1.100.0 test -p gpui-kit --test scroll_bounce_merge_probe --test textarea_scroll_bounce_refresh_probe --locked --target-dir <TARGET_DIR> -j2 --no-default-features --features gpui-fast,component,assets,test-support -- --nocapture",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:22:37.4581274Z",
+      "finishedUtc": "2026-12-08T20:22:42.7373692Z",
+      "exitCode": 0,
+      "log": "gpui-fast-public-diagnostics.log",
+      "logSha256": "324985F876280DC6D6608E6126AD233D712D2131D437CBA1C5EDF6763046AE3F",
+      "stdoutSha256": "4FE397753ECF614DB2EA8B35D6DBF90159C9CDC4125B036A114D1C008095EB4E",
+      "stderrSha256": "D1147C1FF28240248FAF8FEF6327EAC4B07A1A12238464A7EE09BAA2006D3E90",
+      "results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+      ],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-pre-story-build",
+      "command": "cargo +1.100.0 build -p gpui-component-story -p gpui-kit-assets --no-default-features --features rust-embed/debug-embed --locked --target-dir <TARGET_DIR> -j2",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:25:02.2022817Z",
+      "finishedUtc": "2026-12-08T20:26:07.7251122Z",
+      "exitCode": 0,
+      "log": "gpui-pre-story-build.log",
+      "logSha256": "EF73F5AEA30503D3C970743402B58774841D9229F9BD359A2FBD6E805E9CA4B2",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "07FE5C34FDF84136B6F51CC1242C2D515D95B088BCF4CCDF09E8B00CECB88C5F",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    },
+    {
+      "name": "gpui-fast-story-build",
+      "command": "cargo +1.100.0 build -p gpui-component-story -p gpui-kit-assets --no-default-features --features rust-embed/debug-embed,gpui-component-story/gpui-fast --locked --target-dir <TARGET_DIR> -j2",
+      "command_normalization": "Only machine-local target directory replaced by <TARGET_DIR>.",
+      "startedUtc": "2026-12-08T20:26:08.3943160Z",
+      "finishedUtc": "2026-12-08T20:27:11.8848422Z",
+      "exitCode": 0,
+      "log": "gpui-fast-story-build.log",
+      "logSha256": "E7095BB17B92D6FC7DA36618A439D6F51596E388C8F0BF05A851BC7B1F3097F8",
+      "stdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stderrSha256": "124491E8C3CDB0E7E6BAF21F0466AAE24CEA07A056E400927DD6EE51733814BB",
+      "results": [],
+      "failedTests": [],
+      "acceptedKnownFailure": false,
+      "unexpectedFailedTests": []
+    }
+  ],
+  "per_backend": {
+    "new_base_tests": 25,
+    "sortable_integration_tests": 28,
+    "public_diagnostics": 12,
+    "production_base_lib_clippy_exit": 0,
+    "integration_clippy_exit": 0,
+    "story_build_exit": 0
+  },
+  "legacy_scroll": {
+    "pre": {
+      "passed": 209,
+      "failed": 0
+    },
+    "fast": {
+      "passed": 199,
+      "failed": 12,
+      "raw_exit": 101,
+      "failure_names": [
+        "input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal",
+        "input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back",
+        "scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing",
+        "scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge",
+        "scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle",
+        "scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle",
+        "input::element::tests::a_bouncing_textarea_keeps_its_gesture_and_hands_on_the_next",
+        "scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point",
+        "virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved",
+        "virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved",
+        "input::element::tests::overview_ruler_marks_follow_a_left_scrollbar",
+        "input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates"
+      ],
+      "unexpected_failures": []
+    }
+  },
+  "broad_base_test_clippy": {
+    "pre": {
+      "raw_exit": 101,
+      "known_redundant_clone_count": 3,
+      "actual_error_lines": [
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: could not compile `gpui-base` (lib test) due to 3 previous errors"
+      ],
+      "redundant_clone_count_independently_verified": 3
+    },
+    "fast": {
+      "raw_exit": 101,
+      "known_redundant_clone_count": 4,
+      "actual_error_lines": [
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: could not compile `gpui-base` (lib test) due to 4 previous errors"
+      ],
+      "redundant_clone_count_independently_verified": 4
+    }
+  },
+  "binaries": [
+    {
+      "backend": "gpui-pre",
+      "sha256": "D552E1CA40EEA60F8CE36CB52C9531F7004CD2B80A0AD692415DC65311271769",
+      "bytes": 130361344,
+      "embedded_svg_assets": true,
+      "theme_files": [
+        {
+          "path": "themes\\adventure.json",
+          "sha256": "DB978BCCB4BBF4E7359F2320BA17F541A7FD551C9EC338EF96A79E9D204EB996"
+        },
+        {
+          "path": "themes\\alduin.json",
+          "sha256": "57A89EF863999C7FFEB744463696AF301B52B7E3621793C8CE524448CC1372EE"
+        },
+        {
+          "path": "themes\\asciinema.json",
+          "sha256": "AFB011FC5ADFA1267B7C8D4E27911C9EBE47C36819527CC21C2050D1E9ACCD0B"
+        },
+        {
+          "path": "themes\\aurora.json",
+          "sha256": "3659C0AFB0C5E3953949DA945FC1C732E6C5B3A39285F6181BE895321D30DAA6"
+        },
+        {
+          "path": "themes\\ayu.json",
+          "sha256": "0924AD333262A01656BC465254EF9C81AF03D1FE1FD868C346A0D3BEB375B76A"
+        },
+        {
+          "path": "themes\\catppuccin.json",
+          "sha256": "19E234D44645A06AF13489CF9C82F6972F0C1DAE45B080F2DB24F94ADC51E65F"
+        },
+        {
+          "path": "themes\\everforest.json",
+          "sha256": "EF89DB9727926B36FBAC0BD39E9969FEF63451A75848BDAFCB7E5120264A7F85"
+        },
+        {
+          "path": "themes\\fahrenheit.json",
+          "sha256": "B8F6272B427030B3852A4E64E2A1AB3FB9F573DF18AD010AABE634E2B19D3C90"
+        },
+        {
+          "path": "themes\\flexoki.json",
+          "sha256": "7DD5B456CE384E055D8F4AB7EB2A958503826660DC01958DCFA760FCABB00B19"
+        },
+        {
+          "path": "themes\\gruvbox.json",
+          "sha256": "2E8A1363D6AB06A564E3028A5B17FAB3336554801D1EF27E07A83C31AE3188C0"
+        },
+        {
+          "path": "themes\\harper.json",
+          "sha256": "FEAF62D756A1538D765F57FE0160AC04A24695F65FCB37D558D5D1E0BC1AA9C7"
+        },
+        {
+          "path": "themes\\hybrid.json",
+          "sha256": "760DDC332EE9AD9FB5193F54A5972323B911F61786BA17BBBF004639964959B4"
+        },
+        {
+          "path": "themes\\jellybeans.json",
+          "sha256": "7F47E590CA20080FCCFF591B0E77C7C7420F3749B95C3FD88057C32FD9F41DB4"
+        },
+        {
+          "path": "themes\\kibble.json",
+          "sha256": "186C4308860A4DEFA0FE18FF0F67E4BD66299C8FE91AF71DEC72C1B97742BB51"
+        },
+        {
+          "path": "themes\\macos-classic.json",
+          "sha256": "EF2130F4BB58CDDA17A7EE178C8723CC68F66FC4CC92401CD0FA982B165C2675"
+        },
+        {
+          "path": "themes\\mellifluous.json",
+          "sha256": "449272E26DB3D5B9FA3AB23CAB207F2CC8EAA52AE1A67BEC377A378BE1649225"
+        },
+        {
+          "path": "themes\\molokai.json",
+          "sha256": "F5EA455B17769D40F29DD6D357F492B17ED673511ACF87466A85DEC157269125"
+        },
+        {
+          "path": "themes\\solarized.json",
+          "sha256": "C9750CC8CBECE8B0AA656DFA11854D6C58870F29D26E8AE94D330E67F069F535"
+        },
+        {
+          "path": "themes\\spaceduck.json",
+          "sha256": "4B3398CEE8741D05C0982E74EB6EFBE6BE0B24B2CE6F439DDF612D406027364C"
+        },
+        {
+          "path": "themes\\tokyonight.json",
+          "sha256": "8DAEE04B5FA62E7C4261A3325635C302C117A6ABDB2C4EE7A25BA783FC5F5C1D"
+        },
+        {
+          "path": "themes\\twilight.json",
+          "sha256": "58AEB6E7A19E74ADAFE43364675736DF9454483A1C9BCC907087250C4C4F1EE3"
+        }
+      ]
+    },
+    {
+      "backend": "gpui-fast",
+      "sha256": "072E315F819D86D25FC85242FC184713AE6256751FA6A79319A817DA65CFBEDF",
+      "bytes": 140080128,
+      "embedded_svg_assets": true,
+      "theme_files": [
+        {
+          "path": "themes\\adventure.json",
+          "sha256": "DB978BCCB4BBF4E7359F2320BA17F541A7FD551C9EC338EF96A79E9D204EB996"
+        },
+        {
+          "path": "themes\\alduin.json",
+          "sha256": "57A89EF863999C7FFEB744463696AF301B52B7E3621793C8CE524448CC1372EE"
+        },
+        {
+          "path": "themes\\asciinema.json",
+          "sha256": "AFB011FC5ADFA1267B7C8D4E27911C9EBE47C36819527CC21C2050D1E9ACCD0B"
+        },
+        {
+          "path": "themes\\aurora.json",
+          "sha256": "3659C0AFB0C5E3953949DA945FC1C732E6C5B3A39285F6181BE895321D30DAA6"
+        },
+        {
+          "path": "themes\\ayu.json",
+          "sha256": "0924AD333262A01656BC465254EF9C81AF03D1FE1FD868C346A0D3BEB375B76A"
+        },
+        {
+          "path": "themes\\catppuccin.json",
+          "sha256": "19E234D44645A06AF13489CF9C82F6972F0C1DAE45B080F2DB24F94ADC51E65F"
+        },
+        {
+          "path": "themes\\everforest.json",
+          "sha256": "EF89DB9727926B36FBAC0BD39E9969FEF63451A75848BDAFCB7E5120264A7F85"
+        },
+        {
+          "path": "themes\\fahrenheit.json",
+          "sha256": "B8F6272B427030B3852A4E64E2A1AB3FB9F573DF18AD010AABE634E2B19D3C90"
+        },
+        {
+          "path": "themes\\flexoki.json",
+          "sha256": "7DD5B456CE384E055D8F4AB7EB2A958503826660DC01958DCFA760FCABB00B19"
+        },
+        {
+          "path": "themes\\gruvbox.json",
+          "sha256": "2E8A1363D6AB06A564E3028A5B17FAB3336554801D1EF27E07A83C31AE3188C0"
+        },
+        {
+          "path": "themes\\harper.json",
+          "sha256": "FEAF62D756A1538D765F57FE0160AC04A24695F65FCB37D558D5D1E0BC1AA9C7"
+        },
+        {
+          "path": "themes\\hybrid.json",
+          "sha256": "760DDC332EE9AD9FB5193F54A5972323B911F61786BA17BBBF004639964959B4"
+        },
+        {
+          "path": "themes\\jellybeans.json",
+          "sha256": "7F47E590CA20080FCCFF591B0E77C7C7420F3749B95C3FD88057C32FD9F41DB4"
+        },
+        {
+          "path": "themes\\kibble.json",
+          "sha256": "186C4308860A4DEFA0FE18FF0F67E4BD66299C8FE91AF71DEC72C1B97742BB51"
+        },
+        {
+          "path": "themes\\macos-classic.json",
+          "sha256": "EF2130F4BB58CDDA17A7EE178C8723CC68F66FC4CC92401CD0FA982B165C2675"
+        },
+        {
+          "path": "themes\\mellifluous.json",
+          "sha256": "449272E26DB3D5B9FA3AB23CAB207F2CC8EAA52AE1A67BEC377A378BE1649225"
+        },
+        {
+          "path": "themes\\molokai.json",
+          "sha256": "F5EA455B17769D40F29DD6D357F492B17ED673511ACF87466A85DEC157269125"
+        },
+        {
+          "path": "themes\\solarized.json",
+          "sha256": "C9750CC8CBECE8B0AA656DFA11854D6C58870F29D26E8AE94D330E67F069F535"
+        },
+        {
+          "path": "themes\\spaceduck.json",
+          "sha256": "4B3398CEE8741D05C0982E74EB6EFBE6BE0B24B2CE6F439DDF612D406027364C"
+        },
+        {
+          "path": "themes\\tokyonight.json",
+          "sha256": "8DAEE04B5FA62E7C4261A3325635C302C117A6ABDB2C4EE7A25BA783FC5F5C1D"
+        },
+        {
+          "path": "themes\\twilight.json",
+          "sha256": "58AEB6E7A19E74ADAFE43364675736DF9454483A1C9BCC907087250C4C4F1EE3"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The three additional Mac public cases were not separately executed on Windows.",
+    "Raw broad test-Clippy and Fast legacy-scroll commands remain failures, not passes.",
+    "Cargo profile/manifest warnings are retained; no warning-free-log claim.",
+    "Source logs and raw receipts remain on the qualified hosts; this is a sanitized independently verified projection."
+  ]
+}
+

@@ -1,0 +1,108 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+   Compiling gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/base)
+    Finished `test` profile [unoptimized] target(s) in 1m 59s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-base/dc2c1194a8ef73b6/out/gpui_base-dc2c1194a8ef73b6)
+
+running 13 tests
+test scroll_bounce::tests::wheel_lifecycle::a_list_and_its_wrapper_consume_terminal_deltas_once ... terminal=Ended
+terminal=Cancelled
+ok
+test scroll_bounce::tests::wheel_lifecycle::a_new_child_gesture_releases_the_previous_outer_edge ... ok
+test scroll_bounce::tests::wheel_lifecycle::a_terminal_delta_scrolls_its_owner_once_before_releasing ... outer_owns=true, terminal=Ended
+outer_owns=true, terminal=Cancelled
+outer_owns=false, terminal=Ended
+outer_owns=false, terminal=Cancelled
+ok
+test scroll_bounce::tests::wheel_lifecycle::an_acquired_outer_gesture_keeps_its_inward_reversal ... ok
+test scroll_bounce::tests::wheel_lifecycle::an_unmoved_start_can_finish_with_one_nonzero_terminal_delta ... outer_owns=true, terminal=Ended, paint_after_start=true
+outer_owns=true, terminal=Ended, paint_after_start=false
+outer_owns=true, terminal=Cancelled, paint_after_start=true
+outer_owns=true, terminal=Cancelled, paint_after_start=false
+outer_owns=false, terminal=Ended, paint_after_start=true
+outer_owns=false, terminal=Ended, paint_after_start=false
+outer_owns=false, terminal=Cancelled, paint_after_start=true
+outer_owns=false, terminal=Cancelled, paint_after_start=false
+ok
+test scroll_bounce::tests::wheel_lifecycle::an_unmoved_touch_outlives_the_momentum_gap ... ok
+test scroll_bounce::tests::wheel_lifecycle::cancelled_unmoved_touches_do_not_turn_later_mouse_packets_into_drags ... terminal=Moved, terminal_y=150
+terminal=Moved, terminal_y=20
+terminal=Ended, terminal_y=150
+terminal=Ended, terminal_y=20
+terminal=Cancelled, terminal_y=150
+terminal=Cancelled, terminal_y=20
+ok
+test scroll_bounce::tests::wheel_lifecycle::fresh_edge_gestures_choose_the_same_owner_across_paints ... case: nonzero start control
+case: zero start then move with paint
+case: zero start then move before paint
+case: MayBegin then Began with paint
+case: MayBegin then Began before paint
+ok
+test scroll_bounce::tests::wheel_lifecycle::input_and_list_claims_do_not_leak_into_the_next_dispatch ... participant: Input
+participant: List
+participant: WrappedList
+ok
+test scroll_bounce::tests::wheel_lifecycle::input_and_list_deliver_terminal_packets_to_the_outer_owner ... participant: Input, terminal=Ended
+participant: Input, terminal=Cancelled
+participant: List, terminal=Ended
+participant: List, terminal=Cancelled
+participant: WrappedList, terminal=Ended
+participant: WrappedList, terminal=Cancelled
+ok
+test scroll_bounce::tests::wheel_lifecycle::sideways_terminal_packets_release_an_acquired_vertical_edge ... outer_owns=true, sideways terminal=Ended
+outer_owns=true, sideways terminal=Cancelled
+outer_owns=false, sideways terminal=Ended
+outer_owns=false, sideways terminal=Cancelled
+ok
+test scroll_bounce::tests::wheel_lifecycle::terminal_packets_release_the_viewport_that_acquired_the_gesture ... outer_owns=true, terminal=Ended, rest_millis=0
+outer_owns=true, terminal=Ended, rest_millis=300
+outer_owns=true, terminal=Cancelled, rest_millis=0
+outer_owns=true, terminal=Cancelled, rest_millis=300
+outer_owns=false, terminal=Ended, rest_millis=0
+outer_owns=false, terminal=Ended, rest_millis=300
+outer_owns=false, terminal=Cancelled, rest_millis=0
+outer_owns=false, terminal=Cancelled, rest_millis=300
+ok
+test scroll_bounce::tests::wheel_lifecycle::zero_starts_catch_selected_held_and_returning_edges ... returning=false
+returning=true
+ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2011 filtered out; finished in 0.31s
+

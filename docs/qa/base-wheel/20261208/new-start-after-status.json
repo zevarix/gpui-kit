@@ -1,0 +1,57 @@
+{
+  "baseline": "4d9c441198367a5b138fb046ab587cc1523a3ec7",
+  "runner_pid": 32774,
+  "started": "2026-12-08T19:16:46.415423+00:00",
+  "steps": [
+    {
+      "backend": "pre",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_new_gesture_probe",
+        "--features",
+        "test-support",
+        "--locked",
+        "a_new_child_gesture_retires_the_old_outer_drag",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T19:16:46.416072+00:00",
+      "pid": 32775,
+      "exit_code": 0,
+      "ended": "2026-12-08T19:17:38.835674+00:00",
+      "log_sha256": "3246a41798656a47064c5a53e5a4ff6295c949b52f71c74c151c80e0ca227aa7"
+    },
+    {
+      "backend": "fast",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_new_gesture_probe",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "a_new_child_gesture_retires_the_old_outer_drag",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T19:17:38.836216+00:00",
+      "pid": 32808,
+      "exit_code": 0,
+      "ended": "2026-12-08T19:18:34.398390+00:00",
+      "log_sha256": "8d336c79ea71fb584464eb06bd5377b76333a47bc5eb87f023e7215dac3cfa1c"
+    }
+  ],
+  "complete": true,
+  "ended": "2026-12-08T19:18:34.399004+00:00"
+}

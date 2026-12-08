@@ -1,0 +1,220 @@
+diff --git a/crates/base/src/input/base/element.rs b/crates/base/src/input/base/element.rs
+index 8aeca692..be9da778 100644
+--- a/crates/base/src/input/base/element.rs
++++ b/crates/base/src/input/base/element.rs
+@@ -1232,7 +1232,8 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
+                     return;
+                 }
+                 let start = crate::scroll_bounce::scroll_start_pending(event, window, cx);
+-                state.update(cx, |state, _| {
++                state.update(cx, |state, cx| {
++                    state.begin_scroll(event, cx);
+                     state.wheel_taken = None;
+                     state.wheel_start = start;
+                 });
+@@ -1248,7 +1249,6 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
+                 let now = cx.background_executor().now();
+                 let claimed_around = crate::scroll_bounce::claimed_around(hitbox, window, cx);
+                 let (takes, held) = state.update(cx, |state, cx| {
+-                    state.begin_scroll(event);
+                     (
+                         state.takes_scroll(event, delta, claimed_around, now, cx),
+                         state.holds_scroll(event, now),
+@@ -11028,6 +11028,41 @@ mod tests {
+             }
+         }
+ 
++        #[gpui::test]
++        fn a_new_page_gesture_releases_the_previous_input_edge(cx: &mut TestAppContext) {
++            let outer = ScrollHandle::new();
++            let (input, mut cx) = fixture_in_page(cx, true, None, Some(outer.clone()));
++            let bottom = input.read_with(&cx, |state, _| {
++                -(state.content_height_f64() - f64::from(state.input_bounds().size.height.as_f32()))
++            });
++            input.update(&mut cx, |state, cx| {
++                state.set_scroll_offset(point(px(0.), px(bottom as f32)), cx);
++            });
++            paint(&mut cx);
++            let text = input.read_with(&cx, |state, _| state.input_bounds().center());
++            let page = point(px(120.), px(20.));
++            assert!(!input.read_with(&cx, |state, _| state.input_bounds().contains(&page)));
++            let origin = outer.bounds().origin.y;
++            packets(
++                &mut cx,
++                &[(text, point(px(0.), px(-30.)), TouchPhase::Started)],
++            );
++            paint(&mut cx);
++            assert!(stretch(&input, &cx) < px(0.));
++            packets(
++                &mut cx,
++                &[(page, point(px(0.), px(30.)), TouchPhase::Started)],
++            );
++            paint(&mut cx);
++            assert!(outer.bounds().origin.y > origin);
++            packets(&mut cx, &[(page, Point::default(), TouchPhase::Ended)]);
++            settle(&mut cx);
++            assert_eq!(outer.bounds().origin.y, origin);
++            assert_eq!(outer.offset(), Point::default());
++            assert_eq!(offset(&input, &cx), point(px(0.), px(bottom as f32)));
++            assert_eq!(stretch(&input, &cx), px(0.));
++        }
++
+         #[gpui::test]
+         fn a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent(
+             cx: &mut TestAppContext,
+diff --git a/crates/base/src/input/base/state.rs b/crates/base/src/input/base/state.rs
+index 5ea0c658..1e1a0983 100644
+--- a/crates/base/src/input/base/state.rs
++++ b/crates/base/src/input/base/state.rs
+@@ -3157,7 +3157,7 @@ impl<M: InputModeKind> InputBaseState<M> {
+         let now = cx.background_executor().now();
+ 
+         // An event the text declines scrolls the areas around it instead.
+-        self.wheel_hold.begin(event);
++        self.begin_scroll(event, cx);
+         let captured = self.wheel_taken.take();
+         let takes = match captured {
+             Some(takes) => takes,
+@@ -3349,9 +3349,17 @@ impl<M: InputModeKind> InputBaseState<M> {
+         }
+     }
+ 
+-    /// Let go of a held wheel gesture when `event` starts a new one.
+-    pub(super) fn begin_scroll(&mut self, event: &ScrollEvent) {
++    /// Observe new starts even outside the text, so a former owner lets go
++    /// when a different area acquires the new gesture.
++    pub(super) fn begin_scroll(&mut self, event: &ScrollEvent, cx: &mut Context<Self>) {
+         self.wheel_hold.begin(event);
++        if event.touch_phase == gpui::TouchPhase::Started
++            && self
++                .overscroll
++                .interrupt_drag(cx.background_executor().now())
++        {
++            cx.notify();
++        }
+     }
+ 
+     /// Whether multi-line text is taller than the input.
+diff --git a/crates/base/src/overscroll.rs b/crates/base/src/overscroll.rs
+index 2b335408..3da72f1f 100644
+--- a/crates/base/src/overscroll.rs
++++ b/crates/base/src/overscroll.rs
+@@ -82,6 +82,22 @@ impl Overscroll {
+         self.physics.is_dragging()
+     }
+ 
++    /// A fresh physical start retires the previous drag before choosing its
++    /// new owner. The selected area can catch the unchanged edge again in the
++    /// same dispatch; an unselected one returns with no carried velocity.
++    pub(crate) fn interrupt_drag(&mut self, now: Instant) -> bool {
++        if !self.physics.is_dragging() {
++            return false;
++        }
++        let before = self.offset();
++        self.resting = false;
++        self.physics.let_go(0.);
++        self.spent = self.offset() != 0.;
++        let moving = self.physics.is_moving();
++        self.sampled_at = moving.then_some(now);
++        moving || self.offset() != before
++    }
++
+     /// A new gesture starts: it may stretch the edge again.
+     fn start_gesture(&mut self) {
+         self.spent = false;
+diff --git a/crates/base/src/scroll_bounce.rs b/crates/base/src/scroll_bounce.rs
+index ae69a7ae..dd708266 100644
+--- a/crates/base/src/scroll_bounce.rs
++++ b/crates/base/src/scroll_bounce.rs
+@@ -587,14 +587,28 @@ impl Element for ScrollBounce {
+             let handle = self.handle.clone();
+             let key = self.key;
+             let bounces = self.enabled && !cx.reduce_motion();
++            let view = window.current_view();
+             window.on_mouse_event(move |event: &ScrollEvent, phase, window, cx| {
+                 observe_scroll(event, phase, window, cx);
+-                if phase != DispatchPhase::Capture || !hitbox.should_handle_scroll(window) {
++                if phase != DispatchPhase::Capture {
++                    return;
++                }
++                let released = {
++                    let mut state = state.borrow_mut();
++                    state.wheel_hold.begin(event);
++                    event.touch_phase == TouchPhase::Started
++                        && state
++                            .overscroll
++                            .interrupt_drag(cx.background_executor().now())
++                };
++                if released {
++                    cx.notify(view);
++                }
++                if !hitbox.should_handle_scroll(window) {
+                     return;
+                 }
+                 let claimed_around = claimed_around(hitbox, window, cx);
+-                let mut state = state.borrow_mut();
+-                state.wheel_hold.begin(event);
++                let state = state.borrow();
+                 let takes = takes_wheel(
+                     &state,
+                     event,
+@@ -2061,6 +2075,59 @@ mod tests {
+                 "a fresh gesture can choose the inner area"
+             );
+             assert_eq!(areas.outer.offset(), outer_offset);
++            swipe(cx, 0., TouchPhase::Ended);
++            cx.executor().advance_clock(Duration::from_millis(300));
++            paint(cx);
++            swipe(cx, -10., TouchPhase::Moved);
++            assert_eq!(areas.outer.offset(), outer_offset);
++            assert_eq!(areas.inner.offset().y, px(-30.));
++        }
++
++        #[gpui::test]
++        fn a_new_child_gesture_releases_the_previous_outer_edge(cx: &mut TestAppContext) {
++            let (areas, cx) = nested(cx, true);
++            paint(cx);
++            let outer_origin = areas.outer.bounds().origin.y;
++            swipe(cx, 30., TouchPhase::Started);
++            assert!(areas.outer.bounds().origin.y > outer_origin);
++            swipe(cx, -20., TouchPhase::Started);
++            assert_eq!(areas.inner.offset().y, px(-20.));
++            swipe(cx, 0., TouchPhase::Ended);
++            settle(cx);
++            assert_eq!(areas.outer.bounds().origin.y, outer_origin);
++            assert_eq!(areas.outer.offset().y, px(0.));
++            assert_eq!(areas.inner.offset().y, px(-20.));
++        }
++
++        #[gpui::test]
++        fn zero_starts_catch_selected_held_and_returning_edges(cx: &mut TestAppContext) {
++            for returning in [false, true] {
++                eprintln!("returning={returning}");
++                let mut app = cx.new_app();
++                let (areas, cx) = nested(&mut app, true);
++                paint(cx);
++                let origin = areas.outer.bounds().origin.y;
++                packets(cx, 20., &[(30., TouchPhase::Started)]);
++                paint(cx);
++                if returning {
++                    packets(cx, 20., &[(0., TouchPhase::Ended)]);
++                    cx.executor().advance_clock(Duration::from_millis(64));
++                    paint(cx);
++                }
++                let caught = areas.outer.bounds().origin.y;
++                assert!(caught > origin);
++                packets(cx, 20., &[(0., TouchPhase::Started)]);
++                paint(cx);
++                assert!((areas.outer.bounds().origin.y - caught).abs() < px(0.01));
++                cx.executor().advance_clock(Duration::from_millis(300));
++                paint(cx);
++                assert!((areas.outer.bounds().origin.y - caught).abs() < px(0.01));
++                packets(cx, 20., &[(0., TouchPhase::Ended)]);
++                settle(cx);
++                assert_eq!(areas.outer.bounds().origin.y, origin);
++                assert_eq!(areas.outer.offset().y, px(0.));
++                assert_eq!(areas.inner.offset().y, px(0.));
++            }
+         }
+ 
+         #[gpui::test]

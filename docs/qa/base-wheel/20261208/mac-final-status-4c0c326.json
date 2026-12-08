@@ -1,0 +1,845 @@
+{
+  "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+  "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+  "source_sha256": {
+    "crates/base/src/scroll_bounce.rs": "455e6e850c2964fe5619f62df816fa83391d60b9fc2e0bd2bbbdfc9ba7ef85d2",
+    "crates/base/src/overscroll.rs": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+    "crates/base/src/input/base/element.rs": "c5c76d523153af31a507ed876941f3091a5d7b9a2654a56938144c6c60b3b7fd",
+    "crates/base/src/input/base/state.rs": "b431552d2bcd466a12484f8cca0a0f91337d0ec7d9e88c277030c22db49e756c",
+    "crates/base/src/virtual_list.rs": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11"
+  },
+  "runner_pid": 50817,
+  "started": "2026-12-08T20:11:15.421934+00:00",
+  "environment_overrides": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "CARGO_TARGET_DIR": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241\n",
+  "architecture": "x86_64",
+  "steps": [
+    {
+      "name": "scoped-format",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/rustup",
+        "run",
+        "1.100.1",
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/base/src/scroll_bounce.rs",
+        "crates/base/src/overscroll.rs",
+        "crates/base/src/input/base/element.rs",
+        "crates/base/src/input/base/state.rs",
+        "crates/base/src/virtual_list.rs"
+      ],
+      "started": "2026-12-08T20:11:15.546317+00:00",
+      "pid": 48836,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:16.371929+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_results": []
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "4d9c441198367a5b138fb046ab587cc1523a3ec7",
+        "HEAD"
+      ],
+      "started": "2026-12-08T20:11:16.449446+00:00",
+      "pid": 48841,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:17.777346+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_results": []
+    },
+    {
+      "name": "pre-wheel_lifecycle",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_lifecycle",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:11:17.855073+00:00",
+      "pid": 48848,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:18.941976+00:00",
+      "log_sha256": "93c39eb4dc449f88d07cfc64f43d8108609fa60bcbc351a5c5d3dfdc8ab30a57",
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2012 filtered out; finished in 0.33s"
+      ]
+    },
+    {
+      "name": "pre-wheel_input_boundaries",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_input_boundaries",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:11:19.020719+00:00",
+      "pid": 48856,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:20.636701+00:00",
+      "log_sha256": "e469da0ca4aec6c2f869f74f02236638556fa59b251a8bdaff385068c02e32a9",
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2019 filtered out; finished in 0.89s"
+      ]
+    },
+    {
+      "name": "pre-wheel_sibling_interruption",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_sibling_interruption",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:11:20.729936+00:00",
+      "pid": 48863,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:21.486903+00:00",
+      "log_sha256": "6c6f1364c235925fc4110a88aa8f7bb1e2b796bc1d17c0d77049a0ea66140204",
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2024 filtered out; finished in 0.05s"
+      ]
+    },
+    {
+      "name": "pre-base-scroll",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "scroll",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--skip",
+        "wheel_lifecycle",
+        "--skip",
+        "wheel_input_boundaries",
+        "--skip",
+        "wheel_sibling_interruption"
+      ],
+      "started": "2026-12-08T20:11:21.564058+00:00",
+      "pid": 48869,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:11:25.117481+00:00",
+      "log_sha256": "03d8c10dfe27cc2d94b2a9f0087b8cbe1092207ec8d3ca4c3cf90ab3191d2a44",
+      "test_results": [
+        "test result: ok. 189 passed; 0 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.86s"
+      ],
+      "baseline_failures": [],
+      "failures": [],
+      "failures_match_baseline": true,
+      "new_failures": [],
+      "baseline_failures_resolved": []
+    },
+    {
+      "name": "pre-base-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--tests",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:11:25.203792+00:00",
+      "pid": 48899,
+      "exit_code": 101,
+      "ended": "2026-12-08T20:13:54.829982+00:00",
+      "log_sha256": "32687ee91ae68661a238c09653681244f74a3da66ed54663c72946fde7b8cfd1",
+      "test_results": [],
+      "baseline_diagnostics": [
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/text/inline.rs",
+          "code": "let expected = text[range.clone()].trim_end_matches('\\n');"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/virtual_list.rs",
+          "code": "let scroll_handle = scroll_handle.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/resize_handle.rs",
+          "code": "let workbench_focus = workbench_focus.clone();"
+        }
+      ],
+      "diagnostics": [
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/text/inline.rs",
+          "code": "let expected = text[range.clone()].trim_end_matches('\\n');"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/virtual_list.rs",
+          "code": "let scroll_handle = scroll_handle.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/resize_handle.rs",
+          "code": "let workbench_focus = workbench_focus.clone();"
+        }
+      ],
+      "new_diagnostics": [],
+      "baseline_log_sha256": "ac74e8c5994b648cbe3ba7435679368fed46de330429baa05fda9ca0df286e2f",
+      "baseline_diagnostics_resolved": [],
+      "raw_command_passed": false
+    },
+    {
+      "name": "pre-base-lib-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:19:54.470762+00:00",
+      "pid": 50837,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:21:05.412224+00:00",
+      "log_sha256": "597a1b44f3559dc37bcc348ded960579054cd982757a2f7b0f4480616faf8aeb",
+      "test_results": []
+    },
+    {
+      "name": "pre-public-probes",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_bounce_merge_probe",
+        "--test",
+        "textarea_scroll_bounce_refresh_probe",
+        "--test",
+        "scroll_bounce_sibling_interruption_probe",
+        "--features",
+        "test-support",
+        "--locked",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:21:05.520313+00:00",
+      "pid": 50965,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:22:04.186880+00:00",
+      "log_sha256": "88dd65cdede5c21a7abf0f9cfec374ede5167f31d7abc1a2fb8c352d5e6d9e20",
+      "test_results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+      ]
+    },
+    {
+      "name": "pre-new-start-probe",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_new_gesture_probe",
+        "--features",
+        "test-support",
+        "--locked",
+        "a_new_child_gesture_retires_the_old_outer_drag",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:22:04.266478+00:00",
+      "pid": 51025,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:22:09.048165+00:00",
+      "log_sha256": "13714b5e35033fce9924f2010da74aaa78c9e4738029a78e3b51a26f3794bb54",
+      "test_results": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s"
+      ]
+    },
+    {
+      "name": "pre-sortable-tests",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "test-support",
+        "--locked",
+        "sortable"
+      ],
+      "started": "2026-12-08T20:22:09.133051+00:00",
+      "pid": 51041,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:22:40.387828+00:00",
+      "log_sha256": "67fbb45ce484aa5c0b0d9f30c141154c78162f042ed0c3c3f721aa65f354723f",
+      "test_results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 475 filtered out; finished in 1.81s"
+      ]
+    },
+    {
+      "name": "pre-integration-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:22:40.471663+00:00",
+      "pid": 51105,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:23:15.460089+00:00",
+      "log_sha256": "34acfd928eb0c42509ea5767a9590a9baadd5a2c8cc332d68ba4d5b60b01c1dd",
+      "test_results": []
+    },
+    {
+      "name": "pre-story-build",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed",
+        "--locked",
+        "-j2"
+      ],
+      "started": "2026-12-08T20:23:15.542204+00:00",
+      "pid": 51150,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:24:51.885973+00:00",
+      "log_sha256": "5ca8fb587d82281477c87b0c9f9ebb68432cb3b63bd4a6caff36f9741f1d6810",
+      "test_results": []
+    },
+    {
+      "name": "fast-wheel_lifecycle",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_lifecycle",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:24:54.255172+00:00",
+      "pid": 51398,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:24:56.335954+00:00",
+      "log_sha256": "01c5d7175df90a2814c03a748ddb92fa0ad50f3d45816cd8edc69a93cd3c52d9",
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2023 filtered out; finished in 0.51s"
+      ]
+    },
+    {
+      "name": "fast-wheel_input_boundaries",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_input_boundaries",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:24:56.445607+00:00",
+      "pid": 51405,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:24:59.545648+00:00",
+      "log_sha256": "31f99dc75f53c3f9767d37ef19bd4b5bd1dbe0e88d88338f489196e244b47ae8",
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2030 filtered out; finished in 1.81s"
+      ]
+    },
+    {
+      "name": "fast-wheel_sibling_interruption",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_sibling_interruption",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:24:59.664309+00:00",
+      "pid": 51417,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:25:00.687701+00:00",
+      "log_sha256": "cb4d2c70b65389b97fdf634cb433678008d0f26b3eecd5720c797a2f0a208682",
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2035 filtered out; finished in 0.07s"
+      ]
+    },
+    {
+      "name": "fast-base-scroll",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "scroll",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--skip",
+        "wheel_lifecycle",
+        "--skip",
+        "wheel_input_boundaries",
+        "--skip",
+        "wheel_sibling_interruption"
+      ],
+      "started": "2026-12-08T20:25:00.780113+00:00",
+      "pid": 51423,
+      "exit_code": 101,
+      "ended": "2026-12-08T20:25:04.968536+00:00",
+      "log_sha256": "e51c05bb8f0bfcfcba2813b2882a70071d980f02151878c1b97f70f37ae795e9",
+      "test_results": [
+        "test result: FAILED. 180 passed; 11 failed; 0 ignored; 0 measured; 1847 filtered out; finished in 3.29s"
+      ],
+      "baseline_failures": [
+        "input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates",
+        "input::element::tests::overview_ruler_marks_follow_a_left_scrollbar",
+        "input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal",
+        "input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back",
+        "scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge",
+        "scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing",
+        "scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle",
+        "scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle",
+        "scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point",
+        "virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved",
+        "virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved"
+      ],
+      "failures": [
+        "input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates",
+        "input::element::tests::overview_ruler_marks_follow_a_left_scrollbar",
+        "input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal",
+        "input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back",
+        "scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge",
+        "scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing",
+        "scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle",
+        "scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle",
+        "scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point",
+        "virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved",
+        "virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved"
+      ],
+      "failures_match_baseline": true,
+      "new_failures": [],
+      "baseline_failures_resolved": []
+    },
+    {
+      "name": "fast-base-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--tests",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:25:05.063655+00:00",
+      "pid": 51430,
+      "exit_code": 101,
+      "ended": "2026-12-08T20:25:47.115247+00:00",
+      "log_sha256": "6b3a6f96fa433a8de605733efc2bd0b44da4b5403d5c2bae381db66bd8fbe8bf",
+      "test_results": [],
+      "baseline_diagnostics": [
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/text/inline.rs",
+          "code": "let expected = text[range.clone()].trim_end_matches('\\n');"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/virtual_list.rs",
+          "code": "let scroll_handle = scroll_handle.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/mod.rs",
+          "code": "let state = state.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/resize_handle.rs",
+          "code": "let workbench_focus = workbench_focus.clone();"
+        }
+      ],
+      "diagnostics": [
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/text/inline.rs",
+          "code": "let expected = text[range.clone()].trim_end_matches('\\n');"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/virtual_list.rs",
+          "code": "let scroll_handle = scroll_handle.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/mod.rs",
+          "code": "let state = state.clone();"
+        },
+        {
+          "message": "redundant clone",
+          "path": "crates/base/src/resizable/resize_handle.rs",
+          "code": "let workbench_focus = workbench_focus.clone();"
+        }
+      ],
+      "new_diagnostics": [],
+      "baseline_log_sha256": "9fab72726a5b8ef6e7f656c12612117da1b0c8312a342f3b81eef4810218de6f",
+      "baseline_diagnostics_resolved": [],
+      "raw_command_passed": false
+    },
+    {
+      "name": "fast-base-lib-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:25:47.220112+00:00",
+      "pid": 51507,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:26:24.807260+00:00",
+      "log_sha256": "a63896a8d7e3287a2bf110cd113c3e2e3bf733210ed393474c5a783d896ebb95",
+      "test_results": []
+    },
+    {
+      "name": "fast-public-probes",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_bounce_merge_probe",
+        "--test",
+        "textarea_scroll_bounce_refresh_probe",
+        "--test",
+        "scroll_bounce_sibling_interruption_probe",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:26:24.882419+00:00",
+      "pid": 51562,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:27:34.446796+00:00",
+      "log_sha256": "b85c7958d78a0805578bbc0501b99a6420766e7b63f4ab3e26ec00e97e300376",
+      "test_results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s"
+      ]
+    },
+    {
+      "name": "fast-new-start-probe",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_new_gesture_probe",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "a_new_child_gesture_retires_the_old_outer_drag",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T20:27:34.531981+00:00",
+      "pid": 51689,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:27:39.979086+00:00",
+      "log_sha256": "563cd7a1f859fafd4b1d733829b030e4be165d82c5b8e56e894abd7e489c7a89",
+      "test_results": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s"
+      ]
+    },
+    {
+      "name": "fast-sortable-tests",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "sortable"
+      ],
+      "started": "2026-12-08T20:27:40.060872+00:00",
+      "pid": 51704,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:28:15.508515+00:00",
+      "log_sha256": "6520532528736af3fec81b8c2137546e321068534145c6f1b5f288e2b2bbe6ee",
+      "test_results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 2.17s"
+      ]
+    },
+    {
+      "name": "fast-integration-clippy",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "integration",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started": "2026-12-08T20:28:15.601074+00:00",
+      "pid": 51742,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:28:55.131877+00:00",
+      "log_sha256": "058aefc8e44deef4a17eca278f68acacf144075488d0dd760ca2c61441621b06",
+      "test_results": []
+    },
+    {
+      "name": "fast-story-build",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed,gpui-component-story/gpui-fast",
+        "--locked",
+        "-j2"
+      ],
+      "started": "2026-12-08T20:28:55.214820+00:00",
+      "pid": 51854,
+      "exit_code": 0,
+      "ended": "2026-12-08T20:30:35.096301+00:00",
+      "log_sha256": "f58723e0381569d02eac94b330abbf97f540a5f78ed2b84f5cc4674907938d90",
+      "test_results": []
+    }
+  ],
+  "resumed_at": "2026-12-08T20:19:54.148829+00:00",
+  "resumed_from": {
+    "path": "final-attempt-1-status.json",
+    "sha256": "62124882429af7e90a4f7223c2a8a9ac144fd335ec60ddf385a61369fb1e509f"
+  },
+  "broad_test_clippy_policy": "Preserve raw -D warnings failures; allow only baseline diagnostic fingerprints. Production-library and integration Clippy must pass.",
+  "artifacts": {
+    "pre": {
+      "backend": "pre",
+      "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+      "binary": "/Users/pederklockmann/gpui-sortable-candidates/20261208-scroll-lifecycle/pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+      "sha256": "49016be93c328c0be60935ca69ccee598ee2eb18a911ec69e34796c42ffc30e3",
+      "size": 230876640,
+      "themes": {
+        "themes/ayu.json": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+        "themes/jellybeans.json": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+        "themes/macos-classic.json": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+        "themes/catppuccin.json": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+        "themes/spaceduck.json": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+        "themes/alduin.json": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+        "themes/gruvbox.json": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+        "themes/harper.json": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+        "themes/mellifluous.json": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+        "themes/aurora.json": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+        "themes/asciinema.json": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+        "themes/tokyonight.json": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+        "themes/adventure.json": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+        "themes/flexoki.json": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+        "themes/fahrenheit.json": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+        "themes/everforest.json": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+        "themes/molokai.json": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+        "themes/twilight.json": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+        "themes/solarized.json": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+        "themes/hybrid.json": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+        "themes/kibble.json": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371"
+      },
+      "signing": "local ad-hoc test bundle; no certificate or notarization"
+    },
+    "fast": {
+      "backend": "fast",
+      "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+      "binary": "/Users/pederklockmann/gpui-sortable-candidates/20261208-scroll-lifecycle/fast/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+      "sha256": "6bfb8ccb5a0f0cf72d4d961e95f1a1278a09f856528eb4115eaaf2591592feff",
+      "size": 243063136,
+      "themes": {
+        "themes/ayu.json": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+        "themes/jellybeans.json": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+        "themes/macos-classic.json": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+        "themes/catppuccin.json": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+        "themes/spaceduck.json": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+        "themes/alduin.json": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+        "themes/gruvbox.json": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+        "themes/harper.json": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+        "themes/mellifluous.json": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+        "themes/aurora.json": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+        "themes/asciinema.json": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+        "themes/tokyonight.json": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+        "themes/adventure.json": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+        "themes/flexoki.json": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+        "themes/fahrenheit.json": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+        "themes/everforest.json": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+        "themes/molokai.json": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+        "themes/twilight.json": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+        "themes/solarized.json": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+        "themes/hybrid.json": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+        "themes/kibble.json": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371"
+      },
+      "signing": "local ad-hoc test bundle; no certificate or notarization"
+    }
+  },
+  "complete": true,
+  "ended": "2026-12-08T20:30:37.417404+00:00"
+}

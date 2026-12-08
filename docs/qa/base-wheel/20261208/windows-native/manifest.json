@@ -1,0 +1,106 @@
+{
+  "schema": "gpui-kit-windows-base-scroll-evidence-manifest:v1",
+  "source_commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+  "source_tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+  "source_clean": true,
+  "native_cases": 16,
+  "native_cases_per_backend": 8,
+  "frame_records": 58,
+  "all_frame_screenshot_hashes_match": true,
+  "per_backend_frame_observations_equal": true,
+  "normal_close_exit_codes": {
+    "pre": 0,
+    "fast": 0
+  },
+  "root_reviewed_screenshots_included": 12,
+  "all_included_screenshots_match_receipts": true,
+  "verified_automated_logs": 16,
+  "raw_receipts_are_retained_on_hosts": true,
+  "local_json_files_are_sanitized_projections": true,
+  "baseline_fast_failure_names_match": true,
+  "baseline_failure_excerpt_sha256": "c818cb29c3e909283e0737c8c5c731aa217e447cfb98a95f89f675d90376f52d",
+  "reviewer": "windows_final_reconcile",
+  "findings": [],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3442,
+      "sha256": "05cf257b67bfe375fc84ce475b00c7d479476b2a1f46141ce8b1b8b52985166a"
+    },
+    {
+      "path": "automated-checks.json",
+      "bytes": 36819,
+      "sha256": "6fcaa4f40a3a80fa1020215216c39cfd19ef5f3efe038ede17fd1894cdbaaf44"
+    },
+    {
+      "path": "cleanup.json",
+      "bytes": 4721,
+      "sha256": "0b3a8676d6ef5b62b95a05707c6333d76acefeca55e4d70bbc309143bf3b93a2"
+    },
+    {
+      "path": "native-case-records.json",
+      "bytes": 256063,
+      "sha256": "822847c47a2b7611d797927f674f11f34d9f198e8963488bb961169e2de4cd53"
+    },
+    {
+      "path": "screenshots/003-pre-flat-drag-held-at-bottom.png",
+      "bytes": 87593,
+      "sha256": "9074a3beb34ef8e667ac0e0bac961376dd5598c80fe91a01574183825fd87eda"
+    },
+    {
+      "path": "screenshots/004-pre-focus-and-cancel-tab-cancel-revealed.png",
+      "bytes": 87868,
+      "sha256": "2e403884b3cae2d849aed08ab29fadc727474b9cd04afb91999e22c08126824c"
+    },
+    {
+      "path": "screenshots/005-pre-group-drag.png",
+      "bytes": 85281,
+      "sha256": "c103fa5075d0e921c69f2ec8e0ee3abc448d451f3a28e8ff4b825d2a56ec4920"
+    },
+    {
+      "path": "screenshots/006-pre-nested-focus-tab-cancelled.png",
+      "bytes": 85675,
+      "sha256": "dde0a870c3063b5495008de9665807480c62f762f222eea53b79080a77c9e68d"
+    },
+    {
+      "path": "screenshots/007-pre-compact-dark.png",
+      "bytes": 65976,
+      "sha256": "331d3983a5887f4d6db0b37fab2f310038df6cb94590660905572a439b11963f"
+    },
+    {
+      "path": "screenshots/008-pre-compact-drag-close-held.png",
+      "bytes": 67019,
+      "sha256": "2e8a7f7e4004d0a09daeb363155d4e72251119c356b8cf7f0700aa3f3d10d5e4"
+    },
+    {
+      "path": "screenshots/008-pre-compact-drag-close-tab-cancelled.png",
+      "bytes": 66992,
+      "sha256": "5ba2dc8846fd77f2a122a3fd707353e943603139f1a98a481935459459d71911"
+    },
+    {
+      "path": "screenshots/013-fast-group-drag.png",
+      "bytes": 85280,
+      "sha256": "e5763df0478d8206fdcb4719fff752f32a07d668b2bba52593d6361a9e0fca7d"
+    },
+    {
+      "path": "screenshots/014-fast-nested-focus-tab-cancelled.png",
+      "bytes": 85674,
+      "sha256": "bfa3ea870b8dd9dc246b7ad5c1aac183052b869d6d9d6668bf008b024052bdae"
+    },
+    {
+      "path": "screenshots/014-fast-nested-focus.png",
+      "bytes": 86073,
+      "sha256": "8c63a296a8ee320a190a5d332696e797bac821a1e12a2d9555c9e64f0ec0743e"
+    },
+    {
+      "path": "screenshots/016-fast-compact-drag-close-held.png",
+      "bytes": 66988,
+      "sha256": "0e0c4ee855607384be75df667fa31d08e17528983bb1fc55eea03f1e50ea4e31"
+    },
+    {
+      "path": "screenshots/016-fast-compact-drag-close-tab-cancelled.png",
+      "bytes": 66959,
+      "sha256": "8302224443e20309280aec811566157edf122b8594eb8329c16e785b973f5afd"
+    }
+  ]
+}

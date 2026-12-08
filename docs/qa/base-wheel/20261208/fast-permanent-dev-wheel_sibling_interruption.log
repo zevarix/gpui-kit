@@ -1,0 +1,65 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+warning: unused import: `AppContext`
+    --> crates/base/src/scroll_bounce.rs:2564:13
+     |
+2564 |             AppContext as _, Context, InteractiveElement as _, IntoElement, ParentElement as _,
+     |             ^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gpui-base` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.60s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-base/8eea44423701d4d8/out/gpui_base-8eea44423701d4d8)
+
+running 2 tests
+test scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_releases_later_visible_stretch ... later gesture acquired: offsets outer=0px earlier=0px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+earlier gesture ended: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+after 1920 ms of refreshed frames: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=100px
+later phaseless packet: offsets outer=-10px earlier=-20px later=-300px; viewport_y outer=0px earlier=-10px later=90px
+ok
+test scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_retires_later_drag_at_exact_boundary ... later gesture acquired: offsets outer=0px earlier=0px later=-300px; viewport_y outer=0px earlier=0px later=100px
+earlier gesture ended: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=100px
+after 1920 ms of refreshed frames: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=100px
+later phaseless packet: offsets outer=-10px earlier=-20px later=-300px; viewport_y outer=0px earlier=-10px later=90px
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2031 filtered out; finished in 0.04s
+

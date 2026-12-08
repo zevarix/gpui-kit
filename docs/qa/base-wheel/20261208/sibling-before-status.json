@@ -1,0 +1,33 @@
+{
+  "source_head": "eff2a78c7ca6bc08d2190fd1f01314a433539c23",
+  "working_diff_sha256": "84c9c39f46d73783ab53099d116bfd7898e3c0045bfd0bd2712b3f374add2f6a",
+  "runner_pid": 33526,
+  "started": "2026-12-08T19:25:50.915535+00:00",
+  "steps": [
+    {
+      "backend": "pre",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--test",
+        "scroll_bounce_sibling_interruption_probe",
+        "--features",
+        "test-support",
+        "--locked",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T19:25:50.992525+00:00",
+      "pid": 33527,
+      "exit_code": 101,
+      "ended": "2026-12-08T19:26:04.147100+00:00",
+      "log_sha256": "8ea4eb134451858e049eb97032381abd4eb5dc34688aea3cb7f47b1845fa24f2"
+    }
+  ],
+  "complete": true,
+  "ended": "2026-12-08T19:26:04.223276+00:00"
+}

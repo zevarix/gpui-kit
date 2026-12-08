@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-08T19:07:50.112580+00:00",
+  "branch": "fix/nested-scroll-gestures-20261208",
+  "baseline": "4d9c441198367a5b138fb046ab587cc1523a3ec7",
+  "head": "eff2a78c7ca6bc08d2190fd1f01314a433539c23",
+  "tree": "7786eb369a4ded73824877f0706b61a090991b73",
+  "production_and_tests": {
+    "crates/base/src/input/base/element.rs": "2d78f2ede7078440ae725ead923ff619ff7b8b568bc027cbd5d64b2a1bf530a8",
+    "crates/base/src/input/base/state.rs": "e8d3216200591adebffa14fd14af3bf3be8a454d3c824277524c1b3fc8dcb795",
+    "crates/base/src/overscroll.rs": "ed389220ef9a07967127c6dfb8007af0fea6fd5e6277be4f8424318d95e3b51b",
+    "crates/base/src/scroll_bounce.rs": "6e4c8e2e01818e69fa18b8a35b2b48701d150171f8aa4c8f2fc4538faace02a8",
+    "crates/base/src/virtual_list.rs": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11"
+  },
+  "status": "?? crates/kit/tests/scroll_bounce_merge_probe.rs\n?? crates/kit/tests/textarea_scroll_bounce_refresh_probe.rs"
+}

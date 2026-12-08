@@ -1,0 +1,45 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+   Compiling gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/assets)
+   Compiling gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/component)
+    Checking gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/base)
+   Compiling gpui-component-macros v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/component-macros)
+    Checking gpui-kit v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/kit)
+    Finished `dev` profile [unoptimized] target(s) in 34.78s

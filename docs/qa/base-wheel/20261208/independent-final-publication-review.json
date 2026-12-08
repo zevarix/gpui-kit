@@ -1,0 +1,931 @@
+{
+  "schema": "gpui-kit-independent-final-publication-review/v1",
+  "reviewer": "final_qualification_review",
+  "reviewed_at_utc": "2026-12-08T21:35:57Z",
+  "verdict": "No findings in the frozen scoped qualification publication package.",
+  "findings": [],
+  "scope": "Independent evidence and publication review. No new source changes, Cargo execution, native UI input, or upstream submission.",
+  "source": {
+    "combined_commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "combined_tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "focused_commit": "c35e463cc60ac8dd760e5a145c37bd23950191d9",
+    "focused_tree": "0afda5b337bac1dbb5b5405c0ac8087e8603b239",
+    "focused_parent": "4a82e129f4a10a3526c3b4ed0f87e4bf8dccefc3",
+    "independent_github_readback": {
+      "focused_ref_matches": true,
+      "focused_commit_tree_parent_match": true,
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_paths": [
+        "crates/base/src/input/base/element.rs",
+        "crates/base/src/input/base/state.rs",
+        "crates/base/src/overscroll.rs",
+        "crates/base/src/scroll_bounce.rs",
+        "crates/base/src/virtual_list.rs"
+      ]
+    },
+    "mapping": "Existing exact-source receipts bind identical five-file Base bytes between combined and focused commits. Windows raw checkout hashes differ because of CRLF; normalized hashes match."
+  },
+  "review_basis": {
+    "prior_implementation_review": "The qualification owner supplied the earlier independent exact-source code-review conclusion. This publication reviewer did not repeat that code review or convert automation review into a code-review claim.",
+    "prior_automation_reviews": [
+      {
+        "path": "docs/qa/base-wheel/20261208/independent-mac-final-automation-review-4c0c326.json",
+        "sha256": "0d7b5d8c6b27c73d2ff8582d121415891f81a0e40a17e6d3d91351e960af5d59"
+      },
+      {
+        "path": "docs/qa/base-wheel/20261208/independent-mac-focused-automation-review-c35e463c.json",
+        "sha256": "d173110db5327f0caaaddd8fdca2aec8af9ffead5312ff19b6dd7fb918cf4f9d"
+      }
+    ],
+    "new_review": "Read the final Markdown and sanitized native/cleanup records; rehashed the staged evidence bytes; checked source identity, stated counts, phase/geometry observations, limitations, publication scope and relative links. Native source-receipt hashes and remote log checks rely on the separately identified collecting reviewers; this reviewer did not re-run those host operations."
+  },
+  "checks": {
+    "staged_inputs": 138,
+    "evidence_manifest_entries_rehashed": 134,
+    "manifest_sha256": "8315ae2a8cadc48aaa0007de87288ccc6b03908fd37181e79de62c899b762a5d",
+    "mac_final_native_sha256": "850b7d8ce469962aed217a7a204b3690bbac8cb1b5d3aedce80e767c1ac9dc5d",
+    "windows_manifest_sha256": "e3eb1712def1858e6b12046c6bb4a839b72fca9fc5b55a583c4c52c26e9f0023",
+    "all_manifest_bytes_and_sizes_match": true,
+    "unindexed_evidence_artifacts_before_review": 0,
+    "mac_fast_steps": 75,
+    "mac_fast_original_capture_failure_preserved": "008-outer-acquired-held-step.json; recovery complete without replaying screenshot input.",
+    "mac_fast_wheel_geometry_assertions_checked": 15,
+    "mac_fast_phase_packets_checked": 11,
+    "mac_fast_setup_correction": "062 remains Dark + Medium provenance; 062c selects Large, 062d and subsequent 36-point rows qualify Large.",
+    "mac_exits": {
+      "pre": 0,
+      "fast": 0
+    },
+    "mac_preservation": "Sanitized receipt records 24 of 24 protected files matching, unchanged Fetcher process identity, zero owned processes and restored prior foreground. Raw private inventory is excluded.",
+    "windows_native_cases": 16,
+    "windows_frame_records": 58,
+    "windows_paired_frame_comparisons": 29,
+    "windows_pair_mismatches": 0,
+    "windows_exits": {
+      "pre": 0,
+      "fast": 0
+    },
+    "windows_cleanup": "Recorded normal exits and current read-only cleanup/preservation results are distinguished; no owned process/task/transfer session remains, and another workstream session is preserved.",
+    "published_owned_window_or_derived_crop_count": 20,
+    "credential_marker_scan_hits": 0,
+    "private_full_desktop_or_preservation_inventory_files_published": false
+  },
+  "personally_inspected_image_samples": [
+    "docs/qa/base-wheel/20261208/mac-native/pre-008-outer-acquired-held-window.png",
+    "docs/qa/base-wheel/20261208/mac-native/pre-070-right-controls-diagnostic.png",
+    "docs/qa/base-wheel/20261208/windows-native/screenshots/003-pre-flat-drag-held-at-bottom.png",
+    "docs/qa/base-wheel/20261208/windows-native/screenshots/006-pre-nested-focus-tab-cancelled.png",
+    "docs/qa/base-wheel/20261208/windows-native/screenshots/013-fast-group-drag.png",
+    "docs/qa/base-wheel/20261208/windows-native/screenshots/016-fast-compact-drag-close-tab-cancelled.png"
+  ],
+  "pixel_review_limits": "These six images were personally inspected by this reviewer. The primary agent inspected the meaningful owned-window native states and all 12 published Windows screenshots; the evidence collector separately records its inspected images. No claim that this reviewer personally viewed every retained frame.",
+  "preserved_limits": [
+    "Mac Fast old scroll sweep: 180 passed / 11 inherited failures; Windows Fast: 199 passed / 12 inherited failures.",
+    "Broad Base test-target Clippy retains raw exit 101 with three Pre / four Fast baseline diagnostics; production-library and integration-target Clippy are separate passing gates.",
+    "The focused branch directly ran only its recorded Mac Base regression and production-library checks. Combined Story, public-diagnostic, Sortable and Windows results retain combined commit identity.",
+    "OS-posted native input is not physical trackpad qualification. No audible VoiceOver/screen-reader timing, native Linux, additional DPI, platform-performance, minimum-supported-Rust or whole-workspace CI claim.",
+    "Existing gallery header clipping and viewport IsOffscreen limitations remain separate.",
+    "Agent evidence and code reviews do not establish contributor/person acceptance required by the Coding Guides or authorize upstream submission."
+  ],
+  "resolved_documentation_clarifications": [
+    {
+      "topic": "Independent Fast binary rehash provenance",
+      "resolution": "The previously observed read-only Fast hash result is now projected explicitly in the final native aggregate, including its unarchived-original-output limitation. No new execution was requested or performed."
+    }
+  ],
+  "publication_boundary": "The reviewed package adds documentation and evidence on a separate qualification branch atop combined 4c0c3269. The focused five-file branch and combined implementation branch remain unchanged. This verdict grants no upstream issue/comment/PR, merge, release, deployment or Fetcher implementation authority.",
+  "input_inventory_sha256": "ade40927ebe2b8c86af51c19d5b9bd76e01c7136ef86536e86e3daaa9025542b",
+  "input_inventory_encoding": "SHA256 of UTF-8 JSON serialization of reviewed_inputs, sort_keys=True and separators=(comma,colon).",
+  "reviewed_inputs": [
+    {
+      "path": "docs/BASE-WHEEL-LIFECYCLE-CONTRIBUTION-NOTES.md",
+      "bytes": 7646,
+      "sha256": "a73139822513e1d988b6814c9657bf5e731514ec18099023826afa35ec667966",
+      "git_blob_sha1": "8aa65e3aa9361048000dd497cd1d4dfc810bc381"
+    },
+    {
+      "path": "docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md",
+      "bytes": 37964,
+      "sha256": "863d2403b83e686a169da29a0ce21ed042951ad221a2858fb89cf358d03dd733",
+      "git_blob_sha1": "76d443d24df1d75a1eb793acc548926f2a4b2a53"
+    },
+    {
+      "path": "docs/BASE-WHEEL-LIFECYCLE-UPSTREAM-PR.md",
+      "bytes": 5769,
+      "sha256": "7bd0858bd133edb14845a633808a61d26e28fb8e69c3a93760f66d85a7ef65f1",
+      "git_blob_sha1": "702992ad91ee8f85f3c11139b30eec19b1602330"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/baseline-clippy-status.json",
+      "bytes": 1547,
+      "sha256": "0c8ff2a6b8a2e9aac94c8f703fafbd1fe5cd960122f180d20e8a195a84557614",
+      "git_blob_sha1": "63d0cdfb70374cef20b4fdece9ef33bbf5fc4600"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/baseline-regressions-source.diff",
+      "bytes": 59863,
+      "sha256": "1bbc8bbd2a8fb8b7c79846e4320e1e9183dd71dbd0132af3a1e9190c73ba3710",
+      "git_blob_sha1": "627d42911c843fc776d8126cf69857b9f3f2225d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/baseline-regressions-status.json",
+      "bytes": 6118,
+      "sha256": "2c802ff36e93efe8e03fb64a85ce9679972395261acf224f013e9447d0e32bf4",
+      "git_blob_sha1": "24b5027b7f2f8203e3231a0e52f86163f9c5594a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/candidate.json",
+      "bytes": 965,
+      "sha256": "8a71d01884afbcd7a555848a4b19b50fc585e9da60b504cf81a1041db7f1b441",
+      "git_blob_sha1": "fd28621bc562d32625171e949ad73bc2e65ebf18"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/corrected-commit.json",
+      "bytes": 969,
+      "sha256": "ec24576de2df19ad255a1e8546ce261b1d82374ce546cfe93c8de5a4bcc1364c",
+      "git_blob_sha1": "2a6e7a09a863168e725905e83a9cd9f9b3373515"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-baseline-base-tests-clippy.log",
+      "bytes": 3891,
+      "sha256": "9fab72726a5b8ef6e7f656c12612117da1b0c8312a342f3b81eef4810218de6f",
+      "git_blob_sha1": "86f1ecba9f11efb90b58ed229c25b3eb4ccf0507"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-baseline-scroll.log",
+      "bytes": 21628,
+      "sha256": "c8566285febe3d67d8b26546d4c113a38f99604290c48fc4a81950eea24501f4",
+      "git_blob_sha1": "36330546bab91fb118f99af78f2a261ee0deec28"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-baseline-wheel_input_boundaries.log",
+      "bytes": 4751,
+      "sha256": "a3a96f42e2ca6aefbde98c472dc4810241f298a2056d3e77aced2711eaaddd7e",
+      "git_blob_sha1": "0796cf47285002f4b6ec4cc90f5a93c0cfbf55db"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-baseline-wheel_lifecycle.log",
+      "bytes": 7075,
+      "sha256": "93cea917f5491f10c91feac64ed5af93b3aaac3e94a09e424b0bd872fd01074a",
+      "git_blob_sha1": "715a5f2b7950020047c18f8cfa074bf7e39f327a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-baseline-wheel_sibling_interruption.log",
+      "bytes": 3293,
+      "sha256": "e06f242ef5b76e09011e631e7b2afa801eb60ce8a89e8ea5bcacbb30443c026c",
+      "git_blob_sha1": "31802fd13eaa89c62904443caaa1688a5e202542"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-lease-probes.log",
+      "bytes": 13843,
+      "sha256": "3eaf09170f8cea7eae4d0f4dd364d39c28c66878821ad2279c116b263714a8f7",
+      "git_blob_sha1": "0fff631470b3c923fc489b92e76006d6cede3250"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-new-start-after.log",
+      "bytes": 2228,
+      "sha256": "8d336c79ea71fb584464eb06bd5377b76333a47bc5eb87f023e7215dac3cfa1c",
+      "git_blob_sha1": "f75b235448d4c031140fada5896d4862c000f618"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-permanent-dev-wheel_input_boundaries.log",
+      "bytes": 3911,
+      "sha256": "e6073510e67a9dc9653d3339429ddab209e0cb6f3d4d6bce3c6502d31836a197",
+      "git_blob_sha1": "de87c1cd4ef264d053317b317da761835669049f"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-permanent-dev-wheel_lifecycle.log",
+      "bytes": 5489,
+      "sha256": "d3a46465a5a9e36962c3058a3ef0e4e3d3076742a58512f26da034f1b8e8f072",
+      "git_blob_sha1": "dc9e68565576e857e4c2e26d86ccd7b236e7ec50"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-permanent-dev-wheel_sibling_interruption.log",
+      "bytes": 3218,
+      "sha256": "06754ec86d09bd6db8666c9b7895318b86ed084eac755f301a670a4c4b9da44b",
+      "git_blob_sha1": "1827c904814b2b155382cf6ab2005ab623b9b45d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-shared-dev-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "c044610c060802022d44c30fb445b372ca9fd7ff3092b6a2660a7a78b393c98a",
+      "git_blob_sha1": "7aebebfc09a6e88c5f7934931500c498c44d045f"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-shared-dev-wheel_lifecycle.log",
+      "bytes": 5701,
+      "sha256": "cf01a3b4504423f489c857e605cbb852f4aa8bac14c5c00104078a67df8b4669",
+      "git_blob_sha1": "95894a424103e803ad8ca5445d2a49a84b9f9524"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-shared-dev-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "0faae3db08c13152172f888c5f7a2bb3eb6d02e35b1ccf5f78f1c614b33ecf68",
+      "git_blob_sha1": "ea1f441aa83dbcd89866e269d579dc79beb35855"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-terminal-dev-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "1372e6e2a9670d0f44c56cd279f48ce5ea65af8c92dacfac53b534571a03a672",
+      "git_blob_sha1": "17bb893500b67646fe3806d5103897f53630d08d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-terminal-dev-wheel_lifecycle.log",
+      "bytes": 5122,
+      "sha256": "52505878fa7ead675d0e774477022892ca56693ec3b2f23ba30e848b0fd2d708",
+      "git_blob_sha1": "08ef47e8fa7f2aa29be0f094a55994ff30c76f6e"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/fast-terminal-dev-wheel_sibling_interruption.log",
+      "bytes": 2851,
+      "sha256": "b2f2694f528b028c8b9eb7e025721a90971dcd79365efeadc7fd9fb43b8f0cd5",
+      "git_blob_sha1": "ef1c5f0ddeb468d6356cbf450e2134b374c64d3c"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-attempt-1-status.json",
+      "bytes": 6816,
+      "sha256": "62124882429af7e90a4f7223c2a8a9ac144fd335ec60ddf385a61369fb1e509f",
+      "git_blob_sha1": "7c4918691688deaf5f55f8674aae8b2f8de0e69d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-base-clippy.log",
+      "bytes": 3883,
+      "sha256": "6b3a6f96fa433a8de605733efc2bd0b44da4b5403d5c2bae381db66bd8fbe8bf",
+      "git_blob_sha1": "fbc58df081c09a8fb28ea38ea14cb7b544a284ee"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-base-lib-clippy.log",
+      "bytes": 1580,
+      "sha256": "a63896a8d7e3287a2bf110cd113c3e2e3bf733210ed393474c5a783d896ebb95",
+      "git_blob_sha1": "d5d97b35a961830b77be3998b0e810089ffe70c1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-base-scroll.log",
+      "bytes": 21628,
+      "sha256": "e51c05bb8f0bfcfcba2813b2882a70071d980f02151878c1b97f70f37ae795e9",
+      "git_blob_sha1": "d9e9699a59db4d758c81258451d6ba8d5a324524"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-integration-clippy.log",
+      "bytes": 1881,
+      "sha256": "058aefc8e44deef4a17eca278f68acacf144075488d0dd760ca2c61441621b06",
+      "git_blob_sha1": "09114777450d52c672ba397eb7a76f1ddb7404a8"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-new-start-probe.log",
+      "bytes": 1979,
+      "sha256": "563cd7a1f859fafd4b1d733829b030e4be165d82c5b8e56e894abd7e489c7a89",
+      "git_blob_sha1": "80b805aa2e4c5e1a0699986ccd4db9d2378eee93"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-public-probes.log",
+      "bytes": 9955,
+      "sha256": "b85c7958d78a0805578bbc0501b99a6420766e7b63f4ab3e26ec00e97e300376",
+      "git_blob_sha1": "aeddf1855868764dae9d8a7eaa2be2b97bd8078e"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-sortable-tests.log",
+      "bytes": 4167,
+      "sha256": "6520532528736af3fec81b8c2137546e321068534145c6f1b5f288e2b2bbe6ee",
+      "git_blob_sha1": "3935548161c5dca3520629412259c25618f5c97b"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-story-build.log",
+      "bytes": 2605,
+      "sha256": "f58723e0381569d02eac94b330abbf97f540a5f78ed2b84f5cc4674907938d90",
+      "git_blob_sha1": "1076f6e23776c7857f6bec70d29531acc2f31813"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "31f99dc75f53c3f9767d37ef19bd4b5bd1dbe0e88d88338f489196e244b47ae8",
+      "git_blob_sha1": "9558132bbba1b053163b1e06d5873a18f5f14c9d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-wheel_lifecycle.log",
+      "bytes": 5581,
+      "sha256": "01c5d7175df90a2814c03a748ddb92fa0ad50f3d45816cd8edc69a93cd3c52d9",
+      "git_blob_sha1": "46f2306f56a3df46ac95a8017a81c42b3deeaca2"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-fast-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "cb4d2c70b65389b97fdf634cb433678008d0f26b3eecd5720c797a2f0a208682",
+      "git_blob_sha1": "d129369308c9ecf411091a645a1145d1ddceef45"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-base-clippy.log",
+      "bytes": 9842,
+      "sha256": "32687ee91ae68661a238c09653681244f74a3da66ed54663c72946fde7b8cfd1",
+      "git_blob_sha1": "0c4f4420dd0839e7747187576cf60c0684f2acc5"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-base-lib-clippy.log",
+      "bytes": 2918,
+      "sha256": "597a1b44f3559dc37bcc348ded960579054cd982757a2f7b0f4480616faf8aeb",
+      "git_blob_sha1": "e022842736a05e2f357094cef4150729a04bc660"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-base-scroll.log",
+      "bytes": 17897,
+      "sha256": "03d8c10dfe27cc2d94b2a9f0087b8cbe1092207ec8d3ca4c3cf90ab3191d2a44",
+      "git_blob_sha1": "d184aa894f3eaee918192f1d7472cfae8e7361fc"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-integration-clippy.log",
+      "bytes": 2024,
+      "sha256": "34acfd928eb0c42509ea5767a9590a9baadd5a2c8cc332d68ba4d5b60b01c1dd",
+      "git_blob_sha1": "24820433c3b19ed036d3fe5922f37d3ac0c04e50"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-new-start-probe.log",
+      "bytes": 1979,
+      "sha256": "13714b5e35033fce9924f2010da74aaa78c9e4738029a78e3b51a26f3794bb54",
+      "git_blob_sha1": "2abb41185095bf876eb9eca32c5f49f8190f8e83"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-public-probes.log",
+      "bytes": 9903,
+      "sha256": "88dd65cdede5c21a7abf0f9cfec374ede5167f31d7abc1a2fb8c352d5e6d9e20",
+      "git_blob_sha1": "a8ca21ba74105e5c628e87ad90e778952c5bd875"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-sortable-tests.log",
+      "bytes": 4167,
+      "sha256": "67fbb45ce484aa5c0b0d9f30c141154c78162f042ed0c3c3f721aa65f354723f",
+      "git_blob_sha1": "f1545a915f268a542b7363d36eeacc2bc59ddd27"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-story-build.log",
+      "bytes": 2393,
+      "sha256": "5ca8fb587d82281477c87b0c9f9ebb68432cb3b63bd4a6caff36f9741f1d6810",
+      "git_blob_sha1": "1b8c877ee5d78d3d4e203d37ea8b45517c8f0f00"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "e469da0ca4aec6c2f869f74f02236638556fa59b251a8bdaff385068c02e32a9",
+      "git_blob_sha1": "ead27501bb926f7114dc3891a756dd7845db2d8d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-wheel_lifecycle.log",
+      "bytes": 5581,
+      "sha256": "93c39eb4dc449f88d07cfc64f43d8108609fa60bcbc351a5c5d3dfdc8ab30a57",
+      "git_blob_sha1": "11775ba3ed2e30ca5dce304773c69cdc3cbfd8bd"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-pre-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "6c6f1364c235925fc4110a88aa8f7bb1e2b796bc1d17c0d77049a0ea66140204",
+      "git_blob_sha1": "c8ee2761eaf3cfaf91f7c6394880f74e43dbee67"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-scoped-format.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/final-whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-branch-final-source.json",
+      "bytes": 857,
+      "sha256": "92e8be8402fae095e4e75c6283f0fbfdcfd6682fcfb3f9eb79a14b48ea1f73fd",
+      "git_blob_sha1": "2db83917aa2bc0a8404e7a65b1756df2c3abbc0e"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-branch.json",
+      "bytes": 1219,
+      "sha256": "2b92c4d8ebb4c83100f66568e6f5c6b2e17d6a7f1471de4a6236ec0a440c4698",
+      "git_blob_sha1": "eb6ffa0d59553c1052f934ae803017acc6208d9f"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-checks-status.json",
+      "bytes": 6968,
+      "sha256": "435dfa3b45e68751e3d4ae9b704402de51c3c97a82ff0d65cd908be15d056bbd",
+      "git_blob_sha1": "cc519cb5884376c8fdaebd106d6a1b6a4d808149"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-checks.py",
+      "bytes": 2991,
+      "sha256": "a6b4435342d3190369a98e0640a6c6390b74f0727d47dffc8eaab774c494fafc",
+      "git_blob_sha1": "cbe8ee84bbb8db672aeac5b7db8d992e9bc42c82"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-fast-base-clippy.log",
+      "bytes": 1388,
+      "sha256": "e89f6137514bfaee32c14416b35e41ef6fd373fbafcbc26303689bce9cbd4f62",
+      "git_blob_sha1": "3578b2ebd429bb059fc4c3b047802d473d8a6375"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-fast-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "6c0348b8b51bc996b68ec8b7b96008edd64292646829e21a23eadd909f31e840",
+      "git_blob_sha1": "30c86765b8510db224feffeea67cca35e68c44ad"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-fast-wheel_lifecycle.log",
+      "bytes": 5704,
+      "sha256": "a0d8ce10d4a7185ba8100c21cec644dfbf8d65f93ddadcde3fee2ff5fe60442a",
+      "git_blob_sha1": "34404de8403658eaccf39f4fcf70ef8a6deed9d2"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-fast-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "d53b0f4c1ca230e413cdd1d60663bf4896a434e89e539539b512e2ba7b941ce5",
+      "git_blob_sha1": "845b72008c4293eb1ee0d819bef6ff77b9a42d63"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-pre-base-clippy.log",
+      "bytes": 1388,
+      "sha256": "909ee9e2ccd5baa0663eff7733683537a3ebf57678c9b8e640774d2a15c66478",
+      "git_blob_sha1": "1f4757ea7b4bc2d7d70ae5548c4f7d90402d421a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-pre-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "fac9248aed44249d4da981d0c842c79c2853ea022c5a088388b3f7f060b7f877",
+      "git_blob_sha1": "b4c45872d623b167d2d06a391b61888de47a0f2e"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-pre-wheel_lifecycle.log",
+      "bytes": 5704,
+      "sha256": "804beedd3dc8507ffedd4fafb7418e7770533b36e212bb379225f364f2205f46",
+      "git_blob_sha1": "01a85182da79b298dac33bd17183e5ee29cf0c3d"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/focused-pre-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "21f4948afcdce8e20d1f208b27b57cd24a0675fae678325c66ce4ad8b6117007",
+      "git_blob_sha1": "8d628b65149b5375b92295f28f569a91c1a01da5"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/handoff-before-source.diff",
+      "bytes": 19822,
+      "sha256": "99b5a3ed9a2d764447c134a9e629b875305606a703485737f601a52d630bbdd3",
+      "git_blob_sha1": "b857fae108381d3e02c978668aec3ca03a9d7ed9"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/handoff-before-status.json",
+      "bytes": 952,
+      "sha256": "b7c49da21048a6738314c312cbcd0e0bb93edb0bbf0713c49c96016aa810d433",
+      "git_blob_sha1": "4b11816bc4cf6d16f7a287321792e960533a1439"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/independent-mac-final-automation-review-4c0c326.json",
+      "bytes": 15628,
+      "sha256": "0d7b5d8c6b27c73d2ff8582d121415891f81a0e40a17e6d3d91351e960af5d59",
+      "git_blob_sha1": "d6f1fff83cea9711fdbbd18dac52d2394700c8ae"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/independent-mac-focused-automation-review-c35e463c.json",
+      "bytes": 17339,
+      "sha256": "d173110db5327f0caaaddd8fdca2aec8af9ffead5312ff19b6dd7fb918cf4f9d",
+      "git_blob_sha1": "99aea900efac6a52fda5e9b93f5826a3b9aac328"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/input-terminal-before-source.diff",
+      "bytes": 6034,
+      "sha256": "d37a317138d3998edfe3e8c73710e4d8b135f3b1677bd488884fcedad6bf5161",
+      "git_blob_sha1": "0a0cf6be149e1138df48aa0a67487f8c32482003"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/input-terminal-before-status.json",
+      "bytes": 991,
+      "sha256": "1088a6beca1fd74656f5075b702205b186fa9e350595dc7dd545aa026401a6e3",
+      "git_blob_sha1": "b6383bedad6fa3f7b3d516e399c7543116d6d065"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/lease-probes-status.json",
+      "bytes": 1814,
+      "sha256": "c4da1dbde7884fc9c8f853f10c48585425a24f1a4a3847d7253428441a5b769a",
+      "git_blob_sha1": "b050bb69e8cd009001662791c35d6ec806d83f48"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-final-status-4c0c326.json",
+      "bytes": 30789,
+      "sha256": "3c77df7a442b539546532a9190b36cbb32a4d5d39d6521e341a19db011672bb2",
+      "git_blob_sha1": "f34b40c503ddce04ec42762ff3c665ea4c691ba1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-003-wide-initial-window.png",
+      "bytes": 374325,
+      "sha256": "e6a4f17b785db0f96f24216c9343fec03752a7d0e1daccc2603cf6aa7df26aee",
+      "git_blob_sha1": "da8bd7500a046861aa921d003360aef724999330"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-008-outer-acquired-held-window.png",
+      "bytes": 374530,
+      "sha256": "6b407e7e31324c159e0d5108a5ea5448c2eb2765149e76361af4b88f114ee3de",
+      "git_blob_sha1": "b988f39bb9bf4a7688c0226c75b88930477f871a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-020-native-wheel-settled-window.png",
+      "bytes": 374523,
+      "sha256": "92812f10c9de765780a8d4736adff7319e7008cd68e3b142c4d15380d010dc65",
+      "git_blob_sha1": "3d7c143e0a09ba410ad30a67f0ce863de9560d15"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-024-flat-held-at-bottom-window.png",
+      "bytes": 382272,
+      "sha256": "c782b491f9f4149664065b63022700fb48faa63225eaab27952ef29563e91661",
+      "git_blob_sha1": "06498c925d6c3698c738e09014d2481a7b7893d1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-032-flat-tab-revealed-window.png",
+      "bytes": 384380,
+      "sha256": "0720d4bf150436736e556efebd714df4561cdc918178a18ad50ea0640cdd5212",
+      "git_blob_sha1": "f7b504b9a212e2916789c469fd01b160c59617ec"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-039-group-held-at-bottom-window.png",
+      "bytes": 389068,
+      "sha256": "181d8fd6db798e1d0412c863d1e14f6bc0ffa953ff04c3f1e940a99aa93fda85",
+      "git_blob_sha1": "d9e1fdde8a7b1ff15dda1e9916a3742f288c7242"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-070-compact-tab-revealed-window.png",
+      "bytes": 351795,
+      "sha256": "cd8a94e57257c113e0302ec28e994c144716d9c012f268bc179acf4b1c871fa8",
+      "git_blob_sha1": "bdf1bd4c86d6d1b293d3a643e138438f0c2da04a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native/pre-070-right-controls-diagnostic.png",
+      "bytes": 49408,
+      "sha256": "552f570abc19eecbe122fad895f6a7c73088dafd08df5699ce4505dde4d39e71",
+      "git_blob_sha1": "850ed444b5f63b90c30716a1da589737e4a8ae02"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native-final-review.json",
+      "bytes": 378773,
+      "sha256": "850b7d8ce469962aed217a7a204b3690bbac8cb1b5d3aedce80e767c1ac9dc5d",
+      "git_blob_sha1": "66fe4ce16d24077e3ee0e8f72cb0251c65e6ff39"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native-pre-interaction-review.json",
+      "bytes": 246514,
+      "sha256": "c95458f2d88a88d9c34255112167fd9e798004b94581fb73041bd595ecd0d69c",
+      "git_blob_sha1": "df7f2824e3e1e810ca45f8886f1c57fb000a030e"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/mac-native-pre-wheel-review.json",
+      "bytes": 97432,
+      "sha256": "182dce2dfb98acd011f417df67585bebf8ec9573aae72b4853f0ef116dd2523e",
+      "git_blob_sha1": "5ccf0d1ebd47333307d5582e71f96355d1421a08"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/manifest.json",
+      "bytes": 61353,
+      "sha256": "8315ae2a8cadc48aaa0007de87288ccc6b03908fd37181e79de62c899b762a5d",
+      "git_blob_sha1": "8e6aa48a4bc2a8c139aec3116db4a98d5f4ed07a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/new-start-after-status.json",
+      "bytes": 1548,
+      "sha256": "44fab64b45d81ffc0b808a0bf1e79131660023b6474c54f78133320866c57da0",
+      "git_blob_sha1": "b0abcfe727f206f0f4206da0d6c11c800ffbf8ab"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/new-start-before-status.json",
+      "bytes": 877,
+      "sha256": "a831b79e402a15c018f64baa5592013f5b9f6350355a99fec740b82cb3def635",
+      "git_blob_sha1": "7ad7fc3db1b40327f56598da3a652bc9ca2adaa6"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/observer-fix-before-lease.diff",
+      "bytes": 10022,
+      "sha256": "84c9c39f46d73783ab53099d116bfd7898e3c0045bfd0bd2712b3f374add2f6a",
+      "git_blob_sha1": "b4cf0dcee75378be46dda24fe16a9aef77ea7f45"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/permanent-regressions-dev-source.diff",
+      "bytes": 29174,
+      "sha256": "2c5c7e1d872fc398f0141ecb3da3451db5422ad21c98f852abd969af094e9ed0",
+      "git_blob_sha1": "f5a631e39a99163de5eafb3ec22c68c61e6c15d7"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/permanent-regressions-dev-status.json",
+      "bytes": 5039,
+      "sha256": "21d820606b3710de59271e1da7d93ac2fa844b5eb0310e9cb78831ecbff63d1d",
+      "git_blob_sha1": "a279baab31a59bfb7801a11b35092ea9c530e562"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-baseline-base-tests-clippy.log",
+      "bytes": 3397,
+      "sha256": "ac74e8c5994b648cbe3ba7435679368fed46de330429baa05fda9ca0df286e2f",
+      "git_blob_sha1": "780785ec5b4eff4e00d29908b916c0e741ec34f5"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-baseline-scroll.log",
+      "bytes": 17897,
+      "sha256": "d1ef5fb58ef332f667c2e18fc1ad699eb4729076e183611698ca781fdfe71909",
+      "git_blob_sha1": "a64912736609399d5fcec05390c8269df7a95f7a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-baseline-wheel_input_boundaries.log",
+      "bytes": 4751,
+      "sha256": "19a4f8fa3eabd27c72dfd14b5569a4198b76032b934ff173366414152740a9bc",
+      "git_blob_sha1": "166ea630dc10d698157c17a37690927c4aef4aae"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-baseline-wheel_lifecycle.log",
+      "bytes": 7075,
+      "sha256": "9c2f72e7b17d80b75356343419c9613f42d8bc1e7135cc5d8d3558ad0604770a",
+      "git_blob_sha1": "9660a8e3a2c97eb7804c12800a087b6906302501"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-baseline-wheel_sibling_interruption.log",
+      "bytes": 3293,
+      "sha256": "c7995f4e9bec08ee059063e284741c22018e0e191b457c3859f387d2e9b1a133",
+      "git_blob_sha1": "9ff98f7a57964a67826d27a10dc7de0aead88a66"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-handoff-before.log",
+      "bytes": 3077,
+      "sha256": "adbf05251d701c82a653fc3c3063a3f75d46eefd0d002f13b7890a9fa2d59907",
+      "git_blob_sha1": "125f5bed96b0603180da14f1da392629a097f196"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-input-terminal-before.log",
+      "bytes": 2597,
+      "sha256": "5278f39b90d3c0596609a9e37e3fad05de495efe26135663f80910bb11d1cd9b",
+      "git_blob_sha1": "ae86fe0baf20a8da20c45a290b8ba89785b8f251"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-lease-probes.log",
+      "bytes": 13843,
+      "sha256": "b49265c49e4bcddb1afd068936b69fdfbb7b9db0625b6a60c9bec2ad697a4d88",
+      "git_blob_sha1": "b0131b4f3927921af4435387a239fa6c1a12f4a1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-new-start-after.log",
+      "bytes": 2228,
+      "sha256": "3246a41798656a47064c5a53e5a4ff6295c949b52f71c74c151c80e0ca227aa7",
+      "git_blob_sha1": "c13c9b134c12062ae7cfc541370fc4cda4942390"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-new-start-before.log",
+      "bytes": 2752,
+      "sha256": "bf576f019805f5ba161870f1c95e29f8639825813cfe29e859cdc30e0abdbcb4",
+      "git_blob_sha1": "31b0b4d12ba29a9d73e80ca19baf0e00f3541631"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-permanent-dev-wheel_input_boundaries.log",
+      "bytes": 3911,
+      "sha256": "268854025c84062551630d081849b86ef5cf6a8b809a77dce16c659f9fe5a7d9",
+      "git_blob_sha1": "f4366ff64913f9d1a882e4b21efac8faf415f32b"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-permanent-dev-wheel_lifecycle.log",
+      "bytes": 5489,
+      "sha256": "9776db022341a106c78baccc2489f5fd13d985cfc3b9682c18fce31c51e91cde",
+      "git_blob_sha1": "3bd90cfe4e921e2ef2d85530e3229dfbf0491f22"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-permanent-dev-wheel_sibling_interruption.log",
+      "bytes": 3218,
+      "sha256": "23c1252f09b4926a757bc19545489bd807ebaa96ddcd47a1ee8a8360f835b962",
+      "git_blob_sha1": "c68709dfd4ce62009fdee184002ec27ec3d5b244"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-shared-dev-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "8a59e3975bbe18aa7c3c39d1498a8931f55dce7488462c71b910075a9aa9f3b2",
+      "git_blob_sha1": "11fc6f7feadc7b8733745952abbe46a9fcecf954"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-shared-dev-wheel_lifecycle.log",
+      "bytes": 5701,
+      "sha256": "26a163f73d5e75129eae3cdd62ec5def31891c5c6e8e1100cb8df775ff9536b1",
+      "git_blob_sha1": "d5a42c2874693a6033c457c47e7559a72f5c9c88"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-shared-dev-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "c1f84c69507426ccef03ce7b0e38118f10afc6001548b107c1af758407d3f244",
+      "git_blob_sha1": "7bfcee35ff091121d39cb524f341b082fe61434a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-sibling-before.log",
+      "bytes": 4196,
+      "sha256": "8ea4eb134451858e049eb97032381abd4eb5dc34688aea3cb7f47b1845fa24f2",
+      "git_blob_sha1": "1b53bed97c4077efe90556e50b1df0a8792ea385"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-terminal-dev-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "0b36799c263b156777301211346c87b73b99eafde8bce2d20d3a30ffbcf64d3b",
+      "git_blob_sha1": "984d7e7ee978295c8a5617ea3fbdce27c9023b90"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-terminal-dev-wheel_lifecycle.log",
+      "bytes": 5122,
+      "sha256": "2dde00b7d643567b74700f1fcb540cf484bac4c425669836ef2d41ae464e31c2",
+      "git_blob_sha1": "5eb910d32a185edc5f8e2d5175579d848c3d12a4"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/pre-terminal-dev-wheel_sibling_interruption.log",
+      "bytes": 2851,
+      "sha256": "bcea031c34da6b65443a41aa9bed194f0e24bded11bffe8fc868c451f9b184b8",
+      "git_blob_sha1": "c1886ce1bbd8c6cd461aeec617503c0353081606"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/qualify-final-runner-20261208T200806.py",
+      "bytes": 7149,
+      "sha256": "95ffac44448a0116e02754f51246fa3e9db650beb5c665100d5111b5acfaa436",
+      "git_blob_sha1": "32de4af8bf8e25d2059440c529235f8a2c764a29"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/qualify-resume.py",
+      "bytes": 9150,
+      "sha256": "1cc50d6fa1c63bcf3d0224a5767880e55afe4966045e5882e98782c0f245132b",
+      "git_blob_sha1": "59697c86cd43bc98d4b2ebb39c9cc1de3d5aeac9"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/scroll_bounce_merge_probe.rs",
+      "bytes": 12423,
+      "sha256": "fe2b91c56420e29e6304c89f900a0982ed0de480c2f350d61003e1cadc97467b",
+      "git_blob_sha1": "6ec9fa93bee830702da8b7bca5bd4d2a64489a48"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/scroll_bounce_sibling_interruption_probe.rs",
+      "bytes": 8592,
+      "sha256": "b85076b56ca158b85b86057f605657e4f05ef09dc88ee3750485106ae4da14ed",
+      "git_blob_sha1": "e00b9af56409eec99c21e90f3a264b6ac37e4668"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/scroll_new_gesture_probe.rs",
+      "bytes": 13314,
+      "sha256": "e67a926b4ef37431bd21813a2a7f6dfdd5e4f0840a23fe6e489621323d40dd8e",
+      "git_blob_sha1": "ff88bda9b887370355a0ac94c70824ace910101b"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/shared-release-commit.json",
+      "bytes": 977,
+      "sha256": "85e0cac45c30d3df5958f827bcf8a4da0b89ccb4847557cd32e916044f2ea920",
+      "git_blob_sha1": "c8a62fa8bb0857b217cdab571a66d098e3b44cd4"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/shared-release-dev-source.diff",
+      "bytes": 32518,
+      "sha256": "a062c38ca2294f2dae4e9ef0761a2e05fd8c76486fb858280af86d79bad3d284",
+      "git_blob_sha1": "70899521270895f2e15fb74cbcf633d060844e75"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/shared-release-dev-status.json",
+      "bytes": 5035,
+      "sha256": "b2e1cd77fcad4d1e21d222078343ff62399ff4a25316f3bb0b7801db3b99e6d9",
+      "git_blob_sha1": "91dc94e95de2c1725ff9083aca50f9d2d0bd3afa"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/sibling-before-status.json",
+      "bytes": 933,
+      "sha256": "b0a26a65017faf8dea83a0c65a2173df7b04b5e5d613280da49b29de24c5c920",
+      "git_blob_sha1": "5aab11d16273f02a088d05b211248c289c162abd"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/terminal-regressions-dev-source.diff",
+      "bytes": 15274,
+      "sha256": "7f247b765308a5e8ea9ea9303c7d77195d3953fa41e93ebdcae3c96a9ce8ec0b",
+      "git_blob_sha1": "81a19e19f5e866a46b169878c505c2c1eb99131f"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/terminal-regressions-dev-status-snapshot.json",
+      "bytes": 1379,
+      "sha256": "4af728dcf6b2aa289eb82605aa1f02d759ac540ddcd93776707d9e3e67beb85a",
+      "git_blob_sha1": "df80e7e37bf1a11d5dbef3af4ecb210fec7fb6e3"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/terminal-regressions-dev-status.json",
+      "bytes": 5035,
+      "sha256": "1349ddb0032301399accd45e020de80e7d944b43ef66a6b61c606e6681ab5a71",
+      "git_blob_sha1": "dbae4671ac7d52ec5294eeab92df994a2899f654"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/textarea_scroll_bounce_refresh_probe.rs",
+      "bytes": 7625,
+      "sha256": "baacbc0eed48530f5f8346290c2fd5c090b20c63453adf163091be34776c7792",
+      "git_blob_sha1": "e0323440229bd43546c3877716a722e5887c778a"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/wheel_sibling_terminal_precedence_test.rs",
+      "bytes": 3756,
+      "sha256": "a53fd1a386e24841ca23df14b55210e795915b0c634a947547ea141ed12553c9",
+      "git_blob_sha1": "afe5058530c78962c7361e910e5bd4ba4e84e613"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/wheel_terminal_outside_owner_v2.rs",
+      "bytes": 4526,
+      "sha256": "662e8a2c39dc34d35940cc74687a65ffe29ba0151ddbef6f8dc02f809a9f693d",
+      "git_blob_sha1": "34b37595a50ec8cbeea83ead7b31a642edab92ca"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/README.md",
+      "bytes": 3442,
+      "sha256": "05cf257b67bfe375fc84ce475b00c7d479476b2a1f46141ce8b1b8b52985166a",
+      "git_blob_sha1": "f8bf745b622015e26322c2a562a0dcdb9cc868a7"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/automated-checks.json",
+      "bytes": 36819,
+      "sha256": "6fcaa4f40a3a80fa1020215216c39cfd19ef5f3efe038ede17fd1894cdbaaf44",
+      "git_blob_sha1": "a2791358cf708ba88a79c82e298b7950a135710c"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/cleanup.json",
+      "bytes": 4721,
+      "sha256": "0b3a8676d6ef5b62b95a05707c6333d76acefeca55e4d70bbc309143bf3b93a2",
+      "git_blob_sha1": "5bc8edc8a92ca41ca0275c12ff7a38bbfee82729"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/manifest.json",
+      "bytes": 3705,
+      "sha256": "e3eb1712def1858e6b12046c6bb4a839b72fca9fc5b55a583c4c52c26e9f0023",
+      "git_blob_sha1": "2c87d11d65cc4a5e107cdb7bc5025aecb99ee3e2"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/native-case-records.json",
+      "bytes": 256063,
+      "sha256": "822847c47a2b7611d797927f674f11f34d9f198e8963488bb961169e2de4cd53",
+      "git_blob_sha1": "5b6b54d51d6d587e52d176c2053b6254ee1e5281"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/003-pre-flat-drag-held-at-bottom.png",
+      "bytes": 87593,
+      "sha256": "9074a3beb34ef8e667ac0e0bac961376dd5598c80fe91a01574183825fd87eda",
+      "git_blob_sha1": "4456b075ea5f4e9098eb04040621b8c075e043f1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/004-pre-focus-and-cancel-tab-cancel-revealed.png",
+      "bytes": 87868,
+      "sha256": "2e403884b3cae2d849aed08ab29fadc727474b9cd04afb91999e22c08126824c",
+      "git_blob_sha1": "bb89499e21b2b15c28109a69cdb44360e947ee20"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/005-pre-group-drag.png",
+      "bytes": 85281,
+      "sha256": "c103fa5075d0e921c69f2ec8e0ee3abc448d451f3a28e8ff4b825d2a56ec4920",
+      "git_blob_sha1": "3e7f6b32de3daaa7b49868e966f362e3aa03fcb7"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/006-pre-nested-focus-tab-cancelled.png",
+      "bytes": 85675,
+      "sha256": "dde0a870c3063b5495008de9665807480c62f762f222eea53b79080a77c9e68d",
+      "git_blob_sha1": "8b514da9db9ed8d9aae1ecacea1457e84d711187"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/007-pre-compact-dark.png",
+      "bytes": 65976,
+      "sha256": "331d3983a5887f4d6db0b37fab2f310038df6cb94590660905572a439b11963f",
+      "git_blob_sha1": "70e484059b2b8922c0e0db6a8cc552b0e239762b"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/008-pre-compact-drag-close-held.png",
+      "bytes": 67019,
+      "sha256": "2e8a7f7e4004d0a09daeb363155d4e72251119c356b8cf7f0700aa3f3d10d5e4",
+      "git_blob_sha1": "cbba292c9820559208491432a78be1b24d26769f"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/008-pre-compact-drag-close-tab-cancelled.png",
+      "bytes": 66992,
+      "sha256": "5ba2dc8846fd77f2a122a3fd707353e943603139f1a98a481935459459d71911",
+      "git_blob_sha1": "777696195d28efd78bbe6d0bd2e17c23522d5ee8"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/013-fast-group-drag.png",
+      "bytes": 85280,
+      "sha256": "e5763df0478d8206fdcb4719fff752f32a07d668b2bba52593d6361a9e0fca7d",
+      "git_blob_sha1": "c9c4bd875396b6327fcfa98ffeac27e52f1a944b"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/014-fast-nested-focus-tab-cancelled.png",
+      "bytes": 85674,
+      "sha256": "bfa3ea870b8dd9dc246b7ad5c1aac183052b869d6d9d6668bf008b024052bdae",
+      "git_blob_sha1": "790190dd8b68179ac461e14cf4ba47474751a7d1"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/014-fast-nested-focus.png",
+      "bytes": 86073,
+      "sha256": "8c63a296a8ee320a190a5d332696e797bac821a1e12a2d9555c9e64f0ec0743e",
+      "git_blob_sha1": "46e891880453a51774e30b2e9a6df2ae58ca3fd2"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/016-fast-compact-drag-close-held.png",
+      "bytes": 66988,
+      "sha256": "0e0c4ee855607384be75df667fa31d08e17528983bb1fc55eea03f1e50ea4e31",
+      "git_blob_sha1": "acbcda013c4d2e17ea7c4aa0e24ed4bdbfdb88e9"
+    },
+    {
+      "path": "docs/qa/base-wheel/20261208/windows-native/screenshots/016-fast-compact-drag-close-tab-cancelled.png",
+      "bytes": 66959,
+      "sha256": "8302224443e20309280aec811566157edf122b8594eb8329c16e785b973f5afd",
+      "git_blob_sha1": "4f971a6f0432d1816e4387f17b1ab1c4f68cc591"
+    }
+  ],
+  "self_exclusion": "This review file is intentionally excluded from the evidence manifest and its own reviewed-input inventory. Adding this file changes no reviewed input bytes."
+}

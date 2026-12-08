@@ -1,0 +1,69 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+   Compiling gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/base)
+    Finished `test` profile [unoptimized] target(s) in 1m 45s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-base/dc2c1194a8ef73b6/out/gpui_base-dc2c1194a8ef73b6)
+
+running 2 tests
+test scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_releases_the_inner_edge_without_more_input ... terminal=Ended
+
+thread 'scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_releases_the_inner_edge_without_more_input' (3812171) panicked at crates/base/src/scroll_bounce.rs:2619:17:
+assertion `left == right` failed: a terminal over page body must release the old visible edge
+  left: 99.5px
+ right: 100px
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary ... terminal=Ended
+
+thread 'scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary' (3812172) panicked at crates/base/src/scroll_bounce.rs:2629:17:
+assertion `left == right` failed: a released inner drag must yield a fresh outward wheel to its parent
+  left: 0px
+ right: -10px
+FAILED
+
+failures:
+
+failures:
+    scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_releases_the_inner_edge_without_more_input
+    scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 2024 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p gpui-base --lib`

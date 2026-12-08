@@ -1,0 +1,38 @@
+{
+  "kind": "development working tree; not final qualification",
+  "head": "ae432fd77c47a1fe9013531390aa34379b997b50",
+  "source_diff_sha256": "7f247b765308a5e8ea9ea9303c7d77195d3953fa41e93ebdcae3c96a9ce8ec0b",
+  "source_sha256": {
+    "crates/base/src/scroll_bounce.rs": "50809cc17592edda784c316bee66b257c162fc496d6fd7f365c61f7d99cd4587",
+    "crates/base/src/overscroll.rs": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+    "crates/base/src/input/base/element.rs": "6d6d5a8c12288ff7cee574a4e34e93ebdd8a040e9d3de3cf15ec843c23173abc",
+    "crates/base/src/input/base/state.rs": "a4380c848ecab8dedb63384ad9532a1922068929631b5d8e77a60d53e0915fa4",
+    "crates/base/src/virtual_list.rs": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11"
+  },
+  "runner_pid": 44479,
+  "started": "2026-12-08T19:48:55.462278+00:00",
+  "steps": [
+    {
+      "backend": "pre",
+      "filter": "wheel_lifecycle",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_lifecycle",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started": "2026-12-08T19:48:55.462972+00:00",
+      "pid": 44483
+    }
+  ]
+}

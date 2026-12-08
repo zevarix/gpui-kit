@@ -1,0 +1,83 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+   Compiling gpui-kit v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-scroll-lifecycle-20261208/crates/kit)
+warning: unused import: `Pixels`
+ --> crates/kit/tests/scroll_bounce_sibling_interruption_probe.rs:8:73
+  |
+8 |     AnyWindowHandle, AppContext as _, Bounds, Context, InputEvent as _, Pixels,
+  |                                                                         ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gpui-kit` (test "scroll_bounce_sibling_interruption_probe") generated 1 warning (run `cargo fix --test "scroll_bounce_sibling_interruption_probe" -p gpui-kit` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 10.48s
+     Running tests/scroll_bounce_sibling_interruption_probe.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-kit/5bf4ec6571e8baef/out/scroll_bounce_sibling_interruption_probe-5bf4ec6571e8baef)
+
+running 2 tests
+test earlier_sibling_releases_later_visible_stretch ... later gesture acquired: offsets outer=0px earlier=0px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+earlier gesture ended: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+after 1920 ms of refreshed frames: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+
+thread 'earlier_sibling_releases_later_visible_stretch' (3723061) panicked at crates/kit/tests/scroll_bounce_sibling_interruption_probe.rs:202:5:
+assertion `left == right` failed: a sibling's fresh start must release the old visible stretch
+  left: 99.5px
+ right: 100px
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test earlier_sibling_retires_later_drag_at_exact_boundary ... later gesture acquired: offsets outer=0px earlier=0px later=-300px; viewport_y outer=0px earlier=0px later=100px
+earlier gesture ended: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=100px
+after 1920 ms of refreshed frames: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=100px
+later phaseless packet: offsets outer=0px earlier=-20px later=-300px; viewport_y outer=0px earlier=0px later=99.5px
+
+thread 'earlier_sibling_retires_later_drag_at_exact_boundary' (3723073) panicked at crates/kit/tests/scroll_bounce_sibling_interruption_probe.rs:213:5:
+assertion `left == right` failed: the parent has room and takes the wheel
+  left: 0px
+ right: -10px
+FAILED
+
+failures:
+
+failures:
+    earlier_sibling_releases_later_visible_stretch
+    earlier_sibling_retires_later_drag_at_exact_boundary
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+error: test failed, to rerun pass `-p gpui-kit --test scroll_bounce_sibling_interruption_probe`

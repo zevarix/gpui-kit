@@ -1,0 +1,129 @@
+{
+  "schema": "gpui-kit-windows-base-scroll-cleanup-review:v1",
+  "source_commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+  "source_tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+  "historical_native_cleanup": {
+    "checkedUtc": "2026-12-08T20:46:04.2587859Z",
+    "sourceHead": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "sourceTree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "preProcessId": 6664,
+    "preExitCode": 0,
+    "fastProcessId": 17460,
+    "fastExitCode": 0,
+    "ownedProcessesRemaining": 0,
+    "taskAbsent": true,
+    "taskActionVerified": true,
+    "previousNativeTasksAbsent": true,
+    "allStoryProcesses": [],
+    "os": {
+      "caption": "Microsoft Windows 11 Pro",
+      "version": "10.0.26300",
+      "build": "26300",
+      "architecture": "64-bit"
+    },
+    "ownedNativeTaskRemoved": true
+  },
+  "historical_runtime_readback": {
+    "checkedUtc": "2026-12-08T20:52:06.2596871Z",
+    "sourceHead": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "sourceTree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "ownedNativeTaskAbsent": true,
+    "ownedReadinessTaskAbsent": true,
+    "allStoryProcessesAbsent": true,
+    "retainedArchiveSha256": "DE5E065C204E5215E815E983994EBB737E2E515F005B16E87871E29A4AA0A589",
+    "priorMergeFixtureRetained": true,
+    "prior10760FixtureRetained": true,
+    "priorNativeHarnessSha256": "0CD7053BB7D6C4ED40983E1EF7C3B91321160D0DF2E68104D85FD14A8538F464",
+    "nativeInputPerformed": false
+  },
+  "historical_source_and_fetcher_preservation": {
+    "checkedUtc": "2026-12-08T20:50:10.9869650Z",
+    "sourceHead": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "sourceTree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "candidateClean": true,
+    "originalSourceHead": "3e853367b0769b2ad06a81ed3a504b845f69d8bb",
+    "originalSourceClean": true,
+    "installedFetcherProcessId": 281324,
+    "installedFetcherCreationUnchanged": true,
+    "installedFetcherExecutableUnchanged": true,
+    "ownedStoryProcesses": [],
+    "rustcVerbose": [
+      "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "binary: rustc",
+      "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+      "commit-date: 2026-11-09",
+      "host: x86_64-pc-windows-msvc",
+      "release: 1.100.0",
+      "LLVM version: 23.1.5"
+    ],
+    "sourceDelta": [
+      "crates/base/src/input/base/element.rs",
+      "crates/base/src/input/base/state.rs",
+      "crates/base/src/overscroll.rs",
+      "crates/base/src/scroll_bounce.rs",
+      "crates/base/src/virtual_list.rs"
+    ]
+  },
+  "fresh_carter_readback": {
+    "checkedUtc": "2026-12-08T21:12:35.4886305Z",
+    "ownedProcessCount": 0,
+    "ownedTaskCount": 0
+  },
+  "fresh_installed_fetcher": {
+    "processId": 281324,
+    "name": "retro-fetcher-desktop.exe",
+    "creation_time_ms": 1796721294101,
+    "installed_preview_present": true,
+    "executable_identity": "RetroFetcherPreview/b6844947e561-release-preview/retro-fetcher-desktop.exe",
+    "scope": "Fresh process/executable readback plus earlier exact creation/executable equality receipt; no Fetcher UI input or state writes."
+  },
+  "tunnel_sessions": {
+    "readback_before_utc": "2026-12-08 21:17:06 UTC",
+    "readback_after_utc": "2026-12-08 21:17:07 UTC",
+    "carter_total": 0,
+    "eng_control_total": 0,
+    "peder_total": 1,
+    "owned_qualification_or_transfer_sessions": 0,
+    "unrelated_peder_session": "rf206-baseline-qualified",
+    "unrelated_session_preserved": true
+  },
+  "source_receipt_and_binary_rehashes": [
+    {
+      "path": "evidence\\999-native-cleanup.json",
+      "bytes": 757,
+      "sha256": "F4172F6FA3ABBDE24A0D455866681E083CBA5DA0D51D4DC51A98F3CA2277B0B3"
+    },
+    {
+      "path": "evidence\\998-final-runtime-readback.json",
+      "bytes": 619,
+      "sha256": "AB2CE8767F713F3E04898EF7AE0053116105913EEF7525CBFDDB9B440443D23C"
+    },
+    {
+      "path": "evidence\\008-pre-app-record.json",
+      "bytes": 359,
+      "sha256": "4448F39CBBD1B6A0044B46D4491F2728246E81518E8195944E3521EE9D824F6D"
+    },
+    {
+      "path": "evidence\\016-fast-app-record.json",
+      "bytes": 362,
+      "sha256": "24B62BB42AF47E828FC3E517AEA6C5D400704F09BC6473C74870F714D2C7A628"
+    },
+    {
+      "path": "candidates\\4c0c3269\\gpui-pre\\gpui-component-story.exe",
+      "bytes": 130361344,
+      "sha256": "D552E1CA40EEA60F8CE36CB52C9531F7004CD2B80A0AD692415DC65311271769"
+    },
+    {
+      "path": "candidates\\4c0c3269\\gpui-fast\\gpui-component-story.exe",
+      "bytes": 140080128,
+      "sha256": "072E315F819D86D25FC85242FC184713AE6256751FA6A79319A817DA65CFBEDF"
+    }
+  ],
+  "independent_reconciliation": {
+    "read_only": true,
+    "desktop_input": false,
+    "source_writes": false,
+    "process_termination": false
+  }
+}
+

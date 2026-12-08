@@ -1,0 +1,16 @@
+{
+  "head": "ded9eb2fc688d83f91d5645045ff62cbb3bcb5ff",
+  "tree": "07daee45cb2ce254c5bc6bc8165889b4b5639b69",
+  "parent": "4a82e129f4a10a3526c3b4ed0f87e4bf8dccefc3",
+  "qualification_candidate": "ae432fd77c47a1fe9013531390aa34379b997b50",
+  "base_file_bytes_identical": true,
+  "files": {
+    "crates/base/src/scroll_bounce.rs": "447c4867827e292f40559b8e4eb0d433b7d2ba66ae5ed376f0f2c0fb3717597e",
+    "crates/base/src/overscroll.rs": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+    "crates/base/src/input/base/element.rs": "96503aec2a6224e7b6a06de3cf61615db594d6db67a2c35fba9da80dad25fe75",
+    "crates/base/src/input/base/state.rs": "ea4facbffb668b2ea156684bbc2383d7d814c15df68e033ac39ecd8fea681a73",
+    "crates/base/src/virtual_list.rs": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11"
+  },
+  "status": "",
+  "diffstat": " crates/base/src/input/base/element.rs |  466 ++++++++++++-\n crates/base/src/input/base/state.rs   |  108 ++-\n crates/base/src/overscroll.rs         |   21 +\n crates/base/src/scroll_bounce.rs      | 1226 +++++++++++++++++++++++++++++++--\n crates/base/src/virtual_list.rs       |    5 +-\n 5 files changed, 1737 insertions(+), 89 deletions(-)\n"
+}

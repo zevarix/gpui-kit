@@ -1,0 +1,3568 @@
+{
+  "kind": "sanitized-owned-story-native-wheel-review-v1",
+  "reviewed_at_utc": "2026-12-08 20:57:45 UTC",
+  "scope": "Read-only review of completed Pre step receipts001–020 and three owned-window crops. No native input, Cargo, source changes, or claims about later native steps.",
+  "disposition": "Pre wheel sub-scope matches the assertions below; remaining Pre drag/focus/compact, Fast native, final close, and overall acceptance are pending at this snapshot.",
+  "source": {
+    "combined_commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "combined_tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "focused_commit": "c35e463cc60ac8dd760e5a145c37bd23950191d9",
+    "focused_relation": "Five Base source files match; this native Story run belongs to the combined commit."
+  },
+  "launch_identity": {
+    "receipt_sha256": "f6d0e5be7c1100f77d67608dcfa241c7c2c6655c3730f29d718dd8505175ecea",
+    "receipt_bytes": 461,
+    "keys": [
+      "pid",
+      "executable",
+      "process_started",
+      "binary_sha256",
+      "source",
+      "backend",
+      "launcher_pid",
+      "launched"
+    ],
+    "selected": {
+      "pid": 55502,
+      "process_started": "Tue Dec  8 13:46:31 2026",
+      "binary_sha256": "49016be93c328c0be60935ca69ccee598ee2eb18a911ec69e34796c42ffc30e3",
+      "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "backend": "pre",
+      "launched": "2026-12-08T20:46:31.606731+00:00"
+    }
+  },
+  "build_receipt": {
+    "receipt_sha256": "fffafc3e64cf1ee6082fff21f7c228b84059b98d1dd2cbb8a6d23130ae0acbb7",
+    "receipt_bytes": 2496,
+    "keys": [
+      "backend",
+      "source",
+      "tree",
+      "binary",
+      "sha256",
+      "size",
+      "themes",
+      "signing"
+    ],
+    "selected": {
+      "sha256": "49016be93c328c0be60935ca69ccee598ee2eb18a911ec69e34796c42ffc30e3",
+      "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+      "backend": "pre"
+    }
+  },
+  "binary_rehash": {
+    "relative_path": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+    "bytes": 230876640,
+    "sha256": "49016be93c328c0be60935ca69ccee598ee2eb18a911ec69e34796c42ffc30e3"
+  },
+  "native_packet_provenance": {
+    "helper_source_sha256": "42039018a62e37e3f56e160a93a741f24c3810ac79219c91e37becbff1f9f3fd",
+    "launcher_source_sha256": "32f37062473f9e24bb48079104169cf3da3149605c4bcf87e71c4702cf6630f2",
+    "launcher_hash_guard": "Launcher rehashes the executable and requires equality with its artifact receipt before starting the isolated Sortable Story.",
+    "sequence_method": "After an exact foreground guard, create pixel-unit CGEvent; set physical and momentum phases; construct NSEvent(cgEvent:) and record phase, precise flag and delta; post the original CGEvent at cghidEventTap.",
+    "readback_boundary": "NSEvent fields are recorded from the constructed CGEvent before posting. This is packet construction/readback evidence, not an event tap inside GPUI.",
+    "sequenced_actions": 7,
+    "sequenced_packet_count": 11,
+    "packet_assertions": {
+      "all_precise": true,
+      "all_deltas_preserved": true,
+      "all_momentum_zero": true,
+      "all_requested_interpacket_delay_ms_zero": true
+    },
+    "phase_mapping": [
+      {
+        "cg_phase": 1,
+        "ns_phase": 1,
+        "meaning": "Began / Started"
+      },
+      {
+        "cg_phase": 2,
+        "ns_phase": 4,
+        "meaning": "Changed / Moved"
+      },
+      {
+        "cg_phase": 4,
+        "ns_phase": 8,
+        "meaning": "Ended"
+      }
+    ],
+    "phase_less_method": "The separate scroll action creates a pixel-unit CGEvent with no explicit phase and posts it at cghidEventTap; it does not record the NSEvent roundtrip fields.",
+    "limits": [
+      "OS-posted native events are not physical trackpad input.",
+      "Zero requested delay does not prove that no paint occurred between native packets.",
+      "No audible VoiceOver or other spoken accessibility output was verified."
+    ]
+  },
+  "geometry_oracle": {
+    "coordinate_system": "Accessibility element top-left screen coordinates in points.",
+    "outer_marker": "Apply moves",
+    "inner_marker": "Reorder Desktop alerts",
+    "relative_y_at_rest": 36,
+    "interpretation": "Equal movement of both markers preserves their36-point separation and identifies outer presentation movement. Inner movement changes that separation while the outer marker stays fixed."
+  },
+  "geometry_assertions": [
+    {
+      "receipt": "evidence/pre/005-flat-wheel-down.json",
+      "apply_y": 300,
+      "flat_y": 216,
+      "expected": [
+        300,
+        216
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/006-flat-wheel-reverse.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/007-zero-start-outer-acquired.json",
+      "apply_y": 304.5,
+      "flat_y": 340.5,
+      "expected": [
+        304.5,
+        340.5
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/008-outer-acquired-held-step.json",
+      "apply_y": 304.5,
+      "flat_y": 340.5,
+      "expected": [
+        304.5,
+        340.5
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/009-outer-release-over-inner.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/010-outer-settled.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/011-outer-acquire-again.json",
+      "apply_y": 304.5,
+      "flat_y": 340.5,
+      "expected": [
+        304.5,
+        340.5
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/012-point-unclaimed-header.json",
+      "apply_y": 304.5,
+      "flat_y": 340.5,
+      "expected": [
+        304.5,
+        340.5
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/013-release-outside-owner.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/014-unclaimed-release-settled.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/016-old-outer-gesture.json",
+      "apply_y": 304.5,
+      "flat_y": 340.5,
+      "expected": [
+        304.5,
+        340.5
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/017-fresh-child-retires-outer.json",
+      "apply_y": 300,
+      "flat_y": 276,
+      "expected": [
+        300,
+        276
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/018-terminal-movement-once.json",
+      "apply_y": 300,
+      "flat_y": 256,
+      "expected": [
+        300,
+        256
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/019-reverse-to-top.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    },
+    {
+      "receipt": "evidence/pre/020-native-wheel-settled-step.json",
+      "apply_y": 300,
+      "flat_y": 336,
+      "expected": [
+        300,
+        336
+      ],
+      "matches": true
+    }
+  ],
+  "identities_match": {
+    "all_step_before_after_pids": 55502,
+    "all_step_before_after_relative_executables": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+    "all_step_before_after_frontmost": 55502
+  },
+  "steps": [
+    {
+      "receipt": "evidence/pre/001-initial.json",
+      "receipt_bytes": 3472,
+      "receipt_sha256": "efd96d7942968e044b50dd439e20fd4e83cbb4115d087daba550c4db15a76e66",
+      "backend": "pre",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T20:46:55.707845+00:00",
+      "ended": "2026-12-08T20:46:55.708361+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:46:55Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": []
+      },
+      "after": {
+        "utc": "2026-12-08T20:46:55Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": []
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/002-wide.json",
+      "receipt_bytes": 74832,
+      "receipt_sha256": "8fa6709d942cdcf8ff3ed51db1c500f5020d344513b5301217d51c0b3a3fa858",
+      "backend": "pre",
+      "action": "bounds",
+      "args": [
+        "10",
+        "80",
+        "1280",
+        "850"
+      ],
+      "started": "2026-12-08T20:47:11.055449+00:00",
+      "ended": "2026-12-08T20:47:11.612365+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:47:10Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 702.5,
+            "y": 290,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 414,
+            "y": 326,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 414,
+            "y": 358,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 414,
+            "y": 678,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 414,
+            "y": 688.5,
+            "width": 1107,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 875,
+            "y": 953,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 414,
+            "y": 1441.5,
+            "width": 1107,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:47:11Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/003-wide-initial-step.json",
+      "receipt_bytes": 75858,
+      "receipt_sha256": "ef64a68e12e399e0ba8029ffe20be00e5d79ec724db8999895182348de5f381f",
+      "backend": "pre",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T20:47:11.888998+00:00",
+      "ended": "2026-12-08T20:47:19.554937+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:47:11Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:47:19Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/004-point-flat.json",
+      "receipt_bytes": 75304,
+      "receipt_sha256": "b17b847132e92999a8fb560fa8fcaa9790a821a13cd7e496037cde53b5431f6f",
+      "backend": "pre",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T20:48:11.391660+00:00",
+      "ended": "2026-12-08T20:48:12.009873+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:48:11Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:48:11Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/005-flat-wheel-down.json",
+      "receipt_bytes": 74802,
+      "receipt_sha256": "d6284992e03c10e641159dbdc6f267a9361972fa20123c50775c3087128c794a",
+      "backend": "pre",
+      "action": "scroll",
+      "args": [
+        "-120"
+      ],
+      "started": "2026-12-08T20:48:12.286436+00:00",
+      "ended": "2026-12-08T20:48:12.859044+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:48:12Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:48:12Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 216,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 248,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 568,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/006-flat-wheel-reverse.json",
+      "receipt_bytes": 74804,
+      "receipt_sha256": "0d3145cf51d46090c89caea223f131c317d8e036850dc72336268fa5c590e8db",
+      "backend": "pre",
+      "action": "scroll",
+      "args": [
+        "120"
+      ],
+      "started": "2026-12-08T20:48:36.698422+00:00",
+      "ended": "2026-12-08T20:48:37.273530+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:48:36Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 216,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 248,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 568,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:48:37Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/007-zero-start-outer-acquired.json",
+      "receipt_bytes": 75737,
+      "receipt_sha256": "6955daf6c3715b87bcdbbdb5847225e8f9316f7f2841b11dd9ebe1aa62b851fb",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":60,\"phase\":2,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:48:37.545211+00:00",
+      "ended": "2026-12-08T20:48:38.105137+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:48:37Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:48:37Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 1,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 1,
+          "nsPrecise": true
+        },
+        {
+          "cgMomentum": 0,
+          "cgPhase": 2,
+          "delayMs": 0,
+          "delta": 60,
+          "nsDeltaY": 60,
+          "nsMomentumPhase": 0,
+          "nsPhase": 4,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/008-outer-acquired-held-step.json",
+      "receipt_bytes": 76276,
+      "receipt_sha256": "dbbc881c9811b2503637b2c5fa6a02d630f25edfadb9202f98c9555d23dae521",
+      "backend": "pre",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T20:48:38.405070+00:00",
+      "ended": "2026-12-08T20:48:46.205592+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:48:38Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:48:46Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/009-outer-release-over-inner.json",
+      "receipt_bytes": 75470,
+      "receipt_sha256": "cafa7a8431e265ee16d1b39640451c4c0909c562e9155889dc5e41477067bf44",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:15.920061+00:00",
+      "ended": "2026-12-08T20:49:16.495707+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:15Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:16Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 4,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 8,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/010-outer-settled.json",
+      "receipt_bytes": 74484,
+      "receipt_sha256": "4dc2dd9dc0198b51cba4002e288892d1541316d44501c4d7076be4f86698c10f",
+      "backend": "pre",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T20:49:16.768292+00:00",
+      "ended": "2026-12-08T20:49:16.768556+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:16Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:16Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/011-outer-acquire-again.json",
+      "receipt_bytes": 75731,
+      "receipt_sha256": "0d499f83a1a8166c5cac8b4b01332562f73aa3c1ac2e02586cf1f1c349bca40f",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":60,\"phase\":2,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:17.038879+00:00",
+      "ended": "2026-12-08T20:49:17.596350+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:16Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:17Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 1,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 1,
+          "nsPrecise": true
+        },
+        {
+          "cgMomentum": 0,
+          "cgPhase": 2,
+          "delayMs": 0,
+          "delta": 60,
+          "nsDeltaY": 60,
+          "nsMomentumPhase": 0,
+          "nsPhase": 4,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/012-point-unclaimed-header.json",
+      "receipt_bytes": 75698,
+      "receipt_sha256": "b90c03e9ba17bf3ef39d0d91c283f04a4ad93faa74843adc03b1ca8967eaa5ae",
+      "backend": "pre",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "180"
+      ],
+      "started": "2026-12-08T20:49:17.868386+00:00",
+      "ended": "2026-12-08T20:49:18.458266+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:17Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:18Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 180
+      }
+    },
+    {
+      "receipt": "evidence/pre/013-release-outside-owner.json",
+      "receipt_bytes": 75467,
+      "receipt_sha256": "8e01745a3d54cd1324800a3d5c1d6f26390e43855475d80b11a3e5650aa9f346",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:18.730631+00:00",
+      "ended": "2026-12-08T20:49:19.303841+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:18Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:19Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 4,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 8,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 180
+      }
+    },
+    {
+      "receipt": "evidence/pre/014-unclaimed-release-settled.json",
+      "receipt_bytes": 74496,
+      "receipt_sha256": "dc530b0f3e76c66fc8a9ccd83a6f5ebd367a2f45aad4cadaba9891fe23af15bd",
+      "backend": "pre",
+      "action": "inspect",
+      "args": [],
+      "started": "2026-12-08T20:49:19.572529+00:00",
+      "ended": "2026-12-08T20:49:19.572773+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:19Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:19Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/015-point-flat.json",
+      "receipt_bytes": 75310,
+      "receipt_sha256": "01b808621512645901ba3656c56685808420ee06d5c38dd3be4e5d1fcfa4c500",
+      "backend": "pre",
+      "action": "pointer",
+      "args": [
+        "move",
+        "700",
+        "440"
+      ],
+      "started": "2026-12-08T20:49:48.531689+00:00",
+      "ended": "2026-12-08T20:49:49.129400+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:48Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:49Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/016-old-outer-gesture.json",
+      "receipt_bytes": 75729,
+      "receipt_sha256": "6be92d81ea918d773a686a79b8fd9cb907efa7278cb9c764a417c842df276c62",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":60,\"phase\":2,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:49.401260+00:00",
+      "ended": "2026-12-08T20:49:49.951754+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:49Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:49Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 1,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 1,
+          "nsPrecise": true
+        },
+        {
+          "cgMomentum": 0,
+          "cgPhase": 2,
+          "delayMs": 0,
+          "delta": 60,
+          "nsDeltaY": 60,
+          "nsMomentumPhase": 0,
+          "nsPhase": 4,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/017-fresh-child-retires-outer.json",
+      "receipt_bytes": 75740,
+      "receipt_sha256": "b7f8cc83510ce8396d5c69fd15d0b1b1934c3ea6beaee4c712394b5945db3157",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":0,\"phase\":1,\"momentum\":0,\"delay_ms\":0},{\"delta\":-60,\"phase\":2,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:50.220773+00:00",
+      "ended": "2026-12-08T20:49:50.813151+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:50Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 304.5,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 340.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 372.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 692.5,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 703,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 967.5,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1456,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:50Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 276,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 308,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 628,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 1,
+          "delayMs": 0,
+          "delta": 0,
+          "nsDeltaY": 0,
+          "nsMomentumPhase": 0,
+          "nsPhase": 1,
+          "nsPrecise": true
+        },
+        {
+          "cgMomentum": 0,
+          "cgPhase": 2,
+          "delayMs": 0,
+          "delta": -60,
+          "nsDeltaY": -60,
+          "nsMomentumPhase": 0,
+          "nsPhase": 4,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/018-terminal-movement-once.json",
+      "receipt_bytes": 75286,
+      "receipt_sha256": "d2d5bb04e8d754ebf80d77b95d9a0846b6713c400cc812ded3907e0f6d131d62",
+      "backend": "pre",
+      "action": "scroll-sequence",
+      "args": [
+        "[{\"delta\":-20,\"phase\":4,\"momentum\":0,\"delay_ms\":0}]"
+      ],
+      "started": "2026-12-08T20:49:51.081378+00:00",
+      "ended": "2026-12-08T20:49:51.632021+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:50Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 276,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 308,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 628,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:51Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 256,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 288,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 608,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": [
+        {
+          "cgMomentum": 0,
+          "cgPhase": 4,
+          "delayMs": 0,
+          "delta": -20,
+          "nsDeltaY": -20,
+          "nsMomentumPhase": 0,
+          "nsPhase": 8,
+          "nsPrecise": true
+        }
+      ],
+      "pointer_after": {
+        "hidLeftPressed": false,
+        "nativePressedMouseButtons": 0,
+        "sessionLeftPressed": false,
+        "x": 700,
+        "y": 440
+      }
+    },
+    {
+      "receipt": "evidence/pre/019-reverse-to-top.json",
+      "receipt_bytes": 74799,
+      "receipt_sha256": "1b4528f7c1a8cdd49764f6ee35c3e0a183cdec5899a9f93483a04f85984e6d3f",
+      "backend": "pre",
+      "action": "scroll",
+      "args": [
+        "80"
+      ],
+      "started": "2026-12-08T20:49:51.899734+00:00",
+      "ended": "2026-12-08T20:49:52.460491+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:51Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 256,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 288,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 608,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:49:52Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    },
+    {
+      "receipt": "evidence/pre/020-native-wheel-settled-step.json",
+      "receipt_bytes": 75906,
+      "receipt_sha256": "46eee71ccb1ec4ae3162438b8ab5d60cfc25544ca1e644463dd26c0453c37256",
+      "backend": "pre",
+      "action": "capture",
+      "args": [],
+      "started": "2026-12-08T20:49:52.731219+00:00",
+      "ended": "2026-12-08T20:50:00.290401+00:00",
+      "complete": true,
+      "before": {
+        "utc": "2026-12-08T20:49:52Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "after": {
+        "utc": "2026-12-08T20:50:00Z",
+        "app": "pre/GPUIComponentStory.app/Contents/MacOS/gpui-component-story",
+        "pid": 55502,
+        "process_started": "Tue Dec  8 13:46:31 2026",
+        "frontmost": 55502,
+        "elements": [
+          {
+            "role": "AXCheckBox",
+            "title": "Apply moves",
+            "x": 512.5,
+            "y": 300,
+            "width": 127,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Desktop alerts",
+            "x": 298,
+            "y": 336,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Email digest",
+            "x": 298,
+            "y": 368,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXButton",
+            "title": "Reorder Weekly summary",
+            "x": 298,
+            "y": 688,
+            "width": 32,
+            "height": 32,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No move requested",
+            "x": 298,
+            "y": 698.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          },
+          {
+            "role": "AXCheckBox",
+            "title": "Apply grouped moves",
+            "x": 685,
+            "y": 963,
+            "width": 185,
+            "height": 20,
+            "focused": false
+          },
+          {
+            "role": "AXGroup",
+            "title": "No grouped move requested",
+            "x": 298,
+            "y": 1451.5,
+            "width": 959,
+            "height": 22.5,
+            "focused": false
+          }
+        ]
+      },
+      "posted_packets": null,
+      "pointer_after": null
+    }
+  ],
+  "owned_window_crops": [
+    {
+      "metadata_receipt": "evidence/pre/003-wide-initial-window.json",
+      "metadata_sha256": "7dba04e42b06e2c87057d47d0888c69447c7b7a300cfb2ab1b78800fb85bcfa4",
+      "metadata_bytes": 701,
+      "geometry_points": {
+        "x": 10,
+        "y": 80,
+        "width": 1280,
+        "height": 850
+      },
+      "scale": 2,
+      "crop": "evidence/pre/003-wide-initial-window.png",
+      "crop_bytes": 374325,
+      "crop_sha256": "e6a4f17b785db0f96f24216c9343fec03752a7d0e1daccc2603cf6aa7df26aee",
+      "recorded_crop_sha256": "e6a4f17b785db0f96f24216c9343fec03752a7d0e1daccc2603cf6aa7df26aee",
+      "preview": "evidence/pre/003-wide-initial-window-inspect.jpg",
+      "preview_bytes": 128377,
+      "preview_sha256": "ac109fb2ed81790c26b2a0a9b20f91ce1bd40e28a0da439d9aa14b62b971a1de",
+      "archived_crop": "mac-native/pre-003-wide-initial-window.png",
+      "metadata_crop_hash_matches_recomputed": true
+    },
+    {
+      "metadata_receipt": "evidence/pre/008-outer-acquired-held-window.json",
+      "metadata_sha256": "48bce01c7625114b46ecd367ba4badbc7e0057947bca6340c3d53d524702e3f2",
+      "metadata_bytes": 722,
+      "geometry_points": {
+        "x": 10,
+        "y": 80,
+        "width": 1280,
+        "height": 850
+      },
+      "scale": 2,
+      "crop": "evidence/pre/008-outer-acquired-held-window.png",
+      "crop_bytes": 374530,
+      "crop_sha256": "6b407e7e31324c159e0d5108a5ea5448c2eb2765149e76361af4b88f114ee3de",
+      "recorded_crop_sha256": "6b407e7e31324c159e0d5108a5ea5448c2eb2765149e76361af4b88f114ee3de",
+      "preview": "evidence/pre/008-outer-acquired-held-window-inspect.jpg",
+      "preview_bytes": 129268,
+      "preview_sha256": "fd874b538931df02ecefbbb71aa62ef1b9744f2aa2541f21f0399c27af6d74c2",
+      "archived_crop": "mac-native/pre-008-outer-acquired-held-window.png",
+      "metadata_crop_hash_matches_recomputed": true
+    },
+    {
+      "metadata_receipt": "evidence/pre/020-native-wheel-settled-window.json",
+      "metadata_sha256": "9178d7cc167b652b3399f812f0d0d837c38e622d25302d9beb7cb2424f482a6e",
+      "metadata_bytes": 725,
+      "geometry_points": {
+        "x": 10,
+        "y": 80,
+        "width": 1280,
+        "height": 850
+      },
+      "scale": 2,
+      "crop": "evidence/pre/020-native-wheel-settled-window.png",
+      "crop_bytes": 374523,
+      "crop_sha256": "92812f10c9de765780a8d4736adff7319e7008cd68e3b142c4d15380d010dc65",
+      "recorded_crop_sha256": "92812f10c9de765780a8d4736adff7319e7008cd68e3b142c4d15380d010dc65",
+      "preview": "evidence/pre/020-native-wheel-settled-window-inspect.jpg",
+      "preview_bytes": 128519,
+      "preview_sha256": "4fd49d00128725630e60fd57bbccabb1c5ee3981af7908f9f7fa12ded7f85696",
+      "archived_crop": "mac-native/pre-020-native-wheel-settled-window.png",
+      "metadata_crop_hash_matches_recomputed": true
+    }
+  ],
+  "pixel_review": {
+    "by": "fetcher_current",
+    "images": [
+      "mac-native/pre-003-wide-initial-window.png",
+      "mac-native/pre-008-outer-acquired-held-window.png",
+      "mac-native/pre-020-native-wheel-settled-window.png"
+    ],
+    "observation": "Owned Story window only; the normal, held outer stretch, and settled frames are consistent with the receipt geometry. The held frame shifts the page body down while the fixed gallery header stays in place. The settled frame restores the original page position and order, with no drag preview or reorder status.",
+    "parent_review": "Parent separately reported personal inspection of these same three owned-window crops."
+  },
+  "exclusions": [
+    "Full-desktop images",
+    "Raw private preservation receipts",
+    "Other application windows or processes"
+  ]
+}

@@ -1,0 +1,94 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+    Finished `test` profile [unoptimized] target(s) in 1.80s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-base/dc2c1194a8ef73b6/out/gpui_base-dc2c1194a8ef73b6)
+
+running 6 tests
+test input::element::tests::wheel_input_boundaries::a_horizontal_delta_moves_text_once_during_an_acquired_vertical_gesture ... case: ended on text
+case: ended on padding
+case: cancelled on text
+case: cancelled on padding
+case: vertical edge absorbs a diagonal move
+
+thread 'input::element::tests::wheel_input_boundaries::a_horizontal_delta_moves_text_once_during_an_acquired_vertical_gesture' (3760263) panicked at crates/base/src/input/base/element.rs:10907:17:
+assertion `left == right` failed
+  left: Point { x: 0px, y: -938px }
+ right: Point { x: -30px, y: -938px }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test input::element::tests::wheel_input_boundaries::a_new_page_gesture_releases_the_previous_input_edge ... 
+thread 'input::element::tests::wheel_input_boundaries::a_new_page_gesture_releases_the_previous_input_edge' (3760279) panicked at crates/base/src/input/base/element.rs:11044:13:
+assertion `left == right` failed
+  left: -0.74552155px
+ right: 0px
+FAILED
+test input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent ... 
+thread 'input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent' (3760283) panicked at crates/base/src/input/base/element.rs:11089:13:
+the new outward gesture belongs to the parent
+FAILED
+test input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_suppress_the_next_padding_packet ... paint_between=false
+
+thread 'input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_suppress_the_next_padding_packet' (3760285) panicked at crates/base/src/input/base/element.rs:11007:17:
+assertion `left == right` failed
+  left: Point { x: 0px, y: -0px }
+ right: Point { x: 0px, y: -30px }
+FAILED
+test input::element::tests::wheel_input_boundaries::an_unmoved_touch_can_end_on_the_input_padding ... terminal=Ended, start_on_padding=false, paint_between=false
+terminal=Ended, start_on_padding=false, paint_between=true
+terminal=Ended, start_on_padding=true, paint_between=false
+terminal=Ended, start_on_padding=true, paint_between=true
+terminal=Cancelled, start_on_padding=false, paint_between=false
+terminal=Cancelled, start_on_padding=false, paint_between=true
+terminal=Cancelled, start_on_padding=true, paint_between=false
+terminal=Cancelled, start_on_padding=true, paint_between=true
+ok
+test input::element::tests::wheel_input_boundaries::the_input_frame_scrolls_outside_the_text_hitbox ... ok
+
+failures:
+
+failures:
+    input::element::tests::wheel_input_boundaries::a_horizontal_delta_moves_text_once_during_an_acquired_vertical_gesture
+    input::element::tests::wheel_input_boundaries::a_new_page_gesture_releases_the_previous_input_edge
+    input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent
+    input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_suppress_the_next_padding_packet
+
+test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 2016 filtered out; finished in 0.70s
+
+error: test failed, to rerun pass `-p gpui-base --lib`

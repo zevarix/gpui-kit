@@ -1,0 +1,236 @@
+warning: unused workspace dependency `errno`
+   --> Cargo.toml:120:1
+    |
+120 | errno = { version = "0.3.14", default-features = false }
+    | ^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `errno`
+warning: unused workspace dependency `gpui-shell`
+  --> Cargo.toml:58:1
+   |
+58 | gpui-shell = { path = "crates/shell", version = "0.13.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `gpui-shell`
+warning: unused workspace dependency `story`
+  --> Cargo.toml:60:1
+   |
+60 | story = { path = "crates/story" }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `story`
+warning: unused workspace dependency `wasm-bindgen`
+   --> Cargo.toml:117:1
+    |
+117 | wasm-bindgen = "0.2.113"
+    | ^^^^^^^^^^^^
+    |
+help: consider removing the workspace dependency `wasm-bindgen`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:48:1
+   |
+48 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 5 warnings
+warning: profile package spec `rustybuzz` in profile `dev` did not match any packages
+    Finished `test` profile [unoptimized] target(s) in 0.99s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-base/dc2c1194a8ef73b6/out/gpui_base-dc2c1194a8ef73b6)
+
+running 189 tests
+test auto_scroll::tests::delta_uses_dead_zone_and_symmetric_edge_ramps ... ok
+test auto_scroll::tests::stop_clears_delta_and_drag_position ... ok
+test input::element::tests::a_scrollbar_beside_the_gutter_stays_at_the_outer_edge ... ok
+test input::element::tests::a_spacer_background_stays_on_its_rows_when_scrolled ... ok
+test input::element::tests::a_textarea_at_its_end_lets_the_wheel_scroll_a_bouncing_area_around_it ... ok
+test input::element::tests::a_textarea_at_its_end_lets_the_wheel_scroll_the_area_around_it ... ok
+test input::element::tests::a_textarea_keeps_its_scroll_from_the_area_around_it ... ok
+test input::element::tests::aligned_horizontal_scroll_clamps_deferred_targets ... ok
+test input::element::tests::auto_grow_textarea_at_its_cap_does_not_scroll ... ok
+test input::element::tests::auto_grow_textarea_past_its_cap_still_scrolls ... ok
+test input::element::tests::deferred_horizontal_scroll_moves_every_caret ... ok
+test input::element::tests::focused_input_asks_its_scroll_container_to_reveal_it ... ok
+test input::element::tests::geometric_decorations_clip_scrolled_viewport_and_cull_offscreen_ranges ... ok
+test input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates ... ok
+test input::element::tests::horizontal_scroll_extent_covers_the_widest_laid_out_line ... ok
+test input::element::tests::horizontal_scroll_extent_excludes_placeholder ... ok
+test input::element::tests::horizontal_scroll_is_clamped_before_text_and_caret_layout ... ok
+test input::element::tests::horizontal_scrollbar_does_not_claim_clicks_in_the_right_gutter ... ok
+test input::element::tests::multi_line_auto_grow_textarea_does_not_scroll_at_1_2 ... ok
+test input::element::tests::overview_ruler_marks_follow_a_left_scrollbar ... ok
+test input::element::tests::scroll_bounce_keeps_the_scrollbar_viewport_fixed ... ok
+test input::element::tests::scrollbar_renderer_receives_the_editors_scroll_range ... ok
+test input::element::tests::set_scroll_offset_past_the_end_is_clamped ... ok
+test input::element::tests::set_scroll_offset_past_the_end_is_clamped_in_a_code_editor ... ok
+test input::element::tests::spacers_beside_a_right_gutter_and_a_left_scroll_bar ... ok
+test input::element::tests::test_editor_scrollbar_layout_on_the_left_covers_the_gutter ... ok
+test input::element::tests::test_editor_scrollbar_layout_uses_current_scroll_size ... ok
+test input::element::tests::test_vertical_scroll_offset_is_clamped_to_current_viewport ... ok
+test input::element::tests::text_origin_offset_tracks_rendered_gutter_and_scrolling ... ok
+test input::element::tests::the_text_keeps_clear_of_a_scrollbar_on_the_left ... ok
+test input::element::tests::the_text_keeps_clear_of_the_whole_track_of_a_scrollbar_on_the_left ... ok
+test input::state::tests::only_a_multi_line_input_paints_scrollbars ... ok
+test input::state::tests::test_hover_reaches_bottom_of_scrolled_editor ... ok
+test input::state::tests::test_input_scroll_offset_notifies_only_on_change ... ok
+test input::state::tests::test_next_search_match_reveals_with_padding_after_manual_scroll ... ok
+test input::state::tests::test_noop_scroll_notifies_diagnostic_dismissal ... ok
+test input::state::tests::test_previous_search_match_reveals_with_padding_after_manual_scroll ... ok
+test input::state::tests::test_scroll_bounce_follows_the_platform_by_default ... ok
+test input::state::tests::test_scroll_bounce_leaves_text_that_fits ... ok
+test input::state::tests::test_scroll_bounce_new_wheel_input_interrupts_the_return ... ok
+test input::state::tests::test_scroll_bounce_ordinary_mouse_wheel_does_not_stretch ... ok
+test input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal ... ok
+test input::state::tests::test_scroll_bounce_resets_when_replacement_text_fits ... ok
+test input::state::tests::test_scroll_bounce_stays_put_under_reduced_motion ... ok
+test input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back ... ok
+test input::state::tests::test_scroll_to_eob_does_not_overshoot_safe_range ... ok
+test input::state::tests::test_turning_scroll_bounce_off_drops_the_stretch ... ok
+test input::touch::tests::scrolling_closes_the_menu_and_keeps_the_handles ... ok
+test overscroll::tests::a_drag_back_off_a_far_edge_keeps_scrolling_the_text ... ok
+test overscroll::tests::a_flick_away_from_the_edges_leaves_the_next_drag_to_the_text ... ok
+test overscroll::tests::a_fling_throws_the_edge_as_far_as_nsscrollview_does ... ok
+test overscroll::tests::a_new_precise_gesture_takes_over_without_jumping ... ok
+test overscroll::tests::a_smooth_scrolling_wheel_stops_at_the_edge ... ok
+test overscroll::tests::a_still_release_returns_at_full_speed ... ok
+test overscroll::tests::a_stretch_follows_the_travel_as_nsscrollview_does ... ok
+test overscroll::tests::a_swipe_past_the_end_stretches_and_springs_back ... ok
+test overscroll::tests::a_swipe_that_leads_sideways_past_the_gap_still_bounces ... ok
+test overscroll::tests::a_swipe_that_touches_sideways_still_bounces ... ok
+test overscroll::tests::a_touch_that_lifts_without_moving_lets_go_of_the_edge ... ok
+test overscroll::tests::a_wheel_after_a_pause_stops_at_the_edge ... ok
+test overscroll::tests::after_a_pause_the_next_flick_throws_the_edge_again ... ok
+test overscroll::tests::momentum_back_into_the_text_scrolls_while_the_edge_returns ... ok
+test overscroll::tests::packets_handed_over_at_once_do_not_throw_the_edge_further ... ok
+test overscroll::tests::pulling_back_unstretches_before_scrolling_the_text ... ok
+test scroll_bounce::tests::a_disabled_inner_area_still_keeps_its_scroll ... ok
+test scroll_bounce::tests::a_gesture_from_rest_adopts_the_current_extent ... ok
+test scroll_bounce::tests::deliberate_drag_after_catching_momentum_can_fling ... ok
+test scroll_bounce::tests::diagonal_wobble_stays_with_the_stretch ... ok
+test scroll_bounce::tests::disabled_and_reduced_motion_leave_the_viewport_fixed ... ok
+test scroll_bounce::tests::fractional_wheel_input_keeps_scrolling_deep_in_a_long_list ... ok
+test scroll_bounce::tests::grabbing_the_spring_does_not_jump ... ok
+test scroll_bounce::tests::list_reverse_drag_preserves_events_before_the_next_frame ... ok
+test scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge ... ok
+test scroll_bounce::tests::motion_builder_configures_tracking_and_response ... ok
+test scroll_bounce::tests::ordinary_mouse_wheel_keeps_the_shared_viewport_undisplaced ... ok
+test scroll_bounce::tests::phaseless_wheel_bounces_again_only_after_a_pause ... ok
+test scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing ... ok
+test scroll_bounce::tests::regrabbing_a_displaced_edge_keeps_its_extent ... ok
+test scroll_bounce::tests::resistance_and_reverse_preserve_unconsumed_distance ... ok
+test scroll_bounce::tests::response_scales_the_return_and_zero_snaps ... ok
+test scroll_bounce::tests::return_keeps_a_visible_tail_after_a_quarter_second ... ok
+test scroll_bounce::tests::reverse_drag_consumes_stretch_before_scrolling_content ... ok
+test scroll_bounce::tests::short_catch_release_still_stretches_past_the_edge ... ok
+test scroll_bounce::tests::spring_has_the_same_trajectory_at_60_and_120_hz ... ok
+test scroll_bounce::tests::spring_settles_without_crossing_the_boundary ... ok
+test scroll_bounce::tests::the_innermost_area_takes_the_whole_gesture ... ok
+test scroll_bounce::tests::tiny_drag_catching_momentum_does_not_start_a_reverse_fling ... ok
+test scroll_bounce::tests::touch_release_ignores_momentum_until_a_new_touch_takes_over ... ok
+test scroll_bounce::tests::tracking_scales_the_first_stretch ... ok
+test scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle ... ok
+test scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle ... ok
+test scroll_bounce::tests::wheel_scrolling_interrupts_the_shared_return ... ok
+test scrollable_mask::tests::corner_notch_paths_build_for_every_corner ... ok
+test scrollable_mask::tests::horizontal_mask_keeps_axis_lock_within_a_gesture ... ok
+test scrollable_mask::tests::horizontal_mask_releases_axis_lock_on_a_strong_turn ... ok
+test scrollable_mask::tests::horizontal_scroll_area_claims_only_steps_that_move ... ok
+test scrollable_mask::tests::horizontal_scroll_area_covers_viewport_after_scrolled ... ok
+test scrollable_mask::tests::horizontal_scroll_area_ignores_vertical_wheel ... ok
+test scrollable_mask::tests::horizontal_scroll_area_ignores_wheel_when_occluded ... ok
+test scrollable_mask::tests::horizontal_scroll_area_in_list_bubbles_vertical_dominant_wheel ... ok
+test scrollable_mask::tests::horizontal_scroll_area_in_list_keeps_horizontal_dominant_wheel ... ok
+test scrollable_mask::tests::horizontal_scroll_area_that_fits_bubbles_horizontal_dominant_wheel ... ok
+test scrollable_mask::tests::horizontal_scroll_area_traps_wheel_at_edge ... ok
+test scrollable_mask::tests::horizontal_scroll_area_uses_horizontal_wheel ... ok
+test scrollable_mask::tests::vertical_mask_bubbles_when_no_overflow ... ok
+test scrollable_mask::tests::vertical_mask_chains_to_the_ancestor_at_the_edge ... ok
+test scrollable_mask::tests::vertical_mask_consumes_wheel_when_scrollable ... ok
+test scrollable_mask::tests::vertical_mask_contains_wheel_inside_the_list ... ok
+test scrollable_mask::tests::vertical_mask_hands_off_to_parent_at_edge ... ok
+test scrollable_mask::tests::vertical_mask_ignores_transient_overscroll ... ok
+test scrollable_mask::tests::vertical_mask_in_list_consumes_wheel_when_scrollable ... ok
+test scrollable_mask::tests::vertical_wheel_leaves_trackpads_and_horizontal_wheels_to_the_scroller ... ok
+test scrollable_mask::tests::vertical_wheel_scrolls_the_strip_and_then_the_parent ... ok
+test scrollbar::tests::a_press_on_an_element_over_the_track_is_left_to_it ... ok
+test scrollbar::tests::a_styled_thumb_still_beats_the_theme_derived_default ... ok
+test scrollbar::tests::a_zero_duration_settles_a_transition_already_in_flight ... ok
+test scrollbar::tests::active_visibility_adopts_a_changed_entrance_policy ... ok
+test scrollbar::tests::always_hover_drag_and_recent_scroll_request_visibility ... ok
+test scrollbar::tests::auto_hide_modes_use_a_six_pixel_resting_thumb ... ok
+test scrollbar::tests::base_ships_no_motion_of_its_own ... ok
+test scrollbar::tests::drag_notifications_are_throttled_and_deliver_the_latest_offset ... ok
+test scrollbar::tests::entrance_fades_linearly_while_position_eases_out ... ok
+test scrollbar::tests::every_mode_expands_only_for_thumb_hover ... ok
+test scrollbar::tests::explicit_viewport_bounds_override_handle_bounds ... ok
+test scrollbar::tests::fade_entrance_snaps_position_and_animates_opacity ... ok
+test scrollbar::tests::full_track_thumb_does_not_reset_the_scroll_offset ... ok
+test scrollbar::tests::hidden_hover_scrollbar_ignores_thumb_drag ... ok
+test scrollbar::tests::hidden_hover_scrollbar_ignores_track_click ... ok
+test scrollbar::tests::hidden_scrolling_mode_does_not_track_thumb_hover ... ok
+test scrollbar::tests::horizontal_track_click_updates_horizontal_offset ... ok
+test scrollbar::tests::horizontal_viewport_excludes_fixed_content_without_changing_scroll_extent ... ok
+test scrollbar::tests::hover_mode_slides_only_when_the_thumb_is_hovered ... ok
+test scrollbar::tests::hovering_an_element_over_a_hover_scrollbar_does_not_reveal_it ... ok
+test scrollbar::tests::hovering_reveals_scrollbar_for_track_interaction ... ok
+test scrollbar::tests::idle_boundary_starts_the_exit_without_a_jump ... ok
+test scrollbar::tests::instance_styles_override_theme_scrollbar_defaults ... ok
+test scrollbar::tests::layout_viewport_uses_current_element_bounds ... ok
+test scrollbar::tests::leaving_hover_starts_a_fresh_idle_hold ... ok
+test scrollbar::tests::left_placement_puts_the_vertical_track_and_thumb_on_the_left_edge ... ok
+test scrollbar::tests::left_placement_starts_the_horizontal_track_after_the_vertical_one ... ok
+test scrollbar::tests::motionless_base_snaps_every_transition ... ok
+test scrollbar::tests::no_overflow_has_no_interactive_track ... ok
+test scrollbar::tests::only_the_primary_button_drags_or_jumps ... ok
+test scrollbar::tests::reduced_motion_snaps_thumb_expansion ... ok
+test scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point ... ok
+test scrollbar::tests::the_full_width_is_the_track_or_an_active_thumb_reaching_further ... ok
+test scrollbar::tests::thumb_drag_notifies_handle_start_and_end ... ok
+test scrollbar::tests::thumb_drag_reaches_content_end_when_track_includes_padding ... ok
+test scrollbar::tests::thumb_expansion_animates_in_both_directions ... ok
+test scrollbar::tests::thumb_geometry_maps_content_viewport_to_padded_track ... ok
+test scrollbar::tests::thumb_radius_is_limited_by_its_actual_bounds ... ok
+test scrollbar::tests::top_left_placement_starts_the_horizontal_track_after_the_vertical_one ... ok
+test scrollbar::tests::top_placement_puts_the_horizontal_track_and_thumb_on_the_top_edge ... ok
+test scrollbar::tests::top_right_placement_ends_the_horizontal_track_before_the_vertical_one ... ok
+test scrollbar::tests::touch_thumb_drag_moves_down_and_cancel_releases_handle ... ok
+test scrollbar::tests::typed_styles_are_fluent_and_include_geometry ... ok
+test scrollbar::tests::unstyled_thumb_follows_the_theme_rather_than_a_fixed_colour ... ok
+test scrollbar::tests::vertical_track_click_updates_vertical_offset ... ok
+test scrollbar::tests::visibility_animation_reverses_from_current_progress ... ok
+test scrollbar::tests::visibility_animation_uses_direction_specific_curves_and_durations ... ok
+test scrollbar::tests::visibility_translation_moves_toward_the_nearest_edge ... ok
+test scrollbar::tests::visible_scrolling_mode_stays_visible_while_hovered ... ok
+test text::state::tests::reveal_range::a_line_of_an_inline_flow_counts_as_shown_once_scrolled_to ... ok
+test text::state::tests::reveal_range::a_scrollable_view_scrolls_to_a_line_inside_a_long_paragraph ... ok
+test text::state::tests::reveal_range::a_scrollable_view_scrolls_to_an_offscreen_block ... ok
+test text::state::tests::reveal_range::an_append_adding_blocks_keeps_the_scroll_position ... ok
+test text::state::tests::reveal_range::an_append_to_footnotes_keeps_the_scroll_position ... ok
+test text::state::tests::reveal_range::an_enclosing_list_scrolls_to_a_line_of_a_fit_content_view ... ok
+test text::state::tests::reveal_range::on_reveal_scrolls_a_container_that_ignores_scroll_requests ... ok
+test text::state::tests::reveal_range::revealing_a_visible_block_does_not_scroll ... ok
+test text::state::tests::reveal_range::revealing_a_visible_line_does_not_scroll ... ok
+test text::text_view::tests::a_scrollable_text_view_at_its_end_lets_the_wheel_scroll_the_area_around_it ... ok
+test text::text_view::tests::copy_before_paint::scrolling_before_paint_keeps_the_completed_frame_coordinates ... ok
+test text::text_view::tests::outer_list_content_total_stable_while_scrolling ... OUTER_LIST_PROBE min=3852.5 max=3852.5 delta=0.0
+ok
+test text::text_view::tests::scrolling_code_block_keeps_wheel_from_the_list ... ok
+test text::text_view::tests::table_cell_copy_excludes_following_blocks_in_a_scrollable_view ... ok
+test text_selection::tests::clear_or_unmount_stops_auto_scroll_before_discarding_the_anchor ... ok
+test text_selection::tests::drag_auto_scroll_starts_at_the_edge_that_hides_text ... ok
+test text_selection::tests::drag_auto_scroll_stops_when_the_content_mask_collapses ... ok
+test text_selection::tests::pointer_moves_after_a_click_do_not_auto_scroll ... ok
+test theme::tests::scrollbar_theme_supports_builder_construction ... ok
+test touch_selection::tests::a_scrolled_away_end_keeps_its_geometry_but_no_handle ... ok
+test virtual_list::tests::a_list_in_its_own_bounce_scrolls_once ... ok
+test virtual_list::tests::a_vertical_wheel_over_a_horizontal_list_scrolls_the_page ... ok
+test virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved ... ok
+test virtual_list::tests::scroll_to_bottom_lands_on_the_last_item_drawn_next ... ok
+test virtual_list::tests::the_wheel_at_the_list_end_scrolls_the_page ... ok
+test virtual_list::tests::the_wheel_over_a_list_in_a_scrolling_page_scrolls_only_the_list ... ok
+test virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved ... ok
+
+test result: ok. 189 passed; 0 failed; 0 ignored; 0 measured; 1833 filtered out; finished in 4.04s
+

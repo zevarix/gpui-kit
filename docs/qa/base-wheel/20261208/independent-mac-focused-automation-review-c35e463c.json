@@ -1,0 +1,429 @@
+{
+  "schema": "gpui-kit-independent-focused-automation-review/v1",
+  "reviewer": "merge_review",
+  "observed_at": "2026-12-08T20:46:58.542258+00:00",
+  "review_scope": "Independent direct readback of the focused Base branch source, completed status and all eight test/lint logs. No new execution.",
+  "source": {
+    "commit": "c35e463cc60ac8dd760e5a145c37bd23950191d9",
+    "tree": "0afda5b337bac1dbb5b5405c0ac8087e8603b239",
+    "parent": "4a82e129f4a10a3526c3b4ed0f87e4bf8dccefc3",
+    "clean_worktree": true,
+    "changed_paths": [
+      "crates/base/src/input/base/element.rs",
+      "crates/base/src/input/base/state.rs",
+      "crates/base/src/overscroll.rs",
+      "crates/base/src/scroll_bounce.rs",
+      "crates/base/src/virtual_list.rs"
+    ],
+    "combined_commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "files": [
+      {
+        "path": "crates/base/src/scroll_bounce.rs",
+        "sha256": "455e6e850c2964fe5619f62df816fa83391d60b9fc2e0bd2bbbdfc9ba7ef85d2",
+        "matches_receipt": true,
+        "matches_combined_bytes": true,
+        "matches_focused_commit": true
+      },
+      {
+        "path": "crates/base/src/overscroll.rs",
+        "sha256": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+        "matches_receipt": true,
+        "matches_combined_bytes": true,
+        "matches_focused_commit": true
+      },
+      {
+        "path": "crates/base/src/input/base/element.rs",
+        "sha256": "c5c76d523153af31a507ed876941f3091a5d7b9a2654a56938144c6c60b3b7fd",
+        "matches_receipt": true,
+        "matches_combined_bytes": true,
+        "matches_focused_commit": true
+      },
+      {
+        "path": "crates/base/src/input/base/state.rs",
+        "sha256": "b431552d2bcd466a12484f8cca0a0f91337d0ec7d9e88c277030c22db49e756c",
+        "matches_receipt": true,
+        "matches_combined_bytes": true,
+        "matches_focused_commit": true
+      },
+      {
+        "path": "crates/base/src/virtual_list.rs",
+        "sha256": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11",
+        "matches_receipt": true,
+        "matches_combined_bytes": true,
+        "matches_focused_commit": true
+      }
+    ]
+  },
+  "status": {
+    "file": "focused-checks-status.json",
+    "sha256": "435dfa3b45e68751e3d4ae9b704402de51c3c97a82ff0d65cd908be15d056bbd",
+    "complete": true,
+    "started": "2026-12-08T20:41:40.324024+00:00",
+    "ended": "2026-12-08T20:44:59.227416+00:00",
+    "step_count": 8
+  },
+  "logs": [
+    {
+      "name": "focused-pre-wheel_lifecycle.log",
+      "bytes": 5704,
+      "sha256": "804beedd3dc8507ffedd4fafb7418e7770533b36e212bb379225f364f2205f46",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2012 filtered out; finished in 0.32s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "scroll_bounce::tests::wheel_lifecycle::a_list_and_its_wrapper_consume_terminal_deltas_once",
+        "scroll_bounce::tests::wheel_lifecycle::a_new_child_gesture_releases_the_previous_outer_edge",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_delta_scrolls_its_owner_once_before_releasing",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_releases_the_inner_edge_without_more_input",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary",
+        "scroll_bounce::tests::wheel_lifecycle::an_acquired_outer_gesture_keeps_its_inward_reversal",
+        "scroll_bounce::tests::wheel_lifecycle::an_unmoved_start_can_finish_with_one_nonzero_terminal_delta",
+        "scroll_bounce::tests::wheel_lifecycle::an_unmoved_touch_outlives_the_momentum_gap",
+        "scroll_bounce::tests::wheel_lifecycle::cancelled_unmoved_touches_do_not_turn_later_mouse_packets_into_drags",
+        "scroll_bounce::tests::wheel_lifecycle::fresh_edge_gestures_choose_the_same_owner_across_paints",
+        "scroll_bounce::tests::wheel_lifecycle::input_and_list_claims_do_not_leak_into_the_next_dispatch",
+        "scroll_bounce::tests::wheel_lifecycle::input_and_list_deliver_terminal_packets_to_the_outer_owner",
+        "scroll_bounce::tests::wheel_lifecycle::sideways_terminal_packets_release_an_acquired_vertical_edge",
+        "scroll_bounce::tests::wheel_lifecycle::terminal_packets_release_the_viewport_that_acquired_the_gesture",
+        "scroll_bounce::tests::wheel_lifecycle::zero_starts_catch_selected_held_and_returning_edges"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 1m 41s"
+      ],
+      "compile_provenance_excerpt": [
+        "   Compiling gpui-base v0.13.0 (<focused-worktree>/crates/base)"
+      ],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_lifecycle",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-pre-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "fac9248aed44249d4da981d0c842c79c2853ea022c5a088388b3f7f060b7f877",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2019 filtered out; finished in 0.74s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "input::element::tests::wheel_input_boundaries::a_horizontal_delta_moves_text_once_during_an_acquired_vertical_gesture",
+        "input::element::tests::wheel_input_boundaries::a_new_page_gesture_releases_the_previous_input_edge",
+        "input::element::tests::wheel_input_boundaries::a_token_can_stop_a_terminal_delta_without_holding_the_input_drag",
+        "input::element::tests::wheel_input_boundaries::a_token_consuming_a_terminal_releases_the_visible_input_edge_without_more_input",
+        "input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent",
+        "input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_suppress_the_next_padding_packet",
+        "input::element::tests::wheel_input_boundaries::an_unmoved_touch_can_end_on_the_input_padding",
+        "input::element::tests::wheel_input_boundaries::the_input_frame_scrolls_outside_the_text_hitbox"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 1.31s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_input_boundaries",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-pre-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "21f4948afcdce8e20d1f208b27b57cd24a0675fae678325c66ce4ad8b6117007",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2024 filtered out; finished in 0.05s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "scroll_bounce::tests::wheel_sibling_interruption::a_sibling_terminal_outweighs_a_queued_zero_rest_packet",
+        "scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_releases_later_visible_stretch",
+        "scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_retires_later_drag_at_exact_boundary"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 0.52s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "wheel_sibling_interruption",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-pre-base-clippy.log",
+      "bytes": 1388,
+      "sha256": "909ee9e2ccd5baa0663eff7733683537a3ebf57678c9b8e640774d2a15c66478",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [],
+      "completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 0.75s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "focused-fast-wheel_lifecycle.log",
+      "bytes": 5704,
+      "sha256": "a0d8ce10d4a7185ba8100c21cec644dfbf8d65f93ddadcde3fee2ff5fe60442a",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2023 filtered out; finished in 0.44s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "scroll_bounce::tests::wheel_lifecycle::a_list_and_its_wrapper_consume_terminal_deltas_once",
+        "scroll_bounce::tests::wheel_lifecycle::a_new_child_gesture_releases_the_previous_outer_edge",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_delta_scrolls_its_owner_once_before_releasing",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_releases_the_inner_edge_without_more_input",
+        "scroll_bounce::tests::wheel_lifecycle::a_terminal_over_the_page_retires_an_inner_drag_at_its_exact_boundary",
+        "scroll_bounce::tests::wheel_lifecycle::an_acquired_outer_gesture_keeps_its_inward_reversal",
+        "scroll_bounce::tests::wheel_lifecycle::an_unmoved_start_can_finish_with_one_nonzero_terminal_delta",
+        "scroll_bounce::tests::wheel_lifecycle::an_unmoved_touch_outlives_the_momentum_gap",
+        "scroll_bounce::tests::wheel_lifecycle::cancelled_unmoved_touches_do_not_turn_later_mouse_packets_into_drags",
+        "scroll_bounce::tests::wheel_lifecycle::fresh_edge_gestures_choose_the_same_owner_across_paints",
+        "scroll_bounce::tests::wheel_lifecycle::input_and_list_claims_do_not_leak_into_the_next_dispatch",
+        "scroll_bounce::tests::wheel_lifecycle::input_and_list_deliver_terminal_packets_to_the_outer_owner",
+        "scroll_bounce::tests::wheel_lifecycle::sideways_terminal_packets_release_an_acquired_vertical_edge",
+        "scroll_bounce::tests::wheel_lifecycle::terminal_packets_release_the_viewport_that_acquired_the_gesture",
+        "scroll_bounce::tests::wheel_lifecycle::zero_starts_catch_selected_held_and_returning_edges"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 1m 28s"
+      ],
+      "compile_provenance_excerpt": [
+        "   Compiling gpui-base v0.13.0 (<focused-worktree>/crates/base)"
+      ],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_lifecycle",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-fast-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "6c0348b8b51bc996b68ec8b7b96008edd64292646829e21a23eadd909f31e840",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2030 filtered out; finished in 0.87s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "input::element::tests::wheel_input_boundaries::a_horizontal_delta_moves_text_once_during_an_acquired_vertical_gesture",
+        "input::element::tests::wheel_input_boundaries::a_new_page_gesture_releases_the_previous_input_edge",
+        "input::element::tests::wheel_input_boundaries::a_token_can_stop_a_terminal_delta_without_holding_the_input_drag",
+        "input::element::tests::wheel_input_boundaries::a_token_consuming_a_terminal_releases_the_visible_input_edge_without_more_input",
+        "input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_leave_a_claim_against_its_parent",
+        "input::element::tests::wheel_input_boundaries::a_token_stopping_bubble_does_not_suppress_the_next_padding_packet",
+        "input::element::tests::wheel_input_boundaries::an_unmoved_touch_can_end_on_the_input_padding",
+        "input::element::tests::wheel_input_boundaries::the_input_frame_scrolls_outside_the_text_hitbox"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 1.27s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_input_boundaries",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-fast-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "d53b0f4c1ca230e413cdd1d60663bf4896a434e89e539539b512e2ba7b941ce5",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2035 filtered out; finished in 0.06s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [
+        "scroll_bounce::tests::wheel_sibling_interruption::a_sibling_terminal_outweighs_a_queued_zero_rest_packet",
+        "scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_releases_later_visible_stretch",
+        "scroll_bounce::tests::wheel_sibling_interruption::earlier_sibling_retires_later_drag_at_exact_boundary"
+      ],
+      "completion_excerpt": [
+        "    Finished `test` profile [unoptimized] target(s) in 0.54s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "wheel_sibling_interruption",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "focused-fast-base-clippy.log",
+      "bytes": 1388,
+      "sha256": "e89f6137514bfaee32c14416b35e41ef6fd373fbafcbc26303689bce9cbd4f62",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "test_names": [],
+      "completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 0.71s"
+      ],
+      "compile_provenance_excerpt": [],
+      "command_arguments": [
+        "+1.100.1",
+        "clippy",
+        "-p",
+        "gpui-base",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    }
+  ],
+  "test_identity_comparison": [
+    {
+      "name": "focused-pre-wheel_lifecycle",
+      "same_test_names_as_combined": true,
+      "count": 15
+    },
+    {
+      "name": "focused-pre-wheel_input_boundaries",
+      "same_test_names_as_combined": true,
+      "count": 8
+    },
+    {
+      "name": "focused-pre-wheel_sibling_interruption",
+      "same_test_names_as_combined": true,
+      "count": 3
+    },
+    {
+      "name": "focused-fast-wheel_lifecycle",
+      "same_test_names_as_combined": true,
+      "count": 15
+    },
+    {
+      "name": "focused-fast-wheel_input_boundaries",
+      "same_test_names_as_combined": true,
+      "count": 8
+    },
+    {
+      "name": "focused-fast-wheel_sibling_interruption",
+      "same_test_names_as_combined": true,
+      "count": 3
+    }
+  ],
+  "verified_outcomes": {
+    "per_backend": {
+      "lifecycle_passed": 15,
+      "input_passed": 8,
+      "sibling_passed": 3,
+      "total_passed": 26,
+      "failed": 0,
+      "ignored": 0,
+      "production_base_library_clippy_exit_code": 0
+    }
+  },
+  "warning_scope": "Cargo manifest/profile warnings are retained in the raw logs. Production library Clippy was invoked with -- -D warnings and exited 0; this is not a claim of completely warning-free Cargo output.",
+  "limitations": [
+    "This is direct focused-branch Base automation, not native acceptance or full workspace CI.",
+    "The existing broad Base unit-test Clippy exceptions remain recorded in the separate combined qualification; this focused run selected production --lib Clippy only.",
+    "Raw log archival is handled separately from this independently verified readback receipt."
+  ]
+}
+

@@ -1,0 +1,441 @@
+{
+  "schema": "gpui-kit-independent-automation-review/v1",
+  "reviewer": "merge_review",
+  "observed_at": "2026-12-08T20:42:36.851Z",
+  "review_scope": "Independent readback of the completed combined Mac automation receipt, runner, tracked source identity, and all 24 log digests/results. No new build or test execution.",
+  "source": {
+    "commit": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "architecture": "x86_64",
+    "tracked_diff_empty": true,
+    "files": [
+      {
+        "path": "crates/base/src/scroll_bounce.rs",
+        "sha256": "455e6e850c2964fe5619f62df816fa83391d60b9fc2e0bd2bbbdfc9ba7ef85d2",
+        "matches": true
+      },
+      {
+        "path": "crates/base/src/overscroll.rs",
+        "sha256": "ad0c68cc406b7fc1b29466ce635ed661ab0c36cdda90bddbfd49f2fdd0236aaf",
+        "matches": true
+      },
+      {
+        "path": "crates/base/src/input/base/element.rs",
+        "sha256": "c5c76d523153af31a507ed876941f3091a5d7b9a2654a56938144c6c60b3b7fd",
+        "matches": true
+      },
+      {
+        "path": "crates/base/src/input/base/state.rs",
+        "sha256": "b431552d2bcd466a12484f8cca0a0f91337d0ec7d9e88c277030c22db49e756c",
+        "matches": true
+      },
+      {
+        "path": "crates/base/src/virtual_list.rs",
+        "sha256": "271e42de086d7c81a38bef79be526107c47d4e3e472af48a575e22bbb9be9f11",
+        "matches": true
+      }
+    ]
+  },
+  "status": {
+    "file": "final-status.json",
+    "sha256": "3c77df7a442b539546532a9190b36cbb32a4d5d39d6521e341a19db011672bb2",
+    "complete": true,
+    "step_count": 24
+  },
+  "runner": {
+    "file": "qualify-resume.py",
+    "sha256": "1cc50d6fa1c63bcf3d0224a5767880e55afe4966045e5882e98782c0f245132b",
+    "initial_receipt": "final-attempt-1-status.json",
+    "initial_receipt_sha256": "62124882429af7e90a4f7223c2a8a9ac144fd335ec60ddf385a61369fb1e509f",
+    "archive_hash_matches_resume_reference": true,
+    "initial_seven_step_fields_retained": true
+  },
+  "logs": [
+    {
+      "name": "scoped-format.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-wheel_lifecycle.log",
+      "bytes": 5581,
+      "sha256": "93c39eb4dc449f88d07cfc64f43d8108609fa60bcbc351a5c5d3dfdc8ab30a57",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2012 filtered out; finished in 0.33s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "e469da0ca4aec6c2f869f74f02236638556fa59b251a8bdaff385068c02e32a9",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2019 filtered out; finished in 0.89s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "6c6f1364c235925fc4110a88aa8f7bb1e2b796bc1d17c0d77049a0ea66140204",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2024 filtered out; finished in 0.05s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-base-scroll.log",
+      "bytes": 17897,
+      "sha256": "03d8c10dfe27cc2d94b2a9f0087b8cbe1092207ec8d3ca4c3cf90ab3191d2a44",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 189 passed; 0 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.86s"
+      ],
+      "results_match_status": true,
+      "error_headings": [],
+      "new_failures": []
+    },
+    {
+      "name": "pre-base-clippy.log",
+      "bytes": 9842,
+      "sha256": "32687ee91ae68661a238c09653681244f74a3da66ed54663c72946fde7b8cfd1",
+      "hash_matches_status": true,
+      "exit_code": 101,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: could not compile `gpui-base` (lib test) due to 3 previous errors"
+      ],
+      "raw_command_passed": false,
+      "new_diagnostics": []
+    },
+    {
+      "name": "pre-base-lib-clippy.log",
+      "bytes": 2918,
+      "sha256": "597a1b44f3559dc37bcc348ded960579054cd982757a2f7b0f4480616faf8aeb",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "strict_clippy_completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 1m 10s"
+      ],
+      "compiler_warning_denial_arguments": [
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "pre-public-probes.log",
+      "bytes": 9903,
+      "sha256": "88dd65cdede5c21a7abf0f9cfec374ede5167f31d7abc1a2fb8c352d5e6d9e20",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-new-start-probe.log",
+      "bytes": 1979,
+      "sha256": "13714b5e35033fce9924f2010da74aaa78c9e4738029a78e3b51a26f3794bb54",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-sortable-tests.log",
+      "bytes": 4167,
+      "sha256": "67fbb45ce484aa5c0b0d9f30c141154c78162f042ed0c3c3f721aa65f354723f",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 475 filtered out; finished in 1.81s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "pre-integration-clippy.log",
+      "bytes": 2024,
+      "sha256": "34acfd928eb0c42509ea5767a9590a9baadd5a2c8cc332d68ba4d5b60b01c1dd",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "strict_clippy_completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 34.78s"
+      ],
+      "compiler_warning_denial_arguments": [
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "pre-story-build.log",
+      "bytes": 2393,
+      "sha256": "5ca8fb587d82281477c87b0c9f9ebb68432cb3b63bd4a6caff36f9741f1d6810",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-wheel_lifecycle.log",
+      "bytes": 5581,
+      "sha256": "01c5d7175df90a2814c03a748ddb92fa0ad50f3d45816cd8edc69a93cd3c52d9",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 2023 filtered out; finished in 0.51s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-wheel_input_boundaries.log",
+      "bytes": 3570,
+      "sha256": "31f99dc75f53c3f9767d37ef19bd4b5bd1dbe0e88d88338f489196e244b47ae8",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2030 filtered out; finished in 1.81s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-wheel_sibling_interruption.log",
+      "bytes": 3710,
+      "sha256": "cb4d2c70b65389b97fdf634cb433678008d0f26b3eecd5720c797a2f0a208682",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2035 filtered out; finished in 0.07s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-base-scroll.log",
+      "bytes": 21628,
+      "sha256": "e51c05bb8f0bfcfcba2813b2882a70071d980f02151878c1b97f70f37ae795e9",
+      "hash_matches_status": true,
+      "exit_code": 101,
+      "test_results": [
+        "test result: FAILED. 180 passed; 11 failed; 0 ignored; 0 measured; 1847 filtered out; finished in 3.29s"
+      ],
+      "results_match_status": true,
+      "error_headings": [
+        "error: test failed, to rerun pass `-p gpui-base --lib`"
+      ],
+      "new_failures": []
+    },
+    {
+      "name": "fast-base-clippy.log",
+      "bytes": 3883,
+      "sha256": "6b3a6f96fa433a8de605733efc2bd0b44da4b5403d5c2bae381db66bd8fbe8bf",
+      "hash_matches_status": true,
+      "exit_code": 101,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: redundant clone",
+        "error: could not compile `gpui-base` (lib test) due to 4 previous errors"
+      ],
+      "raw_command_passed": false,
+      "new_diagnostics": []
+    },
+    {
+      "name": "fast-base-lib-clippy.log",
+      "bytes": 1580,
+      "sha256": "a63896a8d7e3287a2bf110cd113c3e2e3bf733210ed393474c5a783d896ebb95",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "strict_clippy_completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 37.38s"
+      ],
+      "compiler_warning_denial_arguments": [
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "fast-public-probes.log",
+      "bytes": 9955,
+      "sha256": "b85c7958d78a0805578bbc0501b99a6420766e7b63f4ab3e26ec00e97e300376",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-new-start-probe.log",
+      "bytes": 1979,
+      "sha256": "563cd7a1f859fafd4b1d733829b030e4be165d82c5b8e56e894abd7e489c7a89",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-sortable-tests.log",
+      "bytes": 4167,
+      "sha256": "6520532528736af3fec81b8c2137546e321068534145c6f1b5f288e2b2bbe6ee",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 2.17s"
+      ],
+      "results_match_status": true,
+      "error_headings": []
+    },
+    {
+      "name": "fast-integration-clippy.log",
+      "bytes": 1881,
+      "sha256": "058aefc8e44deef4a17eca278f68acacf144075488d0dd760ca2c61441621b06",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": [],
+      "strict_clippy_completion_excerpt": [
+        "    Finished `dev` profile [unoptimized] target(s) in 39.32s"
+      ],
+      "compiler_warning_denial_arguments": [
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "fast-story-build.log",
+      "bytes": 2605,
+      "sha256": "f58723e0381569d02eac94b330abbf97f540a5f78ed2b84f5cc4674907938d90",
+      "hash_matches_status": true,
+      "exit_code": 0,
+      "test_results": [],
+      "results_match_status": true,
+      "error_headings": []
+    }
+  ],
+  "verified_outcomes": {
+    "per_backend": {
+      "new_base_tests": {
+        "lifecycle": 15,
+        "input": 8,
+        "sibling": 3,
+        "total": 26
+      },
+      "public_diagnostic_tests": {
+        "original_nested": 11,
+        "sibling": 2,
+        "textarea": 1,
+        "new_start": 1,
+        "total_unique": 15
+      },
+      "sortable_integration_tests": 28,
+      "base_library_clippy_exit_code": 0,
+      "integration_target_clippy_exit_code": 0,
+      "story_build_exit_code": 0
+    },
+    "existing_scroll_sweep": {
+      "pre": {
+        "passed": 189,
+        "failed": 0
+      },
+      "fast": {
+        "passed": 180,
+        "failed": 11,
+        "failed_names_match_baseline": true
+      }
+    },
+    "broad_base_test_clippy": {
+      "pre": {
+        "exit_code": 101,
+        "known_redundant_clone_count": 3
+      },
+      "fast": {
+        "exit_code": 101,
+        "known_redundant_clone_count": 4
+      }
+    }
+  },
+  "baseline_failure_names": [
+    "input::element::tests::gutter_typography_updates_wrapping_scrollbars_and_pointer_coordinates",
+    "input::element::tests::overview_ruler_marks_follow_a_left_scrollbar",
+    "input::state::tests::test_scroll_bounce_releases_when_the_end_packet_is_horizontal",
+    "input::state::tests::test_scroll_bounce_stretches_past_the_end_and_springs_back",
+    "scroll_bounce::tests::list_stretches_only_the_distance_past_either_edge",
+    "scroll_bounce::tests::phaseless_wheel_scrolls_back_right_after_bouncing",
+    "scroll_bounce::tests::trackpad_direction_change_between_frames_does_not_bounce_in_the_middle",
+    "scroll_bounce::tests::trackpad_release_between_frames_does_not_bounce_in_the_middle",
+    "scrollbar::tests::repeated_touch_and_mouse_drags_keep_the_painted_grab_point",
+    "virtual_list::tests::horizontal_visible_range_and_deferred_scroll_are_preserved",
+    "virtual_list::tests::vertical_visible_range_and_deferred_scroll_are_preserved"
+  ],
+  "warning_scope": "Successful compiler/Clippy -D warnings commands still print Cargo manifest/profile warnings. The unchanged sibling diagnostic also prints an unused Pixels import warning. No claim that every log is warning-free.",
+  "limitations": [
+    "This review does not establish native acceptance or focused-branch direct qualification.",
+    "No upstream CI run or full workspace qualification is claimed.",
+    "Packaged binaries/themes and current untracked diagnostic source files were not independently rehashed in this review; the follow-up read was not forwarded during gateway churn.",
+    "All 24 log bytes were remotely hashed and result summaries inspected. This receipt does not imply full local archival of all raw logs."
+  ]
+}
+

@@ -6,7 +6,7 @@ Closes #4472
 
 Follow-up to #4441: an idle inner scroll area can consume a zero-distance gesture start or release needed by the outer area that actually takes the movement. This can prevent the outer edge from stretching or leave it displaced after release. The reproductions in #4472 fail on the unchanged Base implementation and pass with this correction.
 
-**Scope:** Base-only wheel lifecycle handling in ScrollBounce, Input and VirtualList. No public API, dependency, lockfile, platform adapter, or spring-parameter changes. Sortable and downstream application integration are separate. The existing limitation for plain `overflow_y_scroll` ancestors outside the Base claim protocol remains.
+**Scope:** Wheel lifecycle handling in GPUI Kit's Base layer: ScrollBounce, Input and VirtualList. No GPUI engine, public API, dependency, lockfile, platform adapter, or spring-parameter changes. Sortable and downstream application integration are separate. The existing limitation for plain `overflow_y_scroll` ancestors outside the Base claim protocol remains.
 
 ### Review focus
 
@@ -59,13 +59,17 @@ The [qualification report](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e8
 
 Focused commit `c35e463c` is based on `4a82e129`. Its five Base files are byte-equivalent to the combined Story candidate `4c0c3269`. Both Mac backends also passed all 26 new tests and production library Clippy directly on the focused commit. The Story, Sortable, and public diagnostic results retain their combined-candidate identity. Rust 1.100.1 (Mac), 1.100.0 (Windows), locked GPUI Pre 0.3.16 / Fast 0.1.22.
 
-**Independent upstream validation:** in [the maintainer's response to #4472](https://github.com/longbridge/gpui-kit/issues/4472#issuecomment-7534267809), the maintainer agent reproduced both failures on Linux / GPUI Pre at `704b5b85`, applied the candidate successfully, and reported both regressions plus the sideways-terminal test passing, **2,024 Base library tests passing**, and no new Clippy findings. The reported run is attributed to upstream; it was not executed by the fork-side team. The two subsequent commits to the fork's current base `4a82e129` change Avatar and Sidebar, not Base.
+**Independent upstream validation:** in [the maintainer's response to #4472](https://github.com/longbridge/gpui-kit/issues/4472#issuecomment-7534267809), the maintainer agent reproduced both failures on Linux / GPUI Pre at `704b5b85`, applied the candidate successfully, and reported both regressions plus the sideways-terminal test passing, **2,024 Base library tests passing**, and no new Clippy findings. The reported run is attributed to upstream; it was not executed by the fork-side team. The two subsequent commits to the contribution's base `4a82e129` change Avatar and Sidebar, not Base.
 
-**Limits:** the broader Fast scroll sweeps retain 11 Mac and 12 Windows baseline failures; broader Base test-target Clippy retains existing diagnostics. See the report for exact attribution. The upstream Linux result is Pre only. Native Mac wheel input used OS-posted events, not a physical trackpad. Audible accessibility, additional native platforms/display scales and platform-performance profiling remain unverified. No full-workspace CI pass is claimed.
+**Limits:** the broader Fast scroll sweeps retain 11 Mac and 12 Windows baseline failures; broader Base test-target Clippy retains existing diagnostics. See the report for exact attribution. The upstream Linux result is Pre only. The recorded native Mac wheel checks used OS-posted events, not a physical trackpad. Audible accessibility, additional native platforms/display scales and platform-performance profiling remain unverified. No full-workspace CI pass is claimed.
+
+## Contributor review
+
+I personally reviewed the five changed Rust files at `c35e463c`, including ScrollOwner and Input, and read the contribution guide. I also ran the retained before/after native Story builds on Intel macOS. These runs confirm contributor Story use; a physical-trackpad comparison of the wheel-edge start/release behavior is not claimed. The wheel-lifecycle evidence remains the scoped validation recorded above.
 
 ## Checklist
 
-- [ ] I have read the [CONTRIBUTING](https://github.com/longbridge/gpui-kit/blob/main/CONTRIBUTING.md) document and followed the guidelines.
-- [ ] Reviewed the changes in this PR and confirmed AI generated code (If any) is accurate.
-- [ ] Passed `cargo run` for story tests related to the changes.
+- [x] I have read the [CONTRIBUTING](https://github.com/longbridge/gpui-kit/blob/main/CONTRIBUTING.md) document and followed the guidelines.
+- [x] Reviewed the changes in this PR and confirmed AI generated code (If any) is accurate.
+- [x] Ran the affected Story application using the retained native builds; see the validation and contributor review above.
 - [ ] Tested macOS, Windows and Linux platforms performance (if the change is platform-specific)

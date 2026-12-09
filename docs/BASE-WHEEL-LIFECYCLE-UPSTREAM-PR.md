@@ -1,51 +1,71 @@
 # scroll_bounce: Preserve nested wheel starts and releases
 
-> Prepared upstream PR body. The focused source branch is published in the fork; upstream submission and the contributor's required personal review remain separate.
+Closes #4472
 
-## Problem
+## Description
 
-Nested bouncing scroll areas can lose the first movement of a trackpad gesture or leave a parent visibly stretched after release. A zero-distance Started packet may reach an idle child even when the first movement belongs to its parent. Without carrying that start to the eventual consumer, behavior can depend on whether a frame was painted between packets. An idle child can also take a release from an acquired parent gesture.
+Follow-up to #4441: an idle inner scroll area can consume a zero-distance gesture start or release needed by the outer area that actually takes the movement. This can prevent the outer edge from stretching or leave it displaced after release. The reproductions in #4472 fail on the unchanged Base implementation and pass with this correction.
 
-This preserves the contract introduced in [#4441](https://github.com/longbridge/gpui-kit/pull/4441): a fresh gesture at an inner edge can reach the surrounding area, while an area that acquires movement keeps the gesture through release. A fresh start must also retire an old owner whose listener is skipped because an earlier sibling consumes Capture.
+**Scope:** Base-only wheel lifecycle handling in ScrollBounce, Input and VirtualList. No public API, dependency, lockfile, platform adapter, or spring-parameter changes. Sortable and downstream application integration are separate. The existing limitation for plain `overflow_y_scroll` ancestors outside the Base claim protocol remains.
 
-## Change
+### Review focus
 
-The five-file Base correction separates a pending physical start, the current event's claim and the acquired gesture. Pending starts reach the first movement consumer, including a nonzero terminal packet. Acquired owners retain priority through actual consumption; terminal movement applies once.
+- **ScrollOwner / ScrollBounce:** distinguish a pending physical start, the claim for the current event, and ownership of an acquired gesture. The first movement consumer receives the pending start. An acquired owner retains priority through release. A weak shared gesture signal retires interrupted owners and preserves a missed terminal phase when another listener consumes it or the pointer leaves the viewport. The actual consumer applies terminal movement once; skipped owners settle without replaying that movement.
+- **Input:** reset per-event caches before hit testing, preserve padding fallback and inline-token propagation, and release an acquired gesture even when a child consumes the terminal event. Horizontal movement remains independent of vertical elastic absorption.
+- **VirtualList and overscroll:** finish claims at dispatch boundaries and retire interrupted drag state without changing the public contract.
 
-A weak shared gesture signal retires interrupted owners and records phase/time when a release is missed, including an inline token consuming Bubble or the pointer leaving the owner's viewport. The real consumer applies the original packet. A skipped owner finishes only its zero-movement phase on prepaint or the next nonterminal packet. A true terminal outranks queued zero rest, and only actual release refreshes the bounded momentum timestamp.
+The [focused diff](https://github.com/zevarix/gpui-kit/compare/4a82e129f4a10a3526c3b4ed0f87e4bf8dccefc3...c35e463cc60ac8dd760e5a145c37bd23950191d9) contains five Rust files, including the regression fixtures and assertions. The fix is AI-assisted.
 
-ScrollBounce, Input and VirtualList finish claims at their dispatch boundaries. Input resets per-event caches before hit testing, preserves padded-frame fallback and applies horizontal movement independently of vertical elastic absorption. Overscroll exposes private dragging state and interrupted-drag release.
+## Coverage of #4441
 
-All helpers remain private to Base. Public signatures, application call sites, dependencies, GPUI platform translation and spring parameters are unchanged. Sortable and application integration remain separate.
+| Existing behavior to preserve | Recorded coverage |
+| --- | --- |
+| Fresh wheel movement at the edge of a textarea chains to the surrounding area, including a bouncing parent | Existing `a_textarea_at_its_end_lets_the_wheel_scroll_the_area_around_it` and `a_textarea_at_its_end_lets_the_wheel_scroll_a_bouncing_area_around_it` passed in both Mac backend sweeps. |
+| A scrollable TextView at its edge hands off to the surrounding area | Existing `a_scrollable_text_view_at_its_end_lets_the_wheel_scroll_the_area_around_it` passed in both Mac sweeps. |
+| A VirtualList at its end lets the page scroll | Existing `the_wheel_at_the_list_end_scrolls_the_page` passed in both Mac sweeps. |
+| A gesture acquired by an inner bouncing area stays there at its edge, then releases; the next gesture can move the surrounding area | Public composition probes `acquired_gesture_stays_inner_when_it_reaches_edge`, `inner_acquired_gesture_releases_on_zero_end_control`, and `fresh_inner_end_gesture_scrolls_parent_and_reverse_returns_to_inner` passed on both Mac backends. |
+| A bouncing textarea keeps its current gesture, springs back, and hands off the next | The separate `a_bouncing_textarea_keeps_its_gesture_and_hands_on_the_next_with_fresh_frames` public probe passed on both Mac backends. It explicitly refreshes each test frame; this is not a claim that the original assertion passed in every test configuration. |
 
-## Regression coverage
+New rendered regression tests extend this contract to zero/repeated starts with and without intervening paint, long holds, reversal, cancellation, zero/nonzero and sideways terminal packets, Input/VirtualList claims, same-handle wrappers, padding and inline-token handlers, release outside the viewport, and interruption by siblings. They assert logical scroll offsets, viewport geometry, and consumption counts. The preserved baseline failures demonstrate negative coverage.
 
-Rendered Base tests cover zero/repeated starts with and without a paint, later movement, long holds, reversal, zero/nonzero/horizontally dominant terminals, resting cancellation and phaseless mouse input. Cross-participant cases exercise Textarea, VirtualList and same-handle wrappers.
+[Pre scroll sweep](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/qa/base-wheel/20261208/final-pre-base-scroll.log) · [Fast scroll sweep](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/qa/base-wheel/20261208/final-fast-base-scroll.log) · [Pre public probes](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/qa/base-wheel/20261208/final-pre-public-probes.log) · [Fast public probes](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/qa/base-wheel/20261208/final-fast-public-probes.log)
 
-Sibling tests prove retirement when an earlier child consumes Capture. Input tests use real padding hits and inline-token Bubble handlers. Other cases release over parent body or unclaimed window space and distinguish visible spring release from logical ownership. Assertions use geometry, logical offsets and child-handler receipts; every test frame explicitly refreshes before drawing. Preserved baseline failures establish meaningful negative coverage.
+## Screenshot
 
-## Verified scope
+The [baseline qualification report](https://github.com/zevarix/gpui-kit/blob/f60911038254246162ef71227608ac4fd320a5d4/docs/CONTROLLED-SORTABLE-MERGE-QUALIFICATION.md) documents the visible nested-bounce failure. The [corrected native evidence](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md) records the parent acquiring the gesture, settling on release, and returning to the original geometry. These are separate recorded runs of the Story fixture, not a matched before/after video.
 
-Focused [`c35e463c`](https://github.com/zevarix/gpui-kit/commit/c35e463cc60ac8dd760e5a145c37bd23950191d9) is based on `4a82e129` and changes exactly five Base files. Its Base bytes match combined Story candidate [`4c0c3269`](https://github.com/zevarix/gpui-kit/commit/4c0c3269c40626be283f8c1a053d2c2325621484).
+## How to Test
 
-| Per-backend check | Intel macOS | Windows |
-|---|---:|---:|
-| New Base regressions | 26 passed | 25 passed |
-| Distinct public diagnostics | 15 passed | 12 passed |
+On the contribution branch, run each regression filter below for both backends (replace `gpui-pre` with `gpui-fast` for the second run):
+
+```sh
+cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_lifecycle
+cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_input_boundaries
+cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_sibling_interruption
+cargo clippy -p gpui-base --lib --no-default-features --features gpui-pre --locked -- -D warnings
+```
+
+The [qualification report](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md) records the exact commands, both baseline and candidate logs, screenshots, native interaction receipts, and source identities.
+
+**Recorded fork-side validation** (per backend):
+
+| Check | Intel macOS | Windows |
+| --- | ---: | ---: |
+| New rendered Base regressions | 26 passed | 25 passed |
+| Distinct public composition diagnostics | 15 passed | 12 passed |
 | Sortable integration | 28 passed | 28 passed |
-| Production-library and integration Clippy, warnings denied | Passed | Passed |
-| Story builds and bounded native behavior | Passed | Passed |
+| Production Base library and integration Clippy | Passed | Passed |
+| Story builds and scoped native interactions | Passed | Passed |
 
-Mac used Rust 1.100.1; Windows used 1.100.0, both with locked Pre 0.3.16/Fast 0.1.22 dependencies. Scoped formatting and whitespace passed. Direct focused-source checks separately passed the same 26 Mac Base tests and production-library Clippy per backend. Story, public-diagnostic and Sortable results retain their combined-branch identity.
+Focused commit `c35e463c` is based on `4a82e129`. Its five Base files are byte-equivalent to the combined Story candidate `4c0c3269`. Both Mac backends also passed all 26 new tests and production library Clippy directly on the focused commit. The Story, Sortable, and public diagnostic results retain their combined-candidate identity. Rust 1.100.1 (Mac), 1.100.0 (Windows), locked GPUI Pre 0.3.16 / Fast 0.1.22.
 
-Native checks exercised wheel ownership/release, fresh-child interruption, terminal movement once, flat/group dragging, keyboard commit/cancellation, nested focus and compact dark Large text. Applications closed normally with exit0. Mac's capture-helper race was recovered from the original screenshot; Fast's initial Medium-text setup was corrected and excluded from Large acceptance.
+**Independent upstream validation:** in [the maintainer's response to #4472](https://github.com/longbridge/gpui-kit/issues/4472#issuecomment-7534267809), the maintainer agent reproduced both failures on Linux / GPUI Pre at `704b5b85`, applied the candidate successfully, and reported both regressions plus the sideways-terminal test passing, **2,024 Base library tests passing**, and no new Clippy findings. The reported run is attributed to upstream; it was not executed by the fork-side team. The two subsequent commits to the fork's current base `4a82e129` change Avatar and Sidebar, not Base.
 
-Inherited diagnostics remain explicit: Mac Fast's old scroll sweep retains 11 failures; Windows retains 12. Broad Base test-target Clippy retains raw exit 101 for three Pre/four Fast existing redundant-clone diagnostics. Production-library and integration Clippy are separate passing gates. No suppression or unrelated cleanup was added.
+**Limits:** the broader Fast scroll sweeps retain 11 Mac and 12 Windows baseline failures; broader Base test-target Clippy retains existing diagnostics. See the report for exact attribution. The upstream Linux result is Pre only. Native Mac wheel input used OS-posted events, not a physical trackpad. Audible accessibility, additional native platforms/display scales and platform-performance profiling remain unverified. No full-workspace CI pass is claimed.
 
-The [full qualification report](BASE-WHEEL-LIFECYCLE-QUALIFICATION.md) preserves commands, hashes, baseline attribution, native evidence and source mapping. Reproduce the new Base scope by running `wheel_lifecycle`, `wheel_input_boundaries` and `wheel_sibling_interruption` with `cargo test -p gpui-base --lib --no-default-features --features <gpui-pre|gpui-fast>,test-support --locked` and the recorded toolchain.
+## Checklist
 
-## Limits and acceptance
-
-This is scoped qualification, not a full Base-suite or whole-workspace CI pass. Plain overflow ancestors outside Base's claim protocol retain their existing limitation. Native Linux, other DPI settings, physical trackpad input, spoken accessibility and platform performance need separate evidence.
-
-The Coding Guides require contributor/person review of generated code. The recorded independent reviews are agent reviews and do not constitute human acceptance or authorize upstream submission.
+- [ ] I have read the [CONTRIBUTING](https://github.com/longbridge/gpui-kit/blob/main/CONTRIBUTING.md) document and followed the guidelines.
+- [ ] Reviewed the changes in this PR and confirmed AI generated code (If any) is accurate.
+- [ ] Passed `cargo run` for story tests related to the changes.
+- [ ] Tested macOS, Windows and Linux platforms performance (if the change is platform-specific)

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_agent_publication_and_evidence_review",
+  "reviewer": "/root/sortable_publication_review",
+  "reviewed_at_utc": "2026-12-09 14:40:22 UTC",
+  "repository": "zevarix/gpui-kit",
+  "qualification": {
+    "branch": "qualification/sortable-upstream-20261209",
+    "head": "3cfd862f8cccd07c21f9bba101aa61ce7ea46edc",
+    "tree": "e67b411f5e98a62d20384200d5ceb6c8c22c511e",
+    "sole_parent": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "added_paths": 47,
+    "all_added_paths_under_docs": true
+  },
+  "candidate": {
+    "branch": "feat/controlled-sortable-20261209",
+    "head": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+    "base": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "live_source_branch_head_matches": true,
+    "files_changed": 14,
+    "additions": 5848,
+    "deletions": 0,
+    "total_commits": 1
+  },
+  "reviewed_documents": {
+    "qualification_report": {
+      "path": "docs/CONTROLLED-SORTABLE-UPSTREAM-QUALIFICATION.md",
+      "git_blob": "bd8689d5aca1eb00a10f2a106b485d90b4c14196"
+    },
+    "pr_draft": {
+      "path": "docs/CONTROLLED-SORTABLE-UPSTREAM-PR.md",
+      "git_blob": "853e01add780b20a006f3c906d41beaf73f8adaf"
+    },
+    "manifest": {
+      "path": "docs/qa/sortable/upstream-20261209/manifest.json",
+      "git_blob": "42313657552202a6825b4e277ff3d411686acae4"
+    }
+  },
+  "evidence_integrity": {
+    "method": "Fetched all 46 manifest-indexed UTF-8 files through the connected GitHub integration at the exact qualification commit, preserved fetch_file envelopes, and independently computed byte lengths, SHA256 and raw Git blob hashes from their UTF-8 bytes.",
+    "indexed_text_files_verified": 46,
+    "mismatched_lengths_or_sha256_or_raw_blobs": [],
+    "complete_git_tree_fetched": true,
+    "git_tree_truncated": false,
+    "manifest_blob_entries_match_git_tree": true,
+    "primary_log_hashes_verified": 22,
+    "cross_platform_source_blobs_and_lf_hashes_matched": 14,
+    "mac_receipt_and_supplement_primary_hash_binding_matches": true,
+    "original_windows_eight_gate_receipt_hash_matches_final_receipt": true,
+    "windows_final_receipt_raw_git_blob": "e662e0b218b56836395381924a9bd3dc79e32c78",
+    "windows_final_receipt_lf_normalized_git_blob": "cba0a54426cfe53e163ccb41dd522188b4f3d47a",
+    "windows_crlf_bytes_preserved": true,
+    "manifest_excludes_itself_and_later_publication_review": true
+  },
+  "execution_claims_checked": {
+    "per_backend_and_platform": {
+      "component_library_tests_passed": 4,
+      "kit_integration_tests_passed": 28,
+      "failed": 0,
+      "integration_clippy_exit_code": 0,
+      "production_component_clippy_exit_code": 0,
+      "story_build_exit_code": 0
+    },
+    "platforms": [
+      "Intel macOS x86_64, Rust 1.100.1",
+      "Windows x86_64-pc-windows-msvc, Rust 1.100.0"
+    ],
+    "backends": {
+      "gpui-pre": "0.3.16",
+      "gpui-fast": "0.1.22"
+    },
+    "test_counts_read_from_actual_archived_logs": true,
+    "both_clippy_scopes_and_denied_warning_arguments_confirmed": true,
+    "mac_scoped_format_and_exact_range_whitespace_exit_zero": true,
+    "fresh_native_claim_is_build_only": true,
+    "retained_story_hashes_agree_between_receipts_manifest_and_report": true,
+    "interrupted_mac_attempt_has_no_test_result_and_is_not_counted_as_pass": true,
+    "nonfatal_mac_toolchain_and_story_manifest_warnings_are_disclosed": true,
+    "whole_workspace_or_minimum_rust_success_not_claimed": true
+  },
+  "historical_native_attribution": {
+    "evidence_commit": "32ac60dbf6e830d8d1d334ec2ae04b6618267940",
+    "report": "docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md",
+    "report_git_blob": "76d443d24df1d75a1eb793acc548926f2a4b2a53",
+    "tested_source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "tested_tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "mac_and_windows_both_backend_scope_confirmed_from_report": true,
+    "referenced_native_interactions_and_screenshots_keep_historical_identity": true,
+    "no_new_screenshot_or_native_execution_claim_for_clean_candidate": true
+  },
+  "api_and_checklist_review": {
+    "second_reviewer": "/root/sortable_publication_review/api_inventory_check",
+    "method": "Read-only comparison of the exact PR draft against candidate public source and the PR template at base 67b36e114e8c0a9b84f30719ade0d307207598a5.",
+    "inventory_complete_in_inspected_scope": true,
+    "includes": [
+      "Public sortable module, four public types and both placement variants",
+      "All 13 public constructors, builders and readers",
+      "Component trait implementations and derives",
+      "Reachability through Kit's existing component re-export",
+      "Unpublished SortableStory export, public constructor and Story/Focusable/Render implementations"
+    ],
+    "materially_inaccurate_signatures": [],
+    "checklist_contributing_read": true,
+    "checklist_personal_sortable_code_review": false,
+    "checklist_current_story_execution": false,
+    "checklist_platform_performance": false
+  },
+  "publication_hygiene": {
+    "source_branch_contains_no_internal_qualification_files": true,
+    "archived_paths_are_reports_receipts_build_logs_wrappers_runner_sources_and_agent_reviews": true,
+    "credential_like_or_unrelated_runtime_inventory_alerts": [],
+    "task_specific_build_paths_and_usernames_remain_in_build_receipts": true,
+    "private_process_inventory_and_preservation_only_files_not_in_package": true
+  },
+  "actionable_findings": [],
+  "verdict": "No actionable findings in this scoped publication and evidence review.",
+  "limits": [
+    "This review did not execute Rust tests, builds or Clippy, operate native applications, inspect live build hosts, or recompute remote executable hashes.",
+    "It verified archived evidence and claim consistency; host-side execution, binary rehashes and preservation observations remain attributed to their recorded execution workers.",
+    "It is not a new implementation code audit or native screenshot review.",
+    "Automated text-pattern checks and scope inspection do not claim an exhaustive secret-detection guarantee.",
+    "Agent review does not substitute for contributor/person review or establish performance, audible accessibility, Linux native UI, additional DPI, minimum-Rust, whole-workspace or downstream Fetcher acceptance.",
+    "This review grants no PR submission, merge, release or deployment authority."
+  ]
+}
+

@@ -36,13 +36,13 @@ The [baseline qualification report](https://github.com/zevarix/gpui-kit/blob/f60
 
 ## How to Test
 
-On the contribution branch, run each regression filter below for both backends (replace `gpui-pre` with `gpui-fast` for the second run):
+On the contribution branch, reproduce the focused Mac checks below for both backends (replace `gpui-pre` with `gpui-fast` for the second run). Use the corresponding Rust toolchain on other platforms:
 
 ```sh
-cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_lifecycle
-cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_input_boundaries
-cargo test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_sibling_interruption
-cargo clippy -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked -- -D warnings
+cargo +1.100.1 test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_lifecycle -- --nocapture --test-threads=1
+cargo +1.100.1 test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_input_boundaries -- --nocapture --test-threads=1
+cargo +1.100.1 test -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked wheel_sibling_interruption -- --nocapture --test-threads=1
+cargo +1.100.1 clippy -p gpui-base --lib --no-default-features --features gpui-pre,test-support --locked -- -D warnings
 ```
 
 The [qualification report](https://github.com/zevarix/gpui-kit/blob/32ac60dbf6e830d8d1d334ec2ae04b6618267940/docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md) records the exact commands, both baseline and candidate logs, screenshots, native interaction receipts, and source identities.

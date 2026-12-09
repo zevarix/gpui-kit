@@ -1,0 +1,6 @@
+{
+  "requested_at": "2026-12-09T14:07:56.790583+00:00",
+  "runner_pid": 34763,
+  "child_pid": 34806,
+  "reason": "Initial runner omitted the prior no-debug/nonincremental qualification profile; interrupt before repeating final checks with the recorded profile. No source change."
+}

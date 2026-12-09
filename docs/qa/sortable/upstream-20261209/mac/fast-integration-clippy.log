@@ -1,0 +1,14 @@
+    Checking schemars v1.2.2
+    Checking gpui-pre-http-client v0.3.16
+   Compiling gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/assets)
+    Checking gpui-pre-shared-string v0.3.16
+    Checking gpui-fast v0.1.22
+    Checking lsp-types v0.97.0
+   Compiling gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component)
+    Checking gpui-pre v0.3.16
+    Checking gpui-fast-apple v0.1.22
+    Checking gpui-fast-macos v0.1.22
+    Checking gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/base)
+    Checking gpui-fast-platform v0.1.22
+    Checking gpui-kit v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/kit)
+    Finished `dev` profile [unoptimized] target(s) in 51.72s

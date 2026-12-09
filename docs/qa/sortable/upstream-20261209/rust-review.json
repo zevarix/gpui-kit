@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_agent_static_rust_review",
+  "review_date": "2026-12-09",
+  "repository": "zevarix/gpui-kit",
+  "branch": "feat/controlled-sortable-20261209",
+  "candidate": {
+    "head": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+    "base": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "prototype_source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "url": "https://github.com/zevarix/gpui-kit/commit/4be8bc324007e579ed6d8f8aac2b151cbd951110"
+  },
+  "purpose": "Review the controlled Sortable component for bounded vertical lists and nested groups, with application-owned order, dedicated handles, keyboard interaction, focus recovery and explicit ancestor scrolling.",
+  "reasonableness": [
+    "The public RenderOnce composition follows GPUI Kit ownership rules; private keyed interaction state does not own a second authoritative application collection.",
+    "Flat lists, nested group scopes, move policies and viewport scrolling form one component interaction contract.",
+    "The extraction preserves the upstream Base correction and current registration files instead of carrying historical framework changes."
+  ],
+  "scope": {
+    "changed_paths": 14,
+    "additions": 5848,
+    "deletions": 0,
+    "reviewed_implementation_files": [
+      "crates/component/src/sortable/mod.rs",
+      "crates/component/src/sortable/interaction.rs",
+      "crates/component/src/sortable/model.rs",
+      "crates/component/src/sortable/scroll.rs"
+    ],
+    "registration_patches_reviewed": [
+      "crates/component/src/lib.rs",
+      "crates/kit/tests/integration/main.rs",
+      "crates/story/src/gallery.rs",
+      "crates/story/src/stories/mod.rs"
+    ],
+    "current_upstream_call_paths_checked": [
+      "crates/base/src/auto_scroll.rs",
+      "crates/component/src/button/button.rs",
+      "crates/base/src/button.rs"
+    ],
+    "selected_integration_tests_inspected": [
+      "group_drop_does_not_require_a_frame_after_drag_start",
+      "stopped_drag_cannot_commit_from_retained_nested_gesture",
+      "cancellation_and_owner_changes_stop_edge_scroll",
+      "closing_the_window_releases_the_scrolling_owner"
+    ],
+    "additional_fixture_inspection": "Read the flat Sortable fixture's owner-controlled callback and ordinary Switch/Button child composition.",
+    "excluded_changes_confirmed_absent": [
+      "Base",
+      "Shell",
+      "Cargo manifests",
+      "Cargo.lock",
+      "internal qualification documents"
+    ]
+  },
+  "ownership_lifecycle_and_api_conclusions": [
+    "The application supplies the current order and decides whether to apply a stable-identity move request; public move fields remain private and are exposed through readers.",
+    "A private drag payload identifies its source scope and owns a lifetime token. Interaction retains a weak token; the preview does not keep a retired payload alive.",
+    "Nested foreign containers return without consuming another source's gesture. The release listener is installed before drag start.",
+    "Pointer and keyboard commit paths clear pending interaction, stop scrolling and release the Interaction entity lease before invoking application callbacks.",
+    "Gesture serials protect subsequent interactions from stale deferred release and reveal callbacks.",
+    "The blur correction defers a window refresh without mutating a subsequent gesture.",
+    "Rendered elements own Geometry; Interaction retains only a weak reference. Existing AutoScroll owns its task handle and operates through a WeakEntity.",
+    "Cancellation, payload retirement, unmount and inactive or closed window paths stop recurring scroll work.",
+    "Retained focus handles preserve stable item identity. The private reveal action routes focused-row reveal to the nearest Sortable owner.",
+    "Current upstream AutoScroll and Component/Base Button focus contracts remain compatible with the extracted component."
+  ],
+  "extraction_readback": {
+    "exact_commit_and_branch_head_verified": true,
+    "exact_parent_and_tree_verified": true,
+    "registration_patches_add_only_sortable_registration": true,
+    "newly_added_files_matching_prototype_blob_shas": {
+      "crates/component/src/sortable/interaction.rs": "2dfe512a508997b988641edb414c948b3927de19",
+      "crates/component/src/sortable/mod.rs": "72dccd283bbb5a24dcd46382a83f19e10becd659",
+      "crates/component/src/sortable/model.rs": "cbd6a377530f582804feb5dc78f9872189f264f8",
+      "crates/component/src/sortable/scroll.rs": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954",
+      "crates/kit/tests/integration/sortable.rs": "8c2796b8257bde7ef1147729dfe912048e1834ff",
+      "crates/kit/tests/integration/sortable_grouped.rs": "213c76db433e394e8a8ef98be7644bd14c4788f4",
+      "crates/kit/tests/integration/sortable_scroll.rs": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f",
+      "crates/story/src/stories/sortable_story.rs": "2ef86dea5450625ca9ba922c50523dd35484dc49",
+      "website/component/sortable.md": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55",
+      "website/zh-CN/component/sortable.md": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d"
+    },
+    "method": "Read the candidate commit, branch ref and complete candidate/prototype Git trees through the connected GitHub integration; compared blob SHAs and inspected the four modified registration patches."
+  },
+  "rcs": {
+    "repository": "zevarix/rust-coding-standards",
+    "resolved_commit": "ad3eac4002dc3d512518582f5dd82dfeeae40b25",
+    "authority": "Advisory for this contribution; GPUI Kit's repository instructions and canonical guides remain authoritative.",
+    "documents_read": [
+      "docs/standards.md",
+      "docs/review-guide.md",
+      "docs/verification/assurance.md",
+      "docs/rules/types-and-errors.md",
+      "docs/rules/testing.md",
+      "docs/rules/concurrency-and-tooling.md",
+      "docs/rules/performance.md"
+    ],
+    "applicable_review_principles": [
+      "Keep the public API narrow and document stable identities, ownership and lifecycle.",
+      "Use deterministic owned fixtures and realistic invalid/cancelled transition assertions.",
+      "Bind platform/backend execution claims to the exact candidate actually exercised.",
+      "Review weak/strong ownership and asynchronous cleanup boundaries.",
+      "Do not add universal mutation-testing, Miri, performance quotas or speculative refactoring requirements."
+    ]
+  },
+  "actionable_findings": [],
+  "static_review_verdict": "No actionable code or lifecycle findings in the inspected scope.",
+  "limitations": {
+    "tests_executed_by_this_reviewer": false,
+    "builds_executed_by_this_reviewer": false,
+    "native_applications_operated_by_this_reviewer": false,
+    "performance_profiled_by_this_reviewer": false,
+    "human_review_substitution": false,
+    "qualification_note": "Exact-candidate Mac/Windows test and build evidence is supplied separately by the workers executing those checks. Prior qualification is not relabeled as execution on this candidate.",
+    "authority_note": "This independent agent review is not contributor/person review and grants no upstream submission, merge, release or deployment authority."
+  }
+}

@@ -1,0 +1,5 @@
+    Checking gpui-fast v0.1.22
+    Checking gpui-base v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\base)
+    Checking gpui-kit-assets v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\assets)
+    Checking gpui-component v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 19.07s

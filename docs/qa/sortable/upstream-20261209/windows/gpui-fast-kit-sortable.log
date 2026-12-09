@@ -1,0 +1,45 @@
+   Compiling gpui-fast v0.1.22
+   Compiling gpui-component-macros v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component-macros)
+   Compiling gpui-pre v0.3.16
+   Compiling gpui-fast-d3d11 v0.1.22
+   Compiling gpui-fast-windows v0.1.22
+   Compiling gpui-kit-assets v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\assets)
+   Compiling gpui-base v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\base)
+   Compiling gpui-component v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component)
+   Compiling gpui-fast-platform v0.1.22
+   Compiling gpui-kit v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\kit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 14s
+     Running tests\integration\main.rs (W:\worktrees\gpui-contributions-20261207\target-kit\debug\build\gpui-kit/628ba9990051ad45\out\integration-628ba9990051ad45.exe)
+
+running 28 tests
+test sortable::disabled_and_unhandled_lists_keep_row_controls_interactive ... ok
+test sortable::escape_and_outside_release_cancel_then_allow_new_gestures ... ok
+test sortable::keyboard_reorder_preserves_identity_focus_and_navigation ... ok
+test sortable::pending_pointer_reorder_cancels_when_owner_changes_the_inputs ... ok
+test sortable::pointer_reorder_is_controlled_and_uses_row_midpoints ... ok
+test sortable::sibling_sortables_keep_requests_scoped_when_item_ids_are_reused ... ok
+test sortable_grouped::child_drag_stays_in_its_group_despite_repeated_sibling_ids ... ok
+test sortable_grouped::group_drop_does_not_require_a_frame_after_drag_start ... ok
+test sortable_grouped::live_owner_policy_is_rechecked_at_pointer_and_keyboard_commit ... ok
+test sortable_grouped::move_policy_hides_denied_pointer_targets_and_skips_them_on_keyboard ... ok
+test sortable_grouped::nested_keyboard_moves_keep_scope_focus_and_child_controls ... ok
+test sortable_grouped::nested_owner_can_ignore_group_and_child_requests ... ok
+test sortable_grouped::parent_drag_crosses_nested_rows_and_keeps_groups_atomic ... ok
+test sortable_grouped::stopped_drag_cannot_commit_from_retained_nested_gesture ... ok
+test sortable_scroll::cancellation_and_owner_changes_stop_edge_scroll ... ok
+test sortable_scroll::clipping_defines_the_visible_auto_scroll_edge ... ok
+test sortable_scroll::closing_the_window_releases_the_scrolling_owner ... ok
+test sortable_scroll::edge_scrolling_clamps_and_restarts_in_the_opposite_direction ... ok
+test sortable_scroll::focus_departure_reveals_the_new_row_and_leaves_outside_targets_alone ... ok
+test sortable_scroll::keyboard_destinations_are_revealed_without_continuous_scrolling ... ok
+test sortable_scroll::leaving_the_viewport_stops_scrolling_and_reentry_resumes ... ok
+test sortable_scroll::nested_drag_scrolls_exactly_its_selected_ancestor ... ok
+test sortable_scroll::nested_focus_departure_repaints_without_an_unrelated_refresh ... ok
+test sortable_scroll::nested_focus_reveal_uses_the_nearest_sortable_scroll_owner ... ok
+test sortable_scroll::nested_wheel_scrolling_keeps_the_sortable_viewport_owner ... ok
+test sortable_scroll::release_after_offset_change_uses_unpainted_geometry ... ok
+test sortable_scroll::stationary_pointer_scrolls_and_retargets_before_drop ... ok
+test sortable_scroll::unbound_or_short_lists_do_not_auto_scroll ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 482 filtered out; finished in 2.07s
+

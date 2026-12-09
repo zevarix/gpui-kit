@@ -1,0 +1,26 @@
+    Checking miniz_oxide v0.8.9
+    Checking crc32fast v1.5.1
+    Checking miniz_oxide v0.9.1
+    Checking fdeflate v0.3.7
+    Checking flate2 v1.1.10
+    Checking backtrace v0.3.76
+    Checking png v0.18.1
+    Checking exr v1.74.2
+    Checking tiny-skia v0.12.0
+    Checking usvg v0.49.0
+    Checking tiff v0.11.3
+    Checking resvg v0.49.0
+    Checking image v0.25.10
+    Checking gpui-pre-scheduler v0.3.16
+   Compiling gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/assets)
+   Compiling gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component)
+   Compiling gpui-component-macros v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component-macros)
+    Checking gpui-fast-scheduler v0.1.22
+    Checking gpui-pre v0.3.16
+    Checking gpui-fast v0.1.22
+    Checking gpui-pre-apple v0.3.16
+    Checking gpui-pre-macos v0.3.16
+    Checking gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/base)
+    Checking gpui-pre-platform v0.3.16
+    Checking gpui-kit v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/kit)
+    Finished `dev` profile [unoptimized] target(s) in 54.56s

@@ -1,0 +1,618 @@
+{
+  "sourceHead": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+  "sourceTree": "a823107e0cd068823390518c7c846551ba50e29a",
+  "parent": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+  "source": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+  "target": "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+  "toolchain": "1.100.0",
+  "startedUtc": "2026-12-09T14:07:15.726846+00:00",
+  "complete": true,
+  "activeStep": null,
+  "activePid": null,
+  "steps": [
+    {
+      "name": "gpui-pre-component-sortable",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "test",
+        "-p",
+        "gpui-component",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "sortable::",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:07:16.573742+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre-component-sortable.log",
+      "backend": "gpui-pre",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:10:02.336760+00:00",
+      "logSha256": "11955f5186d2995abd09b7681adc3f8c79acb9bc1e41f8e97f2eb39ad079f7b7",
+      "testResults": [
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 1000
+        }
+      ],
+      "executables": [
+        {
+          "path": "W:\\worktrees\\gpui-contributions-20261207\\target-kit\\debug\\build\\gpui-component\\b797444cadb8fa17\\out\\gpui_component-b797444cadb8fa17.exe",
+          "bytes": 86719488,
+          "sha256": "aab823fa900486749f3e8aac53bf52b82f4a668d764fa659e5b2289a755a5d1e"
+        }
+      ]
+    },
+    {
+      "name": "gpui-pre-kit-sortable",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,component,assets,test-support",
+        "--test",
+        "integration",
+        "sortable",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:10:02.534636+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre-kit-sortable.log",
+      "backend": "gpui-pre",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:12:18.345553+00:00",
+      "logSha256": "04aaeb85d649fc19c8e1ef1d145b20b43ef2a73e18738c6dfea184e41033112d",
+      "testResults": [
+        {
+          "passed": 28,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 477
+        }
+      ],
+      "executables": [
+        {
+          "path": "W:\\worktrees\\gpui-contributions-20261207\\target-kit\\debug\\build\\gpui-kit\\a8a91ee6d673c929\\out\\integration-a8a91ee6d673c929.exe",
+          "bytes": 70734848,
+          "sha256": "915a540f67405b45c24a6b62bbb8b966fe6121dd81946e069fa16c72c040b994"
+        }
+      ]
+    },
+    {
+      "name": "gpui-pre-integration-clippy",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,component,assets,test-support",
+        "--test",
+        "integration",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:12:18.542713+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre-integration-clippy.log",
+      "backend": "gpui-pre",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:12:48.502708+00:00",
+      "logSha256": "0fc76870c88f3955adaf1d60768c823b40bbec3fa9c5d1aa6a37f044202f11e2",
+      "testResults": [],
+      "executables": []
+    },
+    {
+      "name": "gpui-pre-story-build",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:12:48.648325+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre-story-build.log",
+      "backend": "gpui-pre",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:14:59.111842+00:00",
+      "logSha256": "4fdbf068b9df1eb0f50f08eeffc23ac7c244f1bac15d46b57438287fa2f352fe",
+      "testResults": [],
+      "executables": []
+    },
+    {
+      "name": "gpui-fast-component-sortable",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "test",
+        "-p",
+        "gpui-component",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,test-support",
+        "sortable::",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:14:59.797277+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast-component-sortable.log",
+      "backend": "gpui-fast",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:15:50.748943+00:00",
+      "logSha256": "a33467df141731b4ad0a87f5d9b2a9204bca288c6be60d2d6c1af30be0d11dc3",
+      "testResults": [
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 1004
+        }
+      ],
+      "executables": [
+        {
+          "path": "W:\\worktrees\\gpui-contributions-20261207\\target-kit\\debug\\build\\gpui-component\\b20f98c4d1d90154\\out\\gpui_component-b20f98c4d1d90154.exe",
+          "bytes": 84383232,
+          "sha256": "fb4cce0d045a1a31a9a97b35d5fbcad3a9c97ac4c0a2c42e7f334f712687da3e"
+        }
+      ]
+    },
+    {
+      "name": "gpui-fast-kit-sortable",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "test",
+        "-p",
+        "gpui-kit",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,component,assets,test-support",
+        "--test",
+        "integration",
+        "sortable",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:15:50.945425+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast-kit-sortable.log",
+      "backend": "gpui-fast",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:18:08.233456+00:00",
+      "logSha256": "e763922865302ecd7d683c8088d3167c1ba038f932ae395ef6d03681493dc5a9",
+      "testResults": [
+        {
+          "passed": 28,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 482
+        }
+      ],
+      "executables": [
+        {
+          "path": "W:\\worktrees\\gpui-contributions-20261207\\target-kit\\debug\\build\\gpui-kit\\628ba9990051ad45\\out\\integration-628ba9990051ad45.exe",
+          "bytes": 76017152,
+          "sha256": "a1efeccf14553c034c93573824069282cacc01600f35cf9da30cf45e8b8b3c7d"
+        }
+      ]
+    },
+    {
+      "name": "gpui-fast-integration-clippy",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "clippy",
+        "-p",
+        "gpui-kit",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "--no-default-features",
+        "--features",
+        "gpui-fast,component,assets,test-support",
+        "--test",
+        "integration",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:18:08.421802+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast-integration-clippy.log",
+      "backend": "gpui-fast",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:18:31.464088+00:00",
+      "logSha256": "69d7d120c93cd697ace736c8bfb56843e33688ca631523db96797ddf0218f7d1",
+      "testResults": [],
+      "executables": []
+    },
+    {
+      "name": "gpui-fast-story-build",
+      "argv": [
+        "C:\\Users\\peder\\.cargo\\bin\\cargo.EXE",
+        "+1.100.0",
+        "build",
+        "-p",
+        "gpui-component-story",
+        "--locked",
+        "--target-dir",
+        "W:\\worktrees\\gpui-contributions-20261207\\target-kit",
+        "-j2",
+        "-p",
+        "gpui-kit-assets",
+        "--no-default-features",
+        "--features",
+        "rust-embed/debug-embed,gpui-component-story/gpui-fast"
+      ],
+      "cwd": "W:\\worktrees\\gpui-contributions-20261207\\gpui-kit-clean-4be8bc32-20261209",
+      "startedUtc": "2026-12-09T14:18:31.613423+00:00",
+      "log": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast-story-build.log",
+      "backend": "gpui-fast",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-09T14:21:13.246911+00:00",
+      "logSha256": "5dfdae1df5f17b8107b757d6d30ed654979790f23da90fa11bd7c5bb570f56f8",
+      "testResults": [],
+      "executables": []
+    }
+  ],
+  "variants": [
+    {
+      "backend": "gpui-pre",
+      "binary": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre\\gpui-component-story.exe",
+      "binaryBytes": 130169856,
+      "binarySha256": "ac8c48bcd4118f6bae725bb1142775adb8dcd925da7c191855e5fd4311fb9f99",
+      "embeddedSvgAssets": true,
+      "themeFiles": [
+        {
+          "path": "themes\\adventure.json",
+          "sha256": "db978bccb4bbf4e7359f2320ba17f541a7fd551c9ec338ef96a79e9d204eb996"
+        },
+        {
+          "path": "themes\\alduin.json",
+          "sha256": "57a89ef863999c7ffeb744463696af301b52b7e3621793c8ce524448cc1372ee"
+        },
+        {
+          "path": "themes\\asciinema.json",
+          "sha256": "afb011fc5adfa1267b7c8d4e27911c9ebe47c36819527cc21c2050d1e9accd0b"
+        },
+        {
+          "path": "themes\\aurora.json",
+          "sha256": "3659c0afb0c5e3953949da945fc1c732e6c5b3a39285f6181be895321d30daa6"
+        },
+        {
+          "path": "themes\\ayu.json",
+          "sha256": "0924ad333262a01656bc465254ef9c81af03d1fe1fd868c346a0d3beb375b76a"
+        },
+        {
+          "path": "themes\\catppuccin.json",
+          "sha256": "19e234d44645a06af13489cf9c82f6972f0c1dae45b080f2db24f94adc51e65f"
+        },
+        {
+          "path": "themes\\everforest.json",
+          "sha256": "ef89db9727926b36fbac0bd39e9969fef63451a75848bdafcb7e5120264a7f85"
+        },
+        {
+          "path": "themes\\fahrenheit.json",
+          "sha256": "b8f6272b427030b3852a4e64e2a1ab3fb9f573df18ad010aabe634e2b19d3c90"
+        },
+        {
+          "path": "themes\\flexoki.json",
+          "sha256": "7dd5b456ce384e055d8f4ab7eb2a958503826660dc01958dcfa760fcabb00b19"
+        },
+        {
+          "path": "themes\\gruvbox.json",
+          "sha256": "2e8a1363d6ab06a564e3028a5b17fab3336554801d1ef27e07a83c31ae3188c0"
+        },
+        {
+          "path": "themes\\harper.json",
+          "sha256": "feaf62d756a1538d765f57fe0160ac04a24695f65fcb37d558d5d1e0bc1aa9c7"
+        },
+        {
+          "path": "themes\\hybrid.json",
+          "sha256": "760ddc332ee9ad9fb5193f54a5972323b911f61786ba17bbbf004639964959b4"
+        },
+        {
+          "path": "themes\\jellybeans.json",
+          "sha256": "7f47e590ca20080fccff591b0e77c7c7420f3749b95c3fd88057c32fd9f41db4"
+        },
+        {
+          "path": "themes\\kibble.json",
+          "sha256": "186c4308860a4defa0fe18ff0f67e4bd66299c8fe91af71dec72c1b97742bb51"
+        },
+        {
+          "path": "themes\\macos-classic.json",
+          "sha256": "ef2130f4bb58cdda17a7ee178c8723cc68f66fc4cc92401cd0fa982b165c2675"
+        },
+        {
+          "path": "themes\\mellifluous.json",
+          "sha256": "449272e26db3d5b9fa3ab23cab207f2cc8eaa52ae1a67bec377a378be1649225"
+        },
+        {
+          "path": "themes\\molokai.json",
+          "sha256": "f5ea455b17769d40f29dd6d357f492b17ed673511acf87466a85dec157269125"
+        },
+        {
+          "path": "themes\\solarized.json",
+          "sha256": "c9750cc8cbece8b0aa656dfa11854d6c58870f29d26e8ae94d330e67f069f535"
+        },
+        {
+          "path": "themes\\spaceduck.json",
+          "sha256": "4b3398cee8741d05c0982e74eb6efbe6be0b24b2ce6f439ddf612d406027364c"
+        },
+        {
+          "path": "themes\\tokyonight.json",
+          "sha256": "8daee04b5fa62e7c4261a3325635c302c117a6abdb2c4ee7a25ba783fc5f5c1d"
+        },
+        {
+          "path": "themes\\twilight.json",
+          "sha256": "58aeb6e7a19e74adafe43364675736df9454483a1c9bcc907087250c4c4f1ee3"
+        }
+      ]
+    },
+    {
+      "backend": "gpui-fast",
+      "binary": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast\\gpui-component-story.exe",
+      "binaryBytes": 139822080,
+      "binarySha256": "28f3b4e57c1788574b637351de968a4f17781ddeab865311b92c94292450fd63",
+      "embeddedSvgAssets": true,
+      "themeFiles": [
+        {
+          "path": "themes\\adventure.json",
+          "sha256": "db978bccb4bbf4e7359f2320ba17f541a7fd551c9ec338ef96a79e9d204eb996"
+        },
+        {
+          "path": "themes\\alduin.json",
+          "sha256": "57a89ef863999c7ffeb744463696af301b52b7e3621793c8ce524448cc1372ee"
+        },
+        {
+          "path": "themes\\asciinema.json",
+          "sha256": "afb011fc5adfa1267b7c8d4e27911c9ebe47c36819527cc21c2050d1e9accd0b"
+        },
+        {
+          "path": "themes\\aurora.json",
+          "sha256": "3659c0afb0c5e3953949da945fc1c732e6c5b3a39285f6181be895321d30daa6"
+        },
+        {
+          "path": "themes\\ayu.json",
+          "sha256": "0924ad333262a01656bc465254ef9c81af03d1fe1fd868c346a0d3beb375b76a"
+        },
+        {
+          "path": "themes\\catppuccin.json",
+          "sha256": "19e234d44645a06af13489cf9c82f6972f0c1dae45b080f2db24f94adc51e65f"
+        },
+        {
+          "path": "themes\\everforest.json",
+          "sha256": "ef89db9727926b36fbac0bd39e9969fef63451a75848bdafcb7e5120264a7f85"
+        },
+        {
+          "path": "themes\\fahrenheit.json",
+          "sha256": "b8f6272b427030b3852a4e64e2a1ab3fb9f573df18ad010aabe634e2b19d3c90"
+        },
+        {
+          "path": "themes\\flexoki.json",
+          "sha256": "7dd5b456ce384e055d8f4ab7eb2a958503826660dc01958dcfa760fcabb00b19"
+        },
+        {
+          "path": "themes\\gruvbox.json",
+          "sha256": "2e8a1363d6ab06a564e3028a5b17fab3336554801d1ef27e07a83c31ae3188c0"
+        },
+        {
+          "path": "themes\\harper.json",
+          "sha256": "feaf62d756a1538d765f57fe0160ac04a24695f65fcb37d558d5d1e0bc1aa9c7"
+        },
+        {
+          "path": "themes\\hybrid.json",
+          "sha256": "760ddc332ee9ad9fb5193f54a5972323b911f61786ba17bbbf004639964959b4"
+        },
+        {
+          "path": "themes\\jellybeans.json",
+          "sha256": "7f47e590ca20080fccff591b0e77c7c7420f3749b95c3fd88057c32fd9f41db4"
+        },
+        {
+          "path": "themes\\kibble.json",
+          "sha256": "186c4308860a4defa0fe18ff0f67e4bd66299c8fe91af71dec72c1b97742bb51"
+        },
+        {
+          "path": "themes\\macos-classic.json",
+          "sha256": "ef2130f4bb58cdda17a7ee178c8723cc68f66fc4cc92401cd0fa982b165c2675"
+        },
+        {
+          "path": "themes\\mellifluous.json",
+          "sha256": "449272e26db3d5b9fa3ab23cab207f2cc8eaa52ae1a67bec377a378be1649225"
+        },
+        {
+          "path": "themes\\molokai.json",
+          "sha256": "f5ea455b17769d40f29dd6d357f492b17ed673511acf87466a85dec157269125"
+        },
+        {
+          "path": "themes\\solarized.json",
+          "sha256": "c9750cc8cbece8b0aa656dfa11854d6c58870f29d26e8ae94d330e67f069f535"
+        },
+        {
+          "path": "themes\\spaceduck.json",
+          "sha256": "4b3398cee8741d05c0982e74eb6efbe6be0b24b2ce6f439ddf612d406027364c"
+        },
+        {
+          "path": "themes\\tokyonight.json",
+          "sha256": "8daee04b5fa62e7c4261a3325635c302c117a6abdb2c4ee7a25ba783fc5f5c1d"
+        },
+        {
+          "path": "themes\\twilight.json",
+          "sha256": "58aeb6e7a19e74adafe43364675736df9454483a1c9bcc907087250c4c4f1ee3"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "RUSTC_WORKSPACE_WRAPPER": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\rustc-workspace-4be8bc32.exe",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "wrapper": {
+    "command": [
+      "C:\\Users\\peder\\.cargo\\bin\\rustc.EXE",
+      "+1.100.0",
+      "--edition=2024",
+      "--crate-name",
+      "sortable_workspace_wrapper",
+      "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\rustc-workspace-4be8bc32.rs",
+      "-o",
+      "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\rustc-workspace-4be8bc32.exe"
+    ],
+    "sourceSha256": "981f7abe9551dacbb637b9e5a15a90c04c991a1dc0f160344a195151fba238a8",
+    "binarySha256": "123d0f0567b3e95d25752a8e7be6af20ab3f0337c6ce8773e861f08779c8c3d3",
+    "probe": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+    "probeExitCode": 0
+  },
+  "sourceFiles": [
+    {
+      "path": "crates/component/src/lib.rs",
+      "gitBlob": "70f7951621196ea00504a54baca6ac09bf621f8a",
+      "rawSha256": "dacd45e08889b1b145aa813423060187a42b0cf03c4cc0aff1f3ff9b22bd4fdc",
+      "lfSha256": "ecb9baa0467d750d38f7ef28808eca75b9d7a376bd1854c99608534e052e70bc"
+    },
+    {
+      "path": "crates/component/src/sortable/interaction.rs",
+      "gitBlob": "2dfe512a508997b988641edb414c948b3927de19",
+      "rawSha256": "8d276c5ca73238e2ff3e4edb3a64f8869aabe05b6984b4517f108b2aad8e1e8b",
+      "lfSha256": "03607251fdd6a405190f1abc3a2c85d9012aea0a44ed40dc3f26863febb387a5"
+    },
+    {
+      "path": "crates/component/src/sortable/mod.rs",
+      "gitBlob": "72dccd283bbb5a24dcd46382a83f19e10becd659",
+      "rawSha256": "14a84d30eabcce367b784e7a82998ff21511577001c165ea67614d05acc6bcdc",
+      "lfSha256": "cf1876f040bae27cac9d0f4b94057f1ddf2ea6224d98e26262bb25cfe1d9911f"
+    },
+    {
+      "path": "crates/component/src/sortable/model.rs",
+      "gitBlob": "cbd6a377530f582804feb5dc78f9872189f264f8",
+      "rawSha256": "0bc51ac35fd0fde0cb1a12e5c36739d9d70417a1c64fcfb6c48a7db0fc73e21d",
+      "lfSha256": "256051a43b530be14b75b2d5ad7ed7052eb8b6a3c2be19ee775ad2bb979ac58b"
+    },
+    {
+      "path": "crates/component/src/sortable/scroll.rs",
+      "gitBlob": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954",
+      "rawSha256": "b95b7681d0be3775a135f32b0a3f79972b6468900c4cc0c409445d63437c9e53",
+      "lfSha256": "b203d520962333bed581f4ab3631c86c84b5ce6a163602a8f09ec8ecf4c69639"
+    },
+    {
+      "path": "crates/kit/tests/integration/main.rs",
+      "gitBlob": "07097d9903273098e5983467eafbd183641e47dc",
+      "rawSha256": "86864e02118b97cc71d4a844b7ce6aac257c08d7300c024aeba5eb114477b8ac",
+      "lfSha256": "538512d241d206ebedd70ca1c1e7d5dfb9669cbe59905910a7b6939032b3154d"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable.rs",
+      "gitBlob": "8c2796b8257bde7ef1147729dfe912048e1834ff",
+      "rawSha256": "e5f8f8c8dbf9923d42aec2bec640e656616e1ca0adf5d9862ace33164c2ef650",
+      "lfSha256": "6b51b3935bf53ec27147daed47430a32965ae88f3d8df4981db43fb5452c5d19"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable_grouped.rs",
+      "gitBlob": "213c76db433e394e8a8ef98be7644bd14c4788f4",
+      "rawSha256": "a2edabbed96dc54a77cf2f36b2a2e485f3b5d20cd690e9e9daaaa86e2458a87d",
+      "lfSha256": "ef900b211ca1513c3118c86cac124418c9388d6f146725d7465b9ceae3e1992c"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable_scroll.rs",
+      "gitBlob": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f",
+      "rawSha256": "fa76461c76bfe15e98ba6a148bd612ec60696352b8b43944ba1c435b6c9dea13",
+      "lfSha256": "eaf06479c91e5f917bbc1396de3d20447e2ac4d9b4718fe7659299cacdc8b84c"
+    },
+    {
+      "path": "crates/story/src/gallery.rs",
+      "gitBlob": "649a6c7f77cedb83ed5e8fa70f31da4b6062b42c",
+      "rawSha256": "d3404550345397a58f14a49eff7c82406f53a9e1319f9f2186388d8b7d984e62",
+      "lfSha256": "9f1b50e6a9b4e43d46a360dbbf52092c6ef2d96c91b5a16b0d9b7143e6aac31d"
+    },
+    {
+      "path": "crates/story/src/stories/mod.rs",
+      "gitBlob": "21f435e53257cf7935228f4a94952277ad5ec81c",
+      "rawSha256": "c434a491ccbb65cbb941e6ff7081505068e8f8c5abb754e1c78a6db245bd02a7",
+      "lfSha256": "9b5508a25e130dbac95ea84415b298095b5e92aca7223e17254abe27bfa686a6"
+    },
+    {
+      "path": "crates/story/src/stories/sortable_story.rs",
+      "gitBlob": "2ef86dea5450625ca9ba922c50523dd35484dc49",
+      "rawSha256": "bdb8fa8ba8dc25b2a8d9b722e41f1fbfb7c3413d4bce9ed78643e3e449aca02f",
+      "lfSha256": "ce89a24a2acfae6c5b1befe9ffbc3e3fed5ea9df8d75e3163ef3f6f6e603a3e6"
+    },
+    {
+      "path": "website/component/sortable.md",
+      "gitBlob": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55",
+      "rawSha256": "1aa3693e4adf8b2a558f95117109960ea639a9d19adbddecff7a081505e15da4",
+      "lfSha256": "0f03cdda176e5bf6d465a6c86f21b6b606b49f2e421fc1c3db0047327605a9bd"
+    },
+    {
+      "path": "website/zh-CN/component/sortable.md",
+      "gitBlob": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d",
+      "rawSha256": "bed76edc0e00922a298d6a8aea9dcae7cf57e0177d601a7cbb87a33e827588fe",
+      "lfSha256": "a6de8caf5aeb9142575d6887e6e8421e573a8d4d75e9efabf8ee63b9914e7afa"
+    }
+  ],
+  "cargoLockSha256": "07b16df5fcd690e0599affeac649afb0463641228b5b6802761f8190f171497c",
+  "backendVersions": [
+    {
+      "name": "gpui-fast",
+      "version": "0.1.22"
+    },
+    {
+      "name": "gpui-pre",
+      "version": "0.3.16"
+    }
+  ],
+  "sourceCleanAfter": true,
+  "cargoLockSha256After": "07b16df5fcd690e0599affeac649afb0463641228b5b6802761f8190f171497c",
+  "finishedUtc": "2026-12-09T14:21:14.076689+00:00"
+}

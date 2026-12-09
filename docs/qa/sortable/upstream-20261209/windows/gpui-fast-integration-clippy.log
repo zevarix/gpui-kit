@@ -1,0 +1,10 @@
+    Checking gpui-fast v0.1.22
+   Compiling gpui-kit-assets v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\assets)
+   Compiling gpui-component v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component)
+    Checking gpui-pre v0.3.16
+    Checking gpui-fast-d3d11 v0.1.22
+    Checking gpui-fast-windows v0.1.22
+    Checking gpui-base v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\base)
+    Checking gpui-fast-platform v0.1.22
+    Checking gpui-kit v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\kit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 22.93s

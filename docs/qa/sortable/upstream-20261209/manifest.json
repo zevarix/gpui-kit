@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact-candidate scoped qualification and PR preparation; source branch remains free of internal qualification files",
+  "created_utc": "2026-12-09 14:36:31 UTC",
+  "repository": "zevarix/gpui-kit",
+  "source_branch": "feat/controlled-sortable-20261209",
+  "qualification_branch": "qualification/sortable-upstream-20261209",
+  "candidate": {
+    "head": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+    "sole_parent": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "prototype": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "files_changed": 14,
+    "additions": 5848,
+    "deletions": 0
+  },
+  "source_files": [
+    {
+      "path": "crates/component/src/lib.rs",
+      "git_blob": "70f7951621196ea00504a54baca6ac09bf621f8a",
+      "lf_sha256": "ecb9baa0467d750d38f7ef28808eca75b9d7a376bd1854c99608534e052e70bc",
+      "windows_raw_sha256": "dacd45e08889b1b145aa813423060187a42b0cf03c4cc0aff1f3ff9b22bd4fdc"
+    },
+    {
+      "path": "crates/component/src/sortable/interaction.rs",
+      "git_blob": "2dfe512a508997b988641edb414c948b3927de19",
+      "lf_sha256": "03607251fdd6a405190f1abc3a2c85d9012aea0a44ed40dc3f26863febb387a5",
+      "windows_raw_sha256": "8d276c5ca73238e2ff3e4edb3a64f8869aabe05b6984b4517f108b2aad8e1e8b"
+    },
+    {
+      "path": "crates/component/src/sortable/mod.rs",
+      "git_blob": "72dccd283bbb5a24dcd46382a83f19e10becd659",
+      "lf_sha256": "cf1876f040bae27cac9d0f4b94057f1ddf2ea6224d98e26262bb25cfe1d9911f",
+      "windows_raw_sha256": "14a84d30eabcce367b784e7a82998ff21511577001c165ea67614d05acc6bcdc"
+    },
+    {
+      "path": "crates/component/src/sortable/model.rs",
+      "git_blob": "cbd6a377530f582804feb5dc78f9872189f264f8",
+      "lf_sha256": "256051a43b530be14b75b2d5ad7ed7052eb8b6a3c2be19ee775ad2bb979ac58b",
+      "windows_raw_sha256": "0bc51ac35fd0fde0cb1a12e5c36739d9d70417a1c64fcfb6c48a7db0fc73e21d"
+    },
+    {
+      "path": "crates/component/src/sortable/scroll.rs",
+      "git_blob": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954",
+      "lf_sha256": "b203d520962333bed581f4ab3631c86c84b5ce6a163602a8f09ec8ecf4c69639",
+      "windows_raw_sha256": "b95b7681d0be3775a135f32b0a3f79972b6468900c4cc0c409445d63437c9e53"
+    },
+    {
+      "path": "crates/kit/tests/integration/main.rs",
+      "git_blob": "07097d9903273098e5983467eafbd183641e47dc",
+      "lf_sha256": "538512d241d206ebedd70ca1c1e7d5dfb9669cbe59905910a7b6939032b3154d",
+      "windows_raw_sha256": "86864e02118b97cc71d4a844b7ce6aac257c08d7300c024aeba5eb114477b8ac"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable.rs",
+      "git_blob": "8c2796b8257bde7ef1147729dfe912048e1834ff",
+      "lf_sha256": "6b51b3935bf53ec27147daed47430a32965ae88f3d8df4981db43fb5452c5d19",
+      "windows_raw_sha256": "e5f8f8c8dbf9923d42aec2bec640e656616e1ca0adf5d9862ace33164c2ef650"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable_grouped.rs",
+      "git_blob": "213c76db433e394e8a8ef98be7644bd14c4788f4",
+      "lf_sha256": "ef900b211ca1513c3118c86cac124418c9388d6f146725d7465b9ceae3e1992c",
+      "windows_raw_sha256": "a2edabbed96dc54a77cf2f36b2a2e485f3b5d20cd690e9e9daaaa86e2458a87d"
+    },
+    {
+      "path": "crates/kit/tests/integration/sortable_scroll.rs",
+      "git_blob": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f",
+      "lf_sha256": "eaf06479c91e5f917bbc1396de3d20447e2ac4d9b4718fe7659299cacdc8b84c",
+      "windows_raw_sha256": "fa76461c76bfe15e98ba6a148bd612ec60696352b8b43944ba1c435b6c9dea13"
+    },
+    {
+      "path": "crates/story/src/gallery.rs",
+      "git_blob": "649a6c7f77cedb83ed5e8fa70f31da4b6062b42c",
+      "lf_sha256": "9f1b50e6a9b4e43d46a360dbbf52092c6ef2d96c91b5a16b0d9b7143e6aac31d",
+      "windows_raw_sha256": "d3404550345397a58f14a49eff7c82406f53a9e1319f9f2186388d8b7d984e62"
+    },
+    {
+      "path": "crates/story/src/stories/mod.rs",
+      "git_blob": "21f435e53257cf7935228f4a94952277ad5ec81c",
+      "lf_sha256": "9b5508a25e130dbac95ea84415b298095b5e92aca7223e17254abe27bfa686a6",
+      "windows_raw_sha256": "c434a491ccbb65cbb941e6ff7081505068e8f8c5abb754e1c78a6db245bd02a7"
+    },
+    {
+      "path": "crates/story/src/stories/sortable_story.rs",
+      "git_blob": "2ef86dea5450625ca9ba922c50523dd35484dc49",
+      "lf_sha256": "ce89a24a2acfae6c5b1befe9ffbc3e3fed5ea9df8d75e3163ef3f6f6e603a3e6",
+      "windows_raw_sha256": "bdb8fa8ba8dc25b2a8d9b722e41f1fbfb7c3413d4bce9ed78643e3e449aca02f"
+    },
+    {
+      "path": "website/component/sortable.md",
+      "git_blob": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55",
+      "lf_sha256": "0f03cdda176e5bf6d465a6c86f21b6b606b49f2e421fc1c3db0047327605a9bd",
+      "windows_raw_sha256": "1aa3693e4adf8b2a558f95117109960ea639a9d19adbddecff7a081505e15da4"
+    },
+    {
+      "path": "website/zh-CN/component/sortable.md",
+      "git_blob": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d",
+      "lf_sha256": "a6de8caf5aeb9142575d6887e6e8421e573a8d4d75e9efabf8ee63b9914e7afa",
+      "windows_raw_sha256": "bed76edc0e00922a298d6a8aea9dcae7cf57e0177d601a7cbb87a33e827588fe"
+    }
+  ],
+  "unchanged_inputs": {
+    "Cargo.toml": "7f59746f08a52667c34d1e9ccd56a07263e5e67a",
+    "Cargo.lock": "b11c56a0f30a72e8591597c1fa8bf959cd976c06",
+    ".cargo/config.toml": "344152257e8e1edc49ade35ea0bc6ec63c1da56e"
+  },
+  "primary_receipts": {
+    "mac": "mac/status.json",
+    "mac_component_clippy": "mac/component-clippy-status.json",
+    "mac_final_verification": "mac/final-verification.json",
+    "windows": "windows/validation.json"
+  },
+  "platforms": {
+    "mac": {
+      "architecture": "x86_64",
+      "macos_version": "15.8.3",
+      "macos_build": "24H241",
+      "toolchain": "1.100.1",
+      "primary_started": "2026-12-09T14:08:23.994019+00:00",
+      "primary_finished": "2026-12-09T14:31:07.857644+00:00",
+      "supplement_finished": "2026-12-09T14:33:46.684716+00:00",
+      "all_gates_passed": true,
+      "source_clean": true,
+      "checks": [
+        {
+          "name": "format",
+          "exit_code": 0,
+          "summaries": [],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "whitespace",
+          "exit_code": 0,
+          "summaries": [],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "pre-component-tests",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `test` profile [unoptimized] target(s) in 4m 52s",
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1000 filtered out; finished in 0.00s"
+          ],
+          "log_sha256": "7d63f28aef72ac758ff6e3e2ea79b76261ade2e47812f95b7ea788b650ae563c"
+        },
+        {
+          "name": "pre-integration-tests",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `test` profile [unoptimized] target(s) in 3m 42s",
+            "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 477 filtered out; finished in 4.97s"
+          ],
+          "log_sha256": "d70f0135017db350a7862f0d346cf8ff853448c26730ef625b75f53931991388"
+        },
+        {
+          "name": "pre-integration-clippy",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 54.56s"
+          ],
+          "log_sha256": "c169c1812864d5882d6502468a2831fcbfa9ef2b05c9cff311210670eefe9522"
+        },
+        {
+          "name": "pre-story-build",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 3m 39s"
+          ],
+          "log_sha256": "2d6ca0ea615c20e193a0c0bf1696d1743d1d1fe31128cefb45923105dd4ddbcc"
+        },
+        {
+          "name": "fast-component-tests",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `test` profile [unoptimized] target(s) in 1m 23s",
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1004 filtered out; finished in 0.00s"
+          ],
+          "log_sha256": "47a59814e9895e9a0fb59c5a1f93eaebd177ce42dba9b5c8214898fde91134c4"
+        },
+        {
+          "name": "fast-integration-tests",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `test` profile [unoptimized] target(s) in 3m 44s",
+            "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 482 filtered out; finished in 5.73s"
+          ],
+          "log_sha256": "46c1d7d53a2d5890a5b0829780eeab9ec8fdc72a72e7aacfbd08fa0a7d1bb923"
+        },
+        {
+          "name": "fast-integration-clippy",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 51.72s"
+          ],
+          "log_sha256": "d7c5eef54cc69e7aaf9bf67c4dcbb0c7ac5927623ab37d23603d9c18d46bbee3"
+        },
+        {
+          "name": "fast-story-build",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 3m 07s"
+          ],
+          "log_sha256": "0128b35ada7a0f49e42b40e97267c80338a0193926bc6c5ead6792c2c6f71cd6"
+        },
+        {
+          "name": "pre-component-clippy",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 1m 14s"
+          ],
+          "log_sha256": "1da20e2c6a5df71d03133d3c7844536a925cfa42f9d0a5639d09c538aba93cdd"
+        },
+        {
+          "name": "fast-component-clippy",
+          "exit_code": 0,
+          "summaries": [
+            "    Finished `dev` profile [unoptimized] target(s) in 42.80s"
+          ],
+          "log_sha256": "550ce5091f458c6252a8ef555357b3c657a959ddec044ca99e9598dcc525169a"
+        }
+      ]
+    },
+    "windows": {
+      "architecture": "x86_64-pc-windows-msvc",
+      "toolchain": "1.100.0",
+      "started": "2026-12-09T14:07:15.726846+00:00",
+      "finished": "2026-12-09T14:22:43.057262+00:00",
+      "all_gates_passed": true,
+      "source_clean": true,
+      "checks": [
+        {
+          "name": "gpui-pre-component-sortable",
+          "exit_code": 0,
+          "test_results": [
+            {
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "filtered": 1000
+            }
+          ],
+          "log_sha256": "11955f5186d2995abd09b7681adc3f8c79acb9bc1e41f8e97f2eb39ad079f7b7"
+        },
+        {
+          "name": "gpui-pre-kit-sortable",
+          "exit_code": 0,
+          "test_results": [
+            {
+              "passed": 28,
+              "failed": 0,
+              "ignored": 0,
+              "filtered": 477
+            }
+          ],
+          "log_sha256": "04aaeb85d649fc19c8e1ef1d145b20b43ef2a73e18738c6dfea184e41033112d"
+        },
+        {
+          "name": "gpui-pre-integration-clippy",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "0fc76870c88f3955adaf1d60768c823b40bbec3fa9c5d1aa6a37f044202f11e2"
+        },
+        {
+          "name": "gpui-pre-story-build",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "4fdbf068b9df1eb0f50f08eeffc23ac7c244f1bac15d46b57438287fa2f352fe"
+        },
+        {
+          "name": "gpui-fast-component-sortable",
+          "exit_code": 0,
+          "test_results": [
+            {
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "filtered": 1004
+            }
+          ],
+          "log_sha256": "a33467df141731b4ad0a87f5d9b2a9204bca288c6be60d2d6c1af30be0d11dc3"
+        },
+        {
+          "name": "gpui-fast-kit-sortable",
+          "exit_code": 0,
+          "test_results": [
+            {
+              "passed": 28,
+              "failed": 0,
+              "ignored": 0,
+              "filtered": 482
+            }
+          ],
+          "log_sha256": "e763922865302ecd7d683c8088d3167c1ba038f932ae395ef6d03681493dc5a9"
+        },
+        {
+          "name": "gpui-fast-integration-clippy",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "69d7d120c93cd697ace736c8bfb56843e33688ca631523db96797ddf0218f7d1"
+        },
+        {
+          "name": "gpui-fast-story-build",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "5dfdae1df5f17b8107b757d6d30ed654979790f23da90fa11bd7c5bb570f56f8"
+        },
+        {
+          "name": "gpui-pre-component-clippy",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "9592afe5e99f29765c09406a45aa04033d45a8889020323b85ba0c8a35cd057e"
+        },
+        {
+          "name": "gpui-fast-component-clippy",
+          "exit_code": 0,
+          "test_results": [],
+          "log_sha256": "d0289b8cf34e181722e7471b14f0fbfa69ec4bdb83e888876e04bd9106989b31"
+        }
+      ]
+    }
+  },
+  "backend_versions": {
+    "gpui-pre": "0.3.16",
+    "gpui-fast": "0.1.22"
+  },
+  "story_artifacts": [
+    {
+      "platform": "mac",
+      "backend": "pre",
+      "sha256": "820b3ed28451eff68263048eb5e7882e44c877f454166b0acf6c3c6ce6969587",
+      "bytes": 229699776,
+      "theme_files": 21,
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/pre/gpui-component-story"
+    },
+    {
+      "platform": "mac",
+      "backend": "fast",
+      "sha256": "af2d66f06c94b09520ddd0126ba6af2f8ff9b16f920351b0724547482ffe50a6",
+      "bytes": 241740416,
+      "theme_files": 21,
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/fast/gpui-component-story"
+    },
+    {
+      "platform": "windows",
+      "backend": "gpui-pre",
+      "sha256": "ac8c48bcd4118f6bae725bb1142775adb8dcd925da7c191855e5fd4311fb9f99",
+      "bytes": 130169856,
+      "theme_files": 21,
+      "path": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-pre\\gpui-component-story.exe"
+    },
+    {
+      "platform": "windows",
+      "backend": "gpui-fast",
+      "sha256": "28f3b4e57c1788574b637351de968a4f17781ddeab865311b92c94292450fd63",
+      "bytes": 139822080,
+      "theme_files": 21,
+      "path": "W:\\worktrees\\gpui-contributions-20261207\\qualification-clean-4be8bc32-20261209\\gpui-fast\\gpui-component-story.exe"
+    }
+  ],
+  "earlier_native_evidence": {
+    "source": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "tree": "aa130edb55c94b017fa6f3d8bf0ac284e8cf4ac9",
+    "evidence_commit": "32ac60dbf6e830d8d1d334ec2ae04b6618267940",
+    "report": "docs/BASE-WHEEL-LIFECYCLE-QUALIFICATION.md",
+    "applies_as_historical_evidence_only": true
+  },
+  "github_readback": {
+    "checked_at": "2026-12-09 14:30:58 UTC",
+    "upstream_main": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "fork_main": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "proposal": 4508,
+    "proposal_state": "open",
+    "proposal_comments": 0,
+    "prs_for_exact_source_head": 0,
+    "source_branch_head": "4be8bc324007e579ed6d8f8aac2b151cbd951110"
+  },
+  "evidence_files": [
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/validation.json",
+      "bytes": 26503,
+      "sha256": "e64d95b4b48c600662475c6f1c9948dd7e118021805f9eeedfc9d5c83beb7742",
+      "raw_git_blob": "e662e0b218b56836395381924a9bd3dc79e32c78"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-pre-component-sortable.log",
+      "bytes": 1757,
+      "sha256": "11955f5186d2995abd09b7681adc3f8c79acb9bc1e41f8e97f2eb39ad079f7b7",
+      "raw_git_blob": "2f64684d3bc1e7ef1655e2f49f239cfcf92e4720"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-pre-kit-sortable.log",
+      "bytes": 3384,
+      "sha256": "04aaeb85d649fc19c8e1ef1d145b20b43ef2a73e18738c6dfea184e41033112d",
+      "raw_git_blob": "61d38a306ef01a48757972138f0370473182fec9"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-pre-integration-clippy.log",
+      "bytes": 1221,
+      "sha256": "0fc76870c88f3955adaf1d60768c823b40bbec3fa9c5d1aa6a37f044202f11e2",
+      "raw_git_blob": "e3e839e9ded5fad95dd17c9cb640a8696d7e6e8d"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-pre-story-build.log",
+      "bytes": 1562,
+      "sha256": "4fdbf068b9df1eb0f50f08eeffc23ac7c244f1bac15d46b57438287fa2f352fe",
+      "raw_git_blob": "100c09e8f8fa58abcc834c8af54de72bf70ff6b0"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-fast-component-sortable.log",
+      "bytes": 1101,
+      "sha256": "a33467df141731b4ad0a87f5d9b2a9204bca288c6be60d2d6c1af30be0d11dc3",
+      "raw_git_blob": "d77afcdfa48f2ecce4e9df2dc8397e918016eb07"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-fast-kit-sortable.log",
+      "bytes": 3530,
+      "sha256": "e763922865302ecd7d683c8088d3167c1ba038f932ae395ef6d03681493dc5a9",
+      "raw_git_blob": "790ddb9fe707efc646f409677bc0e22865bfd62f"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-fast-integration-clippy.log",
+      "bytes": 742,
+      "sha256": "69d7d120c93cd697ace736c8bfb56843e33688ca631523db96797ddf0218f7d1",
+      "raw_git_blob": "9c9b7bd2dc2beace239a24cb42c8cf2ce08a3e26"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-fast-story-build.log",
+      "bytes": 1579,
+      "sha256": "5dfdae1df5f17b8107b757d6d30ed654979790f23da90fa11bd7c5bb570f56f8",
+      "raw_git_blob": "bcec7c828f8b6f1a0df38a8b849417a5d3355283"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-pre-component-clippy.log",
+      "bytes": 478,
+      "sha256": "9592afe5e99f29765c09406a45aa04033d45a8889020323b85ba0c8a35cd057e",
+      "raw_git_blob": "0515c4bfa324144435158089cdf4508a9a69fe61"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/gpui-fast-component-clippy.log",
+      "bytes": 479,
+      "sha256": "d0289b8cf34e181722e7471b14f0fbfa69ec4bdb83e888876e04bd9106989b31",
+      "raw_git_blob": "37b75f4454b65b75b7ca6ff164ac280645c8ce69"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/validate.py",
+      "bytes": 8878,
+      "sha256": "fca187933ca9fab09cb27c6a29624837067dce9f9325214d0ad0fd26493b3e0b",
+      "raw_git_blob": "cd73fc57713ad7c28a3b3a0c188797ad5c2f7825"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/component-clippy.py",
+      "bytes": 4379,
+      "sha256": "243284e706657ef770c686dec2199961311624eaeafbec043064535bd1989684",
+      "raw_git_blob": "c152ef53a1ab79991eec51f75596ed35d36263f2"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/rustc-workspace-4be8bc32.rs",
+      "bytes": 297,
+      "sha256": "981f7abe9551dacbb637b9e5a15a90c04c991a1dc0f160344a195151fba238a8",
+      "raw_git_blob": "61dd3063bba221c5753d4544a931b88136828ec8"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/validation-initial-8-gates.json",
+      "bytes": 23998,
+      "sha256": "fdafe8cae844a70b1582bb521c3a64b5ba8a13f0b9ed60def6d5c97056922766",
+      "raw_git_blob": "6f007443ba73edc0324619a5ee1423f6064c899c"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/windows/wrapper-probe.log",
+      "bytes": 196,
+      "sha256": "698f45a67e59874026cab3dd64e006568182c32cd41b91ebee512d8ab10c398d",
+      "raw_git_blob": "5ad702c3c2c99893bbc2861a1979365ae9b4bb41"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/status.json",
+      "bytes": 17397,
+      "sha256": "842789a648e10b7f061a0db375c15732f6433331c7866a40dbda86e1282d1663",
+      "raw_git_blob": "d0290d314ea06cf42c29244caac831bd787fbfb7"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/run.py",
+      "bytes": 6492,
+      "sha256": "fe08b6f51b4fc2e438c67c6df032831ec0fe03a5758de3af2d7994386feed92b",
+      "raw_git_blob": "ccebf27981b1e2f33d3e007bdf8eb63a4c18a5f2"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/rustc-workspace-4be8bc32.sh",
+      "bytes": 20,
+      "sha256": "7f812349eb1017d2122230d2daf3592fc5952efee881ffc42585d876687a97ee",
+      "raw_git_blob": "311cb8cb40ca39bd61a78c39bc831af174445e5a"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/story-artifacts.json",
+      "bytes": 8466,
+      "sha256": "ba4c5c5478feb2fa630b68ef3cbe50eb45588126e61ba440feb2ce953aa8ea15",
+      "raw_git_blob": "916e1864dcb8bdc690a6366e956f3a6bff7dbe1b"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/format.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/pre-component-tests.log",
+      "bytes": 5182,
+      "sha256": "7d63f28aef72ac758ff6e3e2ea79b76261ade2e47812f95b7ea788b650ae563c",
+      "raw_git_blob": "2ba1b2b0cf6687c924821c3d5c0eb1d43783dda9"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/pre-integration-tests.log",
+      "bytes": 6265,
+      "sha256": "d70f0135017db350a7862f0d346cf8ff853448c26730ef625b75f53931991388",
+      "raw_git_blob": "5f47a5b18ec865a17bdfeb1e750e5065f771fa2f"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/pre-integration-clippy.log",
+      "bytes": 1324,
+      "sha256": "c169c1812864d5882d6502468a2831fcbfa9ef2b05c9cff311210670eefe9522",
+      "raw_git_blob": "7bebf186d3badbaf14000525181466e50a70896e"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/pre-story-build.log",
+      "bytes": 4491,
+      "sha256": "2d6ca0ea615c20e193a0c0bf1696d1743d1d1fe31128cefb45923105dd4ddbcc",
+      "raw_git_blob": "f1912876ba43c993890367c636731743ebeb3d81"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/fast-component-tests.log",
+      "bytes": 3979,
+      "sha256": "47a59814e9895e9a0fb59c5a1f93eaebd177ce42dba9b5c8214898fde91134c4",
+      "raw_git_blob": "33597ade2a0c007367de4c3b03c6562de7288078"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/fast-integration-tests.log",
+      "bytes": 6268,
+      "sha256": "46c1d7d53a2d5890a5b0829780eeab9ec8fdc72a72e7aacfbd08fa0a7d1bb923",
+      "raw_git_blob": "b3826277f207ce92737ae64641890ac0f51958f6"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/fast-integration-clippy.log",
+      "bytes": 878,
+      "sha256": "d7c5eef54cc69e7aaf9bf67c4dcbb0c7ac5927623ab37d23603d9c18d46bbee3",
+      "raw_git_blob": "34f0049a2dc783c0745d40b51e8737d98076e7ef"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/fast-story-build.log",
+      "bytes": 4476,
+      "sha256": "0128b35ada7a0f49e42b40e97267c80338a0193926bc6c5ead6792c2c6f71cd6",
+      "raw_git_blob": "f8998c85697d92323fdf3457ceb0442a2f08f250"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/status.json",
+      "bytes": 7707,
+      "sha256": "63d49e6865bc0354842a921783caa98bf13a26d28fd0fb095d28e01eca453d01",
+      "raw_git_blob": "d379e98df58d7993b9ec5a4db24850c06332a719"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/run.py",
+      "bytes": 5765,
+      "sha256": "d8341c2abf35eb62719a4238b62e31b970493a0fe8db5728671e4d8cf57bf387",
+      "raw_git_blob": "3fbd292bf2cbdbeccf3d185a550bdfad8ab351d8"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/pre-component-tests.log",
+      "bytes": 6268,
+      "sha256": "59bc3eb837b1e6453566e1cedfd59d163fa82b28a90ebab3589d94e383eb673d",
+      "raw_git_blob": "f6be2c83e65be330183543bde8d254c7ba691b07"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/runner.log",
+      "bytes": 1075,
+      "sha256": "669aa777c466d5a94552cd347e418769bf5429dc86d62ab7dbf5f213bbc828a8",
+      "raw_git_blob": "7c776e3fa5a83f1fed9a9e47d619acb10de47c86"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/format.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/attempt-1/attempt-1-interruption.json",
+      "bytes": 282,
+      "sha256": "e74ae03b33e100502d482ccf30d88525e8e47625be80f46b0c4046b05d2cd6ba",
+      "raw_git_blob": "f4db7a0e62aba3ee7356a2c1392186c01af518df"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/component-clippy-status.json",
+      "bytes": 6717,
+      "sha256": "d4e651d20b9151f2d420dd16ab963d0a3b7b96ecb7cd41a7573f926f161821a6",
+      "raw_git_blob": "fac2c806b3ade3cf413d7391849e5864e9c6e034"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/run-component-clippy.py",
+      "bytes": 5634,
+      "sha256": "7d21692303296b1ba39b6cd7227fe49db18d2825511fee81602ede1ec283fbd7",
+      "raw_git_blob": "6886585cccd3da01c0988856085023ae3bfa9e04"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/pre-component-clippy.log",
+      "bytes": 1288,
+      "sha256": "1da20e2c6a5df71d03133d3c7844536a925cfa42f9d0a5639d09c538aba93cdd",
+      "raw_git_blob": "a80f0bfaca3ffaedbfe6bc30360888da3e6fd426"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/fast-component-clippy.log",
+      "bytes": 470,
+      "sha256": "550ce5091f458c6252a8ef555357b3c657a959ddec044ca99e9598dcc525169a",
+      "raw_git_blob": "d20f82d316602f9fabfbc5a86c2e888d3bff2075"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/mac/final-verification.json",
+      "bytes": 3313,
+      "sha256": "e6256bd68f515e39cc30fe4c47198170e9dc28526e9f42db8ebbc0f5c5236817",
+      "raw_git_blob": "ba84eb4b48d7c4e53e74ede1087a6b282b77dd88"
+    },
+    {
+      "path": "docs/CONTROLLED-SORTABLE-UPSTREAM-QUALIFICATION.md",
+      "bytes": 12378,
+      "sha256": "703e0c1add2c7661673a4d0613c9761555373ebf0a08fea770f5117b71899dc5",
+      "raw_git_blob": "bd8689d5aca1eb00a10f2a106b485d90b4c14196"
+    },
+    {
+      "path": "docs/CONTROLLED-SORTABLE-UPSTREAM-PR.md",
+      "bytes": 10895,
+      "sha256": "e6911cd1d14cbebb38f2e6c47a43696a67a54c75ceff68e9e41ea6a20e1bb7af",
+      "raw_git_blob": "853e01add780b20a006f3c906d41beaf73f8adaf"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/rust-review.json",
+      "bytes": 7200,
+      "sha256": "c6a877bad3d95f45f1f0b61827ecba9919ee0e9a5ce0506a174ce8a58f3c7239",
+      "raw_git_blob": "bf34ef5f44df74d5a3a8a75e5fd2c2ea1e2e4a37"
+    },
+    {
+      "path": "docs/qa/sortable/upstream-20261209/scope-review.json",
+      "bytes": 7837,
+      "sha256": "5898eba668441515fc4aebe434571383fe0b5ccd29edb132fde5f77703a7868d",
+      "raw_git_blob": "8a710d822ca2ddceac352a741497d0c64005a012"
+    }
+  ],
+  "byte_preservation": "Every archived text blob was checked against the source raw Git blob ID. Windows CRLF receipt bytes are preserved; filtered Git blob IDs are not used.",
+  "exclusions": [
+    "The manifest excludes itself and any subsequently appended final publication review, avoiding a self-referential digest.",
+    "Process inventories and unrelated private runtime preservation records are not published.",
+    "Native binary payloads and themes remain on their build hosts; hashes and source/binary identity are archived."
+  ],
+  "limits": [
+    "Fresh 4be8bc32 validation is automated checks and native builds, not native interaction.",
+    "Agent review does not substitute for contributor/person review.",
+    "Current performance, audible screen-reader output, Linux native UI, other DPI, whole-workspace, minimum-Rust and downstream Fetcher acceptance remain unestablished.",
+    "No Sortable PR submission or upstream integration occurred in this step."
+  ]
+}

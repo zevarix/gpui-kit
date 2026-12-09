@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/run.py", line 80, in <module>
+    run(backend+'-component-tests',[CARGO,'+1.100.1','test','-p','gpui-component','--lib','--no-default-features','--features',feature+',test-support','--locked','-j','2','sortable::','--','--nocapture','--test-threads=1'],4)
+  File "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/run.py", line 41, in run
+    code=process.wait()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1189, in wait
+    return self._wait(timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1917, in _wait
+    (pid, sts) = self._try_wait(0)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1875, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+KeyboardInterrupt

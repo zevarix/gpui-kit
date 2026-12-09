@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "candidate": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+  "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+  "base": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+  "platform": "Intel macOS",
+  "toolchain": "1.100.1",
+  "target_dir": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target",
+  "wrapper": "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/rustc-workspace-4be8bc32.sh",
+  "started_at": "2026-12-09T14:06:13.280622+00:00",
+  "state": "failed",
+  "steps": [
+    {
+      "name": "format",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/rustup",
+        "run",
+        "1.100.1",
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2024",
+        "--config",
+        "skip_children=true",
+        "crates/component/src/lib.rs",
+        "crates/component/src/sortable/interaction.rs",
+        "crates/component/src/sortable/mod.rs",
+        "crates/component/src/sortable/model.rs",
+        "crates/component/src/sortable/scroll.rs",
+        "crates/kit/tests/integration/main.rs",
+        "crates/kit/tests/integration/sortable.rs",
+        "crates/kit/tests/integration/sortable_grouped.rs",
+        "crates/kit/tests/integration/sortable_scroll.rs",
+        "crates/story/src/gallery.rs",
+        "crates/story/src/stories/mod.rs",
+        "crates/story/src/stories/sortable_story.rs"
+      ],
+      "started_at": "2026-12-09T14:06:13.953579+00:00",
+      "free_before": 14338916352,
+      "pid": 34786,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T14:06:20.042610+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "free_after": 14338871296,
+      "summaries": [],
+      "test_executables": []
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "67b36e114e8c0a9b84f30719ade0d307207598a5",
+        "4be8bc324007e579ed6d8f8aac2b151cbd951110"
+      ],
+      "started_at": "2026-12-09T14:06:20.170866+00:00",
+      "free_before": 14338863104,
+      "pid": 34799,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T14:06:20.194497+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "free_after": 14338854912,
+      "summaries": [],
+      "test_executables": []
+    },
+    {
+      "name": "pre-component-tests",
+      "command": [
+        "/Users/pederklockmann/.cargo/bin/cargo",
+        "+1.100.1",
+        "test",
+        "-p",
+        "gpui-component",
+        "--lib",
+        "--no-default-features",
+        "--features",
+        "gpui-pre,test-support",
+        "--locked",
+        "-j",
+        "2",
+        "sortable::",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-12-09T14:06:20.316699+00:00",
+      "free_before": 14338846720,
+      "pid": 34806
+    }
+  ],
+  "source_files": {
+    "crates/component/src/lib.rs": {
+      "git_blob": "70f7951621196ea00504a54baca6ac09bf621f8a",
+      "sha256": "ecb9baa0467d750d38f7ef28808eca75b9d7a376bd1854c99608534e052e70bc"
+    },
+    "crates/component/src/sortable/interaction.rs": {
+      "git_blob": "2dfe512a508997b988641edb414c948b3927de19",
+      "sha256": "03607251fdd6a405190f1abc3a2c85d9012aea0a44ed40dc3f26863febb387a5"
+    },
+    "crates/component/src/sortable/mod.rs": {
+      "git_blob": "72dccd283bbb5a24dcd46382a83f19e10becd659",
+      "sha256": "cf1876f040bae27cac9d0f4b94057f1ddf2ea6224d98e26262bb25cfe1d9911f"
+    },
+    "crates/component/src/sortable/model.rs": {
+      "git_blob": "cbd6a377530f582804feb5dc78f9872189f264f8",
+      "sha256": "256051a43b530be14b75b2d5ad7ed7052eb8b6a3c2be19ee775ad2bb979ac58b"
+    },
+    "crates/component/src/sortable/scroll.rs": {
+      "git_blob": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954",
+      "sha256": "b203d520962333bed581f4ab3631c86c84b5ce6a163602a8f09ec8ecf4c69639"
+    },
+    "crates/kit/tests/integration/main.rs": {
+      "git_blob": "07097d9903273098e5983467eafbd183641e47dc",
+      "sha256": "538512d241d206ebedd70ca1c1e7d5dfb9669cbe59905910a7b6939032b3154d"
+    },
+    "crates/kit/tests/integration/sortable.rs": {
+      "git_blob": "8c2796b8257bde7ef1147729dfe912048e1834ff",
+      "sha256": "6b51b3935bf53ec27147daed47430a32965ae88f3d8df4981db43fb5452c5d19"
+    },
+    "crates/kit/tests/integration/sortable_grouped.rs": {
+      "git_blob": "213c76db433e394e8a8ef98be7644bd14c4788f4",
+      "sha256": "ef900b211ca1513c3118c86cac124418c9388d6f146725d7465b9ceae3e1992c"
+    },
+    "crates/kit/tests/integration/sortable_scroll.rs": {
+      "git_blob": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f",
+      "sha256": "eaf06479c91e5f917bbc1396de3d20447e2ac4d9b4718fe7659299cacdc8b84c"
+    },
+    "crates/story/src/gallery.rs": {
+      "git_blob": "649a6c7f77cedb83ed5e8fa70f31da4b6062b42c",
+      "sha256": "9f1b50e6a9b4e43d46a360dbbf52092c6ef2d96c91b5a16b0d9b7143e6aac31d"
+    },
+    "crates/story/src/stories/mod.rs": {
+      "git_blob": "21f435e53257cf7935228f4a94952277ad5ec81c",
+      "sha256": "9b5508a25e130dbac95ea84415b298095b5e92aca7223e17254abe27bfa686a6"
+    },
+    "crates/story/src/stories/sortable_story.rs": {
+      "git_blob": "2ef86dea5450625ca9ba922c50523dd35484dc49",
+      "sha256": "ce89a24a2acfae6c5b1befe9ffbc3e3fed5ea9df8d75e3163ef3f6f6e603a3e6"
+    },
+    "website/component/sortable.md": {
+      "git_blob": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55",
+      "sha256": "0f03cdda176e5bf6d465a6c86f21b6b606b49f2e421fc1c3db0047327605a9bd"
+    },
+    "website/zh-CN/component/sortable.md": {
+      "git_blob": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d",
+      "sha256": "a6de8caf5aeb9142575d6887e6e8421e573a8d4d75e9efabf8ee63b9914e7afa"
+    }
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "manifest_lock_sha256": {
+    "Cargo.toml": "9c60f9b87f5597cbbaccf43496f5ada72f264aa96fe90277f9441db67fa15561",
+    "Cargo.lock": "b46dfdbf44a701d9a1c1e4c1534bea85ea9ac8cef7c0933acdaa0145ad137554",
+    "crates/component/Cargo.toml": "2efe31c36f489e6623c5dbb2bd226c67fed637b51812246a50d4252fad7f2d0b",
+    "crates/kit/Cargo.toml": "077bba0222c90230591a68a323898b2435968a4011657500fe1a3bc6de3cd4cf",
+    "crates/story/Cargo.toml": "e89f9da4336b3b9d128e1985eaf65bdc971aaf6152b1041015662e41bd37a298"
+  },
+  "wrapper_sha256": "7f812349eb1017d2122230d2daf3592fc5952efee881ffc42585d876687a97ee",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/run.py\", line 80, in <module>\n    run(backend+'-component-tests',[CARGO,'+1.100.1','test','-p','gpui-component','--lib','--no-default-features','--features',feature+',test-support','--locked','-j','2','sortable::','--','--nocapture','--test-threads=1'],4)\n  File \"/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/run.py\", line 41, in run\n    code=process.wait()\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1189, in wait\n    return self._wait(timeout=timeout)\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1917, in _wait\n    (pid, sts) = self._try_wait(0)\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1875, in _try_wait\n    (pid, sts) = os.waitpid(self.pid, wait_flags)\nKeyboardInterrupt\n",
+  "finished_at": "2026-12-09T14:07:56.816519+00:00"
+}

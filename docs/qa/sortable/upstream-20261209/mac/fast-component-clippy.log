@@ -1,0 +1,5 @@
+    Checking gpui-fast v0.1.22
+    Checking gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/assets)
+    Checking gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/base)
+    Checking gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component)
+    Finished `dev` profile [unoptimized] target(s) in 42.80s

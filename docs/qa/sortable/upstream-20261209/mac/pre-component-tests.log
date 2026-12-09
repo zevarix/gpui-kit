@@ -1,0 +1,80 @@
+   Compiling crc32fast v1.5.1
+   Compiling miniz_oxide v0.8.9
+   Compiling serde_json v1.0.151
+   Compiling miniz_oxide v0.9.1
+   Compiling flate2 v1.1.10
+   Compiling alloca v0.4.0
+   Compiling fdeflate v0.3.7
+   Compiling ciborium-ll v0.2.2
+   Compiling png v0.18.1
+   Compiling itertools v0.13.0
+   Compiling backtrace v0.3.76
+   Compiling criterion-plot v0.8.2
+   Compiling ciborium v0.2.2
+   Compiling tinytemplate v1.2.1
+   Compiling tiff v0.11.3
+   Compiling usvg v0.49.0
+   Compiling criterion v0.8.2
+   Compiling schemars v1.2.2
+   Compiling exr v1.74.2
+   Compiling objc2-core-video v0.3.2
+   Compiling tiny-skia v0.12.0
+   Compiling gpui-pre-shared-string v0.3.16
+   Compiling image v0.25.10
+   Compiling resvg v0.49.0
+   Compiling gpui-pre-http-client v0.3.16
+   Compiling gpui-pre-bench-metrics v0.3.16
+   Compiling gpui-pre v0.3.16
+   Compiling gpui-pre-scheduler v0.3.16
+   Compiling gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/assets)
+warning: stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)
+  |
+  = note: dyld[35568]: Library not loaded: @rpath/libLLVM.dylib
+            Referenced from: <F8CBA69D-44AB-3813-A913-D865D01701C3> /Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-objcopy
+            Reason: tried: '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file)
+          
+
+warning: `gpui-kit-assets` (build script) generated 1 warning
+   Compiling gpui-pre-apple v0.3.16
+   Compiling gpui-fast v0.1.22
+   Compiling lsp-types v0.97.0
+   Compiling objc2-app-kit v0.3.2
+   Compiling gpui-fast-scheduler v0.1.22
+   Compiling gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component)
+warning: stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)
+  |
+  = note: dyld[35604]: Library not loaded: @rpath/libLLVM.dylib
+            Referenced from: <F8CBA69D-44AB-3813-A913-D865D01701C3> /Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-objcopy
+            Reason: tried: '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file)
+          
+
+warning: `gpui-component` (build script) generated 1 warning
+   Compiling gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/base)
+   Compiling gpui-component-macros v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component-macros)
+warning: stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)
+  |
+  = note: dyld[35696]: Library not loaded: @rpath/libLLVM.dylib
+            Referenced from: <F8CBA69D-44AB-3813-A913-D865D01701C3> /Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-objcopy
+            Reason: tried: '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file)
+          
+
+warning: `gpui-component-macros` (lib) generated 1 warning
+warning: stripping debug info with `rust-objcopy` failed: signal: 6 (SIGABRT)
+  |
+  = note: dyld[35760]: Library not loaded: @rpath/libLLVM.dylib
+            Referenced from: <F8CBA69D-44AB-3813-A913-D865D01701C3> /Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-objcopy
+            Reason: tried: '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file), '/Users/pederklockmann/.rustup/toolchains/1.100.1-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/../lib/libLLVM.dylib' (no such file)
+          
+
+warning: `gpui-component` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 4m 52s
+     Running unittests src/lib.rs (/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-component/a59fc84121bdf90e/out/gpui_component-a59fc84121bdf90e)
+
+running 4 tests
+test sortable::model::tests::keyboard_steps_one_destination_at_a_time_and_clamps_at_the_ends ... ok
+test sortable::model::tests::normalized_gaps_request_identity_moves_and_suppress_both_source_edges ... ok
+test sortable::model::tests::pointer_uses_row_midpoints_and_handles_padding_gaps_and_outside_bounds ... ok
+test sortable::tests::test_sortable_builder ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1000 filtered out; finished in 0.00s
+

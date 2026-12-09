@@ -1,0 +1,243 @@
+{
+  "candidate": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+  "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+  "built_only": true,
+  "native_application_launched": false,
+  "primary_receipt_sha256": "842789a648e10b7f061a0db375c15732f6433331c7866a40dbda86e1282d1663",
+  "artifacts": [
+    {
+      "backend": "pre",
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/pre/gpui-component-story",
+      "sha256": "820b3ed28451eff68263048eb5e7882e44c877f454166b0acf6c3c6ce6969587",
+      "bytes": 229699776,
+      "embedded_svg_assets": true,
+      "themes": [
+        {
+          "path": "themes/adventure.json",
+          "sha256": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+          "bytes": 9178
+        },
+        {
+          "path": "themes/alduin.json",
+          "sha256": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+          "bytes": 4333
+        },
+        {
+          "path": "themes/asciinema.json",
+          "sha256": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+          "bytes": 4274
+        },
+        {
+          "path": "themes/aurora.json",
+          "sha256": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+          "bytes": 10047
+        },
+        {
+          "path": "themes/ayu.json",
+          "sha256": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+          "bytes": 13593
+        },
+        {
+          "path": "themes/catppuccin.json",
+          "sha256": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+          "bytes": 23265
+        },
+        {
+          "path": "themes/everforest.json",
+          "sha256": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+          "bytes": 8295
+        },
+        {
+          "path": "themes/fahrenheit.json",
+          "sha256": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+          "bytes": 3946
+        },
+        {
+          "path": "themes/flexoki.json",
+          "sha256": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+          "bytes": 9098
+        },
+        {
+          "path": "themes/gruvbox.json",
+          "sha256": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+          "bytes": 8876
+        },
+        {
+          "path": "themes/harper.json",
+          "sha256": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+          "bytes": 4344
+        },
+        {
+          "path": "themes/hybrid.json",
+          "sha256": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+          "bytes": 8936
+        },
+        {
+          "path": "themes/jellybeans.json",
+          "sha256": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+          "bytes": 4290
+        },
+        {
+          "path": "themes/kibble.json",
+          "sha256": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371",
+          "bytes": 4631
+        },
+        {
+          "path": "themes/macos-classic.json",
+          "sha256": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+          "bytes": 8307
+        },
+        {
+          "path": "themes/mellifluous.json",
+          "sha256": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+          "bytes": 9992
+        },
+        {
+          "path": "themes/molokai.json",
+          "sha256": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+          "bytes": 8088
+        },
+        {
+          "path": "themes/solarized.json",
+          "sha256": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+          "bytes": 8477
+        },
+        {
+          "path": "themes/spaceduck.json",
+          "sha256": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+          "bytes": 4262
+        },
+        {
+          "path": "themes/tokyonight.json",
+          "sha256": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+          "bytes": 12021
+        },
+        {
+          "path": "themes/twilight.json",
+          "sha256": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+          "bytes": 4029
+        }
+      ]
+    },
+    {
+      "backend": "fast",
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261209-clean-4be8bc32/fast/gpui-component-story",
+      "sha256": "af2d66f06c94b09520ddd0126ba6af2f8ff9b16f920351b0724547482ffe50a6",
+      "bytes": 241740416,
+      "embedded_svg_assets": true,
+      "themes": [
+        {
+          "path": "themes/adventure.json",
+          "sha256": "7e281e7032f4660b14289af1e29af8ec7dedad4aca506fdcc67cfaa2180cd748",
+          "bytes": 9178
+        },
+        {
+          "path": "themes/alduin.json",
+          "sha256": "5c30fdc57f54aaac128932682856704cf7643c5d0986b24ad3cf3072e60984ae",
+          "bytes": 4333
+        },
+        {
+          "path": "themes/asciinema.json",
+          "sha256": "0813fe261b4717bccf4f6ae023ffa51b67a7bdb1720ae72fc1fe8c3f70a6cefe",
+          "bytes": 4274
+        },
+        {
+          "path": "themes/aurora.json",
+          "sha256": "41206a92e80f05be6685d46adbdf0f2a535eb547bd1e793df7c7c1b01c8ed4c3",
+          "bytes": 10047
+        },
+        {
+          "path": "themes/ayu.json",
+          "sha256": "422137ac96704d6333f8e3a4f7b1b94f8fa7cb7e3bfda5ab75b712bb662cb92d",
+          "bytes": 13593
+        },
+        {
+          "path": "themes/catppuccin.json",
+          "sha256": "355c194813973489b012411e920ec84dbb4cd2acd035b3e498d56d3e6d8ba5b7",
+          "bytes": 23265
+        },
+        {
+          "path": "themes/everforest.json",
+          "sha256": "a8bb74e138a5e64275da63fbbb30fb640b2f991d1cd3adebf6e40a2a28d3682b",
+          "bytes": 8295
+        },
+        {
+          "path": "themes/fahrenheit.json",
+          "sha256": "fafbaffbc7f951e85c1a321b7ac855c4f5466516206f54fb0c86d7e30f2b53d9",
+          "bytes": 3946
+        },
+        {
+          "path": "themes/flexoki.json",
+          "sha256": "c69eaa4e70a4c0bc239e278a72902509e841cf50748f2aa6d41eeb75248ed53b",
+          "bytes": 9098
+        },
+        {
+          "path": "themes/gruvbox.json",
+          "sha256": "11e86e4c874e978c1a32738bab3b3d7d0cf9016442dd45b855c56c55ae3d231f",
+          "bytes": 8876
+        },
+        {
+          "path": "themes/harper.json",
+          "sha256": "3ae700486ad5813993851a93108d5dc117f7e6d35f6adbc01708904bc408988c",
+          "bytes": 4344
+        },
+        {
+          "path": "themes/hybrid.json",
+          "sha256": "9a54ab60a85c221449f4a704eafa448f80359a88266a1f3874bcd7e1c85076c6",
+          "bytes": 8936
+        },
+        {
+          "path": "themes/jellybeans.json",
+          "sha256": "b53b29819e616822021d64c46536e79515e4ed231981fb72da0e9cc736cd3477",
+          "bytes": 4290
+        },
+        {
+          "path": "themes/kibble.json",
+          "sha256": "e6962cd19e1ea13019effeb2da7d4525da8298bd2d6e44c437715d4cf131a371",
+          "bytes": 4631
+        },
+        {
+          "path": "themes/macos-classic.json",
+          "sha256": "f36b9b670b7e329139bf3a5118acbc49b877e3bfe8df96fa36d3d4ac3112e966",
+          "bytes": 8307
+        },
+        {
+          "path": "themes/mellifluous.json",
+          "sha256": "da0c76de9ff4917cced5554a5ce5113092c4f85421afee7538ee493e74f7ac20",
+          "bytes": 9992
+        },
+        {
+          "path": "themes/molokai.json",
+          "sha256": "d6b91527a86414db1e593c23d6e7190109ad0b3f831eb69a4efea2eb82045545",
+          "bytes": 8088
+        },
+        {
+          "path": "themes/solarized.json",
+          "sha256": "6879526e3a946ce20eafe66ea37a7aa2174363279b8a4defb1f9e9ccc989e66a",
+          "bytes": 8477
+        },
+        {
+          "path": "themes/spaceduck.json",
+          "sha256": "bf4fac49e5e96170cce3e3a41aa6eeff2020cf04f71c1de2d4821fb0259e0415",
+          "bytes": 4262
+        },
+        {
+          "path": "themes/tokyonight.json",
+          "sha256": "a47976fec3336080be95c0f54a3a89ba8b38dd81f9494d7b383161e4fbffcca7",
+          "bytes": 12021
+        },
+        {
+          "path": "themes/twilight.json",
+          "sha256": "6fcb489c7fd584647532b9b7f192efab4100ab7b082e11c4735a18f2b096d77f",
+          "bytes": 4029
+        }
+      ]
+    }
+  ],
+  "verified_at": "2026-12-09T14:32:47.289128+00:00",
+  "platform": {
+    "architecture": "x86_64",
+    "macos_version": "15.8.3",
+    "macos_build": "24H241"
+  }
+}

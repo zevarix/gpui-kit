@@ -1,0 +1,28 @@
+    Checking objc2-core-foundation v0.3.2
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+    Checking core-foundation-sys v0.8.7
+   Compiling serde-saphyr v0.0.29
+    Checking objc2-foundation v0.3.2
+    Checking objc2-core-video v0.3.2
+    Checking core-foundation v0.10.1
+    Checking gpui-pre v0.3.16
+    Checking objc2-cloud-kit v0.3.2
+    Checking objc2-core-data v0.3.2
+    Checking objc2-quartz-core v0.3.2
+    Checking objc2-core-image v0.3.2
+   Compiling rust-i18n-support v4.2.1
+    Checking core-graphics-types v0.2.0
+    Checking objc2-core-graphics v0.3.2
+    Checking objc2-core-text v0.3.2
+   Compiling rust-i18n-macro v4.2.1
+    Checking objc2-app-kit v0.3.2
+    Checking core-graphics v0.24.0
+    Checking objc2-core-services v0.3.2
+    Checking notify v9.0.0
+    Checking rust-i18n v4.2.1
+    Checking gpui-kit-assets v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/assets)
+    Checking core-text v21.0.0
+    Checking gpui-base v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/base)
+    Checking gpui-component v0.13.0 (/Users/pederklockmann/source/worktrees/gpui-kit-sortable-upstream-20261209/crates/component)
+    Finished `dev` profile [unoptimized] target(s) in 1m 14s

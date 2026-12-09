@@ -1,0 +1,84 @@
+{
+  "candidate": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+  "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+  "source_clean": true,
+  "all_14_source_hashes_match": true,
+  "manifest_lock_hashes_match": true,
+  "logs": [
+    {
+      "path": "format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "whitespace.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pre-component-tests.log",
+      "sha256": "7d63f28aef72ac758ff6e3e2ea79b76261ade2e47812f95b7ea788b650ae563c"
+    },
+    {
+      "path": "pre-integration-tests.log",
+      "sha256": "d70f0135017db350a7862f0d346cf8ff853448c26730ef625b75f53931991388"
+    },
+    {
+      "path": "pre-integration-clippy.log",
+      "sha256": "c169c1812864d5882d6502468a2831fcbfa9ef2b05c9cff311210670eefe9522"
+    },
+    {
+      "path": "pre-story-build.log",
+      "sha256": "2d6ca0ea615c20e193a0c0bf1696d1743d1d1fe31128cefb45923105dd4ddbcc"
+    },
+    {
+      "path": "fast-component-tests.log",
+      "sha256": "47a59814e9895e9a0fb59c5a1f93eaebd177ce42dba9b5c8214898fde91134c4"
+    },
+    {
+      "path": "fast-integration-tests.log",
+      "sha256": "46c1d7d53a2d5890a5b0829780eeab9ec8fdc72a72e7aacfbd08fa0a7d1bb923"
+    },
+    {
+      "path": "fast-integration-clippy.log",
+      "sha256": "d7c5eef54cc69e7aaf9bf67c4dcbb0c7ac5927623ab37d23603d9c18d46bbee3"
+    },
+    {
+      "path": "fast-story-build.log",
+      "sha256": "0128b35ada7a0f49e42b40e97267c80338a0193926bc6c5ead6792c2c6f71cd6"
+    },
+    {
+      "path": "pre-component-clippy.log",
+      "sha256": "1da20e2c6a5df71d03133d3c7844536a925cfa42f9d0a5639d09c538aba93cdd"
+    },
+    {
+      "path": "fast-component-clippy.log",
+      "sha256": "550ce5091f458c6252a8ef555357b3c657a959ddec044ca99e9598dcc525169a"
+    }
+  ],
+  "test_executables": [
+    {
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-component/a59fc84121bdf90e/out/gpui_component-a59fc84121bdf90e",
+      "sha256": "81962652df9f301a85c6f7b71837f72ecf9a4cddf37db63ccaaf4be6e8a4da42",
+      "bytes": 141215008
+    },
+    {
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-kit/4c5ecb9cc1395fdd/out/integration-4c5ecb9cc1395fdd",
+      "sha256": "5211585fdbd33da7eff10a33bbb61a831c0f714447cce3bab3adb0d5002829b7",
+      "bytes": 132927624
+    },
+    {
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-component/e0ee9b75742692db/out/gpui_component-e0ee9b75742692db",
+      "sha256": "17a3c67e7b7c239919b67a68b98c4254ab0882ccc298b539b106501083b4a5cf",
+      "bytes": 147684192
+    },
+    {
+      "path": "/Users/pederklockmann/gpui-sortable-candidates/20261208-3e853367/target/debug/build/gpui-kit/fb052bb53c16ed8a/out/integration-fb052bb53c16ed8a",
+      "sha256": "e00a4fb6ceeb439e4f64b69a23fb5a0acaeb0c7eed44d02a2b247199491cf425",
+      "bytes": 139762968
+    }
+  ],
+  "story_artifact_receipt_sha256": "ba4c5c5478feb2fa630b68ef3cbe50eb45588126e61ba440feb2ce953aa8ea15",
+  "all_story_and_theme_hashes_match": true,
+  "owned_build_runners_active": [],
+  "native_application_launched": false,
+  "verified_at": "2026-12-09T14:34:45.617898+00:00"
+}

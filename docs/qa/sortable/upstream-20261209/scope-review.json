@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent agent source, scope, integration and documentation review",
+  "reviewer": "/root/sortable_clean_scope_review",
+  "repository": "zevarix/gpui-kit",
+  "branch": "feat/controlled-sortable-20261209",
+  "candidate": {
+    "head": "4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "tree": "a823107e0cd068823390518c7c846551ba50e29a",
+    "sole_parent": "67b36e114e8c0a9b84f30719ade0d307207598a5",
+    "source_prototype": "4c0c3269c40626be283f8c1a053d2c2325621484",
+    "commit_url": "https://github.com/zevarix/gpui-kit/commit/4be8bc324007e579ed6d8f8aac2b151cbd951110",
+    "compare_url": "https://github.com/zevarix/gpui-kit/compare/67b36e114e8c0a9b84f30719ade0d307207598a5...4be8bc324007e579ed6d8f8aac2b151cbd951110"
+  },
+  "purpose": "Add a controlled vertical Sortable component, focused regression tests, a Story, and paired public documentation.",
+  "reasonableness": "The focused contribution preserves application-owned order, membership and persistence; uses a RenderOnce public composition with private interaction state; and composes existing GPUI/Base facilities without changing their APIs or dependencies.",
+  "scope": {
+    "files_changed": 14,
+    "additions": 5848,
+    "deletions": 0,
+    "full_recursive_tree_comparison": true,
+    "unexpected_changed_paths": [],
+    "base_shell_manifest_lockfile_or_internal_qa_changes": false,
+    "files": [
+      {
+        "path": "crates/component/src/lib.rs",
+        "candidate_blob": "70f7951621196ea00504a54baca6ac09bf621f8a",
+        "binding": "identical to source prototype",
+        "source_blob": "70f7951621196ea00504a54baca6ac09bf621f8a"
+      },
+      {
+        "path": "crates/component/src/sortable/interaction.rs",
+        "candidate_blob": "2dfe512a508997b988641edb414c948b3927de19",
+        "binding": "identical to source prototype",
+        "source_blob": "2dfe512a508997b988641edb414c948b3927de19"
+      },
+      {
+        "path": "crates/component/src/sortable/mod.rs",
+        "candidate_blob": "72dccd283bbb5a24dcd46382a83f19e10becd659",
+        "binding": "identical to source prototype",
+        "source_blob": "72dccd283bbb5a24dcd46382a83f19e10becd659"
+      },
+      {
+        "path": "crates/component/src/sortable/model.rs",
+        "candidate_blob": "cbd6a377530f582804feb5dc78f9872189f264f8",
+        "binding": "identical to source prototype",
+        "source_blob": "cbd6a377530f582804feb5dc78f9872189f264f8"
+      },
+      {
+        "path": "crates/component/src/sortable/scroll.rs",
+        "candidate_blob": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954",
+        "binding": "identical to source prototype",
+        "source_blob": "2ac84e6f1e1a95b8a0bdaed19117c57925edd954"
+      },
+      {
+        "path": "crates/kit/tests/integration/main.rs",
+        "candidate_blob": "07097d9903273098e5983467eafbd183641e47dc",
+        "binding": "current upstream plus six Sortable registration lines",
+        "base_blob": "056780ad96a282934614547f3d7cccd39b8458db"
+      },
+      {
+        "path": "crates/kit/tests/integration/sortable.rs",
+        "candidate_blob": "8c2796b8257bde7ef1147729dfe912048e1834ff",
+        "binding": "identical to source prototype",
+        "source_blob": "8c2796b8257bde7ef1147729dfe912048e1834ff"
+      },
+      {
+        "path": "crates/kit/tests/integration/sortable_grouped.rs",
+        "candidate_blob": "213c76db433e394e8a8ef98be7644bd14c4788f4",
+        "binding": "identical to source prototype",
+        "source_blob": "213c76db433e394e8a8ef98be7644bd14c4788f4"
+      },
+      {
+        "path": "crates/kit/tests/integration/sortable_scroll.rs",
+        "candidate_blob": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f",
+        "binding": "identical to source prototype",
+        "source_blob": "ab9b6d811b23f4cf9e313ba2713d6ee33176321f"
+      },
+      {
+        "path": "crates/story/src/gallery.rs",
+        "candidate_blob": "649a6c7f77cedb83ed5e8fa70f31da4b6062b42c",
+        "binding": "identical to source prototype",
+        "source_blob": "649a6c7f77cedb83ed5e8fa70f31da4b6062b42c"
+      },
+      {
+        "path": "crates/story/src/stories/mod.rs",
+        "candidate_blob": "21f435e53257cf7935228f4a94952277ad5ec81c",
+        "binding": "identical to source prototype",
+        "source_blob": "21f435e53257cf7935228f4a94952277ad5ec81c"
+      },
+      {
+        "path": "crates/story/src/stories/sortable_story.rs",
+        "candidate_blob": "2ef86dea5450625ca9ba922c50523dd35484dc49",
+        "binding": "identical to source prototype",
+        "source_blob": "2ef86dea5450625ca9ba922c50523dd35484dc49"
+      },
+      {
+        "path": "website/component/sortable.md",
+        "candidate_blob": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55",
+        "binding": "identical to source prototype",
+        "source_blob": "6d7c69cc0f76e9316d019eb7d7c5d582c394bf55"
+      },
+      {
+        "path": "website/zh-CN/component/sortable.md",
+        "candidate_blob": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d",
+        "binding": "identical to source prototype",
+        "source_blob": "1f0da19a44b35e60e6f31953f9f51709ee2d3d8d"
+      }
+    ]
+  },
+  "registration_reconciliation": {
+    "path": "crates/kit/tests/integration/main.rs",
+    "candidate_blob": "07097d9903273098e5983467eafbd183641e47dc",
+    "source_prototype_registration_file_copied": false,
+    "existing_driver_registration_preserved": true,
+    "added_lines": 6,
+    "added_modules": [
+      "sortable",
+      "sortable_grouped",
+      "sortable_scroll"
+    ],
+    "removing_only_added_registration_lines_reproduces_base": true,
+    "finding_status": "Preparation risk resolved before the exact candidate review."
+  },
+  "reviewed_authority": [
+    "AGENTS.md",
+    "website/docs/design-guides.md",
+    "website/docs/coding-guides.md",
+    ".agents/COMPONENT_TEST_RULES.md",
+    "CONTRIBUTING.md"
+  ],
+  "review_coverage": {
+    "complete_reads": [
+      "All four production Sortable files",
+      "Sortable Story",
+      "English and Chinese public Sortable documentation",
+      "Component, Story, and test registration seams"
+    ],
+    "integration_tests": "All three integration test files were retrieved; relevant behavioral and regression paths were inspected in detail. This is not a claim of a complete line-by-line review of every integration test.",
+    "examined_contracts": [
+      "Controlled callbacks and owner acceptance or rejection",
+      "Stable identities, nested scope isolation and stale-gesture cancellation",
+      "Policy rechecking at commit",
+      "Focus retention, cancellation repaint and nearest-owner reveal",
+      "Release before repaint and scroll-offset geometry",
+      "Explicit scroll ownership and bounded task lifetime",
+      "Public documentation, Story behavior and source API agreement"
+    ],
+    "identified_tests": {
+      "component_unit": 4,
+      "kit_integration": 28
+    },
+    "source_documentation_binding": "The 13 files other than integration main are byte-identical to the reviewed source prototype; integration main is reconciled against current upstream."
+  },
+  "findings": [],
+  "conclusion": "No actionable findings in this scoped agent review.",
+  "limits": {
+    "tests_builds_or_clippy_executed_by_this_reviewer": false,
+    "native_ui_or_screenshots_inspected_by_this_reviewer": false,
+    "performance_or_audible_accessibility_verified_by_this_reviewer": false,
+    "execution_evidence": "Exact-candidate execution results belong to the separate primary validation record. Historical runtime evidence is not a new run of this candidate.",
+    "human_sign_off": false,
+    "human_review": "This is an agent review. The contributor has read CONTRIBUTING but has not confirmed full personal review of the new Sortable code.",
+    "submission_or_merge_authority": "This record is not PR submission, merge or release authorization."
+  }
+}
+

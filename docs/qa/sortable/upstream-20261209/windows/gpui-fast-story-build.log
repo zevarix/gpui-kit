@@ -1,0 +1,25 @@
+   Compiling gpui-fast v0.1.22
+   Compiling gpui-pre v0.3.16
+   Compiling gpui-kit-assets v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\assets)
+   Compiling gpui-pre-d3d11 v0.3.16
+   Compiling gpui-fast-d3d11 v0.1.22
+   Compiling gpui-component v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component)
+   Compiling gpui-base v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\base)
+   Compiling gpui-fast-windows v0.1.22
+   Compiling gpui-pre-windows v0.3.16
+   Compiling gpui-pre-platform v0.3.16
+   Compiling gpui-fast-platform v0.1.22
+   Compiling gpui-fps v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\fps)
+   Compiling gpui-kit v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\kit)
+   Compiling gpui-shell v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\shell)
+   Compiling gpui-component-story v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\story)
+warning: unused dependency `gpui`
+  --> crates\assets\Cargo.toml:22:1
+   |
+22 | gpui = { workspace = true, optional = true }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `gpui`
+warning: `gpui-kit-assets` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 41s

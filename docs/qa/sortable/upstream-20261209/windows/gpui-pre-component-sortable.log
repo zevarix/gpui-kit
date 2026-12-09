@@ -1,0 +1,32 @@
+   Compiling crc32fast v1.5.1
+   Compiling miniz_oxide v0.9.1
+   Compiling flate2 v1.1.10
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling png v0.18.1
+   Compiling usvg v0.49.0
+   Compiling tiny-skia v0.12.0
+   Compiling exr v1.74.2
+   Compiling tiff v0.11.3
+   Compiling image v0.25.10
+   Compiling resvg v0.49.0
+   Compiling gpui-pre v0.3.16
+   Compiling gpui-kit-assets v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\assets)
+   Compiling gpui-component v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component)
+   Compiling gpui-fast v0.1.22
+   Compiling gpui-pre-d3d11 v0.3.16
+   Compiling gpui-pre-windows v0.3.16
+   Compiling gpui-pre-platform v0.3.16
+   Compiling gpui-base v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\base)
+   Compiling gpui-component-macros v0.13.0 (W:\worktrees\gpui-contributions-20261207\gpui-kit-clean-4be8bc32-20261209\crates\component-macros)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 45s
+     Running unittests src\lib.rs (W:\worktrees\gpui-contributions-20261207\target-kit\debug\build\gpui-component/b797444cadb8fa17\out\gpui_component-b797444cadb8fa17.exe)
+
+running 4 tests
+test sortable::model::tests::keyboard_steps_one_destination_at_a_time_and_clamps_at_the_ends ... ok
+test sortable::model::tests::normalized_gaps_request_identity_moves_and_suppress_both_source_edges ... ok
+test sortable::model::tests::pointer_uses_row_midpoints_and_handles_padding_gaps_and_outside_bounds ... ok
+test sortable::tests::test_sortable_builder ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1000 filtered out; finished in 0.00s
+
